@@ -114,9 +114,9 @@ class _CommandPaletteSheetState extends State<_CommandPaletteSheet> {
   static const _navTargets = <({String key, IconData icon})>[
     (key: 'nav.home', icon: Icons.home_outlined),
     (key: 'nav.about', icon: Icons.person_outline),
-    (key: 'nav.skills', icon: Icons.build_circle_outlined),
-    (key: 'nav.experience', icon: Icons.work_outline),
     (key: 'nav.projects', icon: Icons.rocket_launch_outlined),
+    (key: 'nav.experience', icon: Icons.work_outline),
+    (key: 'nav.skills', icon: Icons.build_circle_outlined),
     (key: 'nav.contact', icon: Icons.send_outlined),
   ];
 
@@ -216,6 +216,11 @@ class _CommandPaletteSheetState extends State<_CommandPaletteSheet> {
           onRun: () {
             final url = project.apkUrl;
             Navigator.of(context).pop();
+            // Client work without a public page: show it on this page instead.
+            if (url == null) {
+              widget.navigate('nav.projects');
+              return;
+            }
             openUrl(url, context: context);
           },
         ),

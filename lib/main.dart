@@ -4,12 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mostafa_badr_portfolio/core/services/visitor_prefs.dart';
 import 'package:mostafa_badr_portfolio/sections/portfolio_home.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/widgets/konami_easter_egg.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  VisitorPrefs.restore();
   runApp(const PortfolioApp());
 }
 
@@ -45,7 +48,7 @@ class PortfolioApp extends StatelessWidget {
           valueListenable: AppLocaleController.locale,
           builder: (context, locale, _) {
             return MaterialApp(
-              title: 'Mostafa Badr — Portfolio',
+              title: 'Mostafa Badr — Flutter Developer · Odoo ERP Specialist',
               debugShowCheckedModeBanner: false,
               scrollBehavior: const _PortfolioScrollBehavior(),
               themeMode: themeMode,

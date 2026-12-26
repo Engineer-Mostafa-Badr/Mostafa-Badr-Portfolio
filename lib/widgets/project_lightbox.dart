@@ -1,462 +1,479 @@
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_links.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
+import 'package:mostafa_badr_portfolio/core/services/page_params.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
 import 'package:mostafa_badr_portfolio/core/utils/url_launcher_service.dart';
+import 'package:mostafa_badr_portfolio/data/projects_data.dart';
 import 'package:mostafa_badr_portfolio/models/project_item.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/app_button.dart';
-import 'package:mostafa_badr_portfolio/widgets/common/bullet_list.dart';
-import 'package:mostafa_badr_portfolio/widgets/common/gradient_text.dart';
-import 'package:mostafa_badr_portfolio/widgets/common/safe_asset_image.dart';
-import 'package:mostafa_badr_portfolio/widgets/common/status_pill.dart';
-import 'package:mostafa_badr_portfolio/widgets/common/tag_chip.dart';
+import 'package:mostafa_badr_portfolio/widgets/common/square_icon_button.dart';
+import 'package:mostafa_badr_portfolio/widgets/project_stage.dart';
+import 'package:mostafa_badr_portfolio/widgets/screen_viewer.dart';
 
-/// Full case-study view for one project: screenshot gallery on one side,
-/// challenge / impact / stack and the store links on the other.
+const Color _surface = Color(0xFF0B1022);
+const Color _bodyText = Color(0xFFC3CCDA);
+const Color _faintText = Color(0xFF8A95A9);
+
+/// One project, opened: what it is and where to get it at the top, then the
+/// story, then every screen. The visitor can walk through all the projects
+/// without closing it.
 class ProjectLightboxDialog extends StatefulWidget {
   final ProjectItem project;
 
   const ProjectLightboxDialog({required this.project, super.key});
+
+  /// Opens [project], and keeps the open project in the address bar so the
+  /// page can be shared as it stands.
+  static Future<void> show(BuildContext context, ProjectItem project) async {
+    PageParams.write(PageParams.project, project.slug);
+    await showDialog<void>(
+      context: context,
+      barrierColor: const Color(0xE6030510),
+      builder: (_) => ProjectLightboxDialog(project: project),
+    );
+    PageParams.write(PageParams.project, null);
+  }
 
   @override
   State<ProjectLightboxDialog> createState() => _ProjectLightboxDialogState();
 }
 
 class _ProjectLightboxDialogState extends State<ProjectLightboxDialog> {
-  late final CarouselSliderController _carouselController =
-      CarouselSliderController();
-  int _currentIndex = 0;
+  late int _index = projectsData.indexOf(widget.project);
+
+  void _step(int by) {
+    final count = projectsData.length;
+    setState(() => _index = (_index + by + count) % count);
+    PageParams.write(PageParams.project, projectsData[_index].slug);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final device = context.deviceType;
-    final isMobile = device == DeviceType.mobile;
-    final dialogMaxWidth = context.responsive(
-      mobile: double.infinity,
-      tablet: AppSizes.dialogMaxWidthTablet,
-      desktop: AppSizes.dialogMaxWidthDesktop,
-    );
+    final isMobile = context.isMobile;
+    final project = projectsData[_index];
+    final next = projectsData[(_index + 1) % projectsData.length];
+    final radius = isMobile ? 0.0 : AppSizes.radiusXxl;
 
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.symmetric(
-        horizontal: isMobile ? AppSizes.md : AppSizes.xxxl,
-        vertical: isMobile ? AppSizes.xxl : 40,
-      ),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: dialogMaxWidth),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: AppColors.modalSurface,
+      elevation: 0,
+      insetPadding: isMobile
+          ? EdgeInsets.zero
+          : const EdgeInsets.symmetric(
+              horizontal: AppSizes.xxxl,
+              vertical: AppSizes.xxl,
             ),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black54,
-                blurRadius: 30,
-                spreadRadius: 4,
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-            child: isMobile
-                ? _MobileLayout(
-                    gallery: _buildGallery(context, desktop: false),
-                    details: _buildDetails(context),
-                  )
-                : _DesktopLayout(
-                    gallery: _buildGallery(context, desktop: true),
-                    details: _buildDetails(context),
-                  ),
-          ),
+      child: Container(
+        width: AppSizes.dialogMaxWidthDesktop,
+        height: double.infinity,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: _surface,
+          borderRadius: BorderRadius.circular(radius),
+          border: isMobile
+              ? null
+              : Border.all(color: Colors.white.withValues(alpha: 0.12)),
         ),
-      )
-          .animate()
-          .fadeIn(duration: 220.ms)
-          .scale(begin: const Offset(0.95, 0.95), end: const Offset(1, 1)),
+        child: Column(
+          children: [
+            _TopStrip(
+              index: _index,
+              accent: project.cover.accent,
+              onPrevious: () => _step(-1),
+              onNext: () => _step(1),
+            ),
+            Expanded(
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 260),
+                child: _CaseBody(
+                  key: ValueKey(project.slug),
+                  project: project,
+                  next: next,
+                  onNext: () => _step(1),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ).animate().fadeIn(duration: 220.ms).slideY(
+            begin: 0.02,
+            end: 0,
+            duration: 260.ms,
+            curve: Curves.easeOutCubic,
+          ),
     );
   }
-
-  Widget _buildGallery(BuildContext context, {required bool desktop}) {
-    return _GalleryPanel(
-      images: widget.project.images,
-      controller: _carouselController,
-      currentIndex: _currentIndex,
-      onPageChanged: (i) => setState(() => _currentIndex = i),
-      onClose: () => Navigator.of(context).pop(),
-      desktop: desktop,
-    );
-  }
-
-  Widget _buildDetails(BuildContext context) =>
-      _DetailsPanel(project: widget.project);
 }
 
-/// Side-by-side on desktop and tablet.
-///
-/// The previous version wrapped this row in an `IntrinsicHeight`, which sizes
-/// to the *unscrolled* height of the details column. A project with six impact
-/// bullets therefore forced the dialog taller than the window and overflowed.
-/// Capping the height and letting each pane scroll independently fixes it at
-/// every window size.
-class _DesktopLayout extends StatelessWidget {
-  final Widget gallery;
-  final Widget details;
+/// Stays put while the case scrolls, so closing is always one click away.
+class _TopStrip extends StatelessWidget {
+  final int index;
+  final Color accent;
+  final VoidCallback onPrevious;
+  final VoidCallback onNext;
 
-  const _DesktopLayout({required this.gallery, required this.details});
+  const _TopStrip({
+    required this.index,
+    required this.accent,
+    required this.onPrevious,
+    required this.onNext,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final maxHeight = context.heightFraction(0.86, min: 360, max: 900);
-
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: maxHeight),
+    return Container(
+      height: 62,
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.xl),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+        ),
+      ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(flex: 5, child: gallery),
-          Expanded(flex: 4, child: details),
+          Text(
+            '${index + 1}'.padLeft(2, '0'),
+            style: TextStyle(
+              color: accent,
+              fontSize: 13,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(width: AppSizes.xs + 2),
+          Text(
+            '/ ${projectsData.length}',
+            style: const TextStyle(color: _faintText, fontSize: 13),
+          ),
+          const Spacer(),
+          SquareIconButton(
+            icon: Icons.chevron_left_rounded,
+            tooltip: Tr.k(context, 'projects.previous'),
+            onTap: onPrevious,
+          ),
+          const SizedBox(width: AppSizes.sm),
+          SquareIconButton(
+            icon: Icons.chevron_right_rounded,
+            tooltip: Tr.k(context, 'projects.next'),
+            onTap: onNext,
+          ),
+          const SizedBox(width: AppSizes.xl),
+          SquareIconButton(
+            icon: Icons.close_rounded,
+            tooltip: Tr.k(context, 'common.close'),
+            onTap: () => Navigator.of(context).pop(),
+          ),
         ],
       ),
     );
   }
 }
 
-/// Stacked and scrolled as one column on phones.
-class _MobileLayout extends StatelessWidget {
-  final Widget gallery;
-  final Widget details;
+// --------------------- The case ---------------------
 
-  const _MobileLayout({required this.gallery, required this.details});
+class _CaseBody extends StatelessWidget {
+  final ProjectItem project;
+  final ProjectItem next;
+  final VoidCallback onNext;
 
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [gallery, details],
-      ),
-    );
-  }
-}
-
-class _GalleryPanel extends StatelessWidget {
-  final List<String> images;
-  final CarouselSliderController controller;
-  final int currentIndex;
-  final ValueChanged<int> onPageChanged;
-  final VoidCallback onClose;
-  final bool desktop;
-
-  const _GalleryPanel({
-    required this.images,
-    required this.controller,
-    required this.currentIndex,
-    required this.onPageChanged,
-    required this.onClose,
-    required this.desktop,
+  const _CaseBody({
+    required this.project,
+    required this.next,
+    required this.onNext,
+    super.key,
   });
 
   @override
   Widget build(BuildContext context) {
-    final hasMultiple = images.length > 1;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wide = constraints.maxWidth >= 760;
+        final gutter = wide ? 44.0 : AppSizes.xl;
+        final gap = SizedBox(height: wide ? 40 : 32);
 
-    return ColoredBox(
-      color: Colors.black.withValues(alpha: 0.4),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          // On desktop the panel fills the dialog's capped height; on mobile it
-          // gets a proportional slice of the viewport. Either way the value is
-          // bounded, so the carousel can never demand more room than exists.
-          final dotStripHeight = hasMultiple ? 35.0 : 0.0;
-          final height = desktop && constraints.hasBoundedHeight
-              ? (constraints.maxHeight - dotStripHeight).clamp(200.0, 900.0)
-              : context.heightFraction(0.42, min: 220, max: 420);
-
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(
-                height: height,
-                child: Stack(
-                  children: [
-                    CarouselSlider(
-                      carouselController: controller,
-                      items: [
-                        for (final image in images)
-                          ColoredBox(
-                            color: Colors.black.withValues(alpha: 0.3),
-                            child: SizedBox(
-                              width: double.infinity,
-                              child: SafeAssetImage(
-                                path: image,
-                                fit: BoxFit.contain,
-                                displayWidth: constraints.maxWidth,
-                              ),
-                            ),
-                          ),
-                      ],
-                      options: CarouselOptions(
-                        height: height,
-                        viewportFraction: 1.0,
-                        enableInfiniteScroll: hasMultiple,
-                        onPageChanged: (i, _) => onPageChanged(i),
-                      ),
-                    ),
-                    if (hasMultiple) ...[
-                      PositionedDirectional(
-                        start: AppSizes.sm,
-                        top: 0,
-                        bottom: 0,
-                        child: Center(
-                          child: _NavButton(
-                            icon: Icons.chevron_left,
-                            tooltip: Tr.k(context, 'projects.previousImage'),
-                            onTap: controller.previousPage,
-                          ),
-                        ),
-                      ),
-                      PositionedDirectional(
-                        end: AppSizes.sm,
-                        top: 0,
-                        bottom: 0,
-                        child: Center(
-                          child: _NavButton(
-                            icon: Icons.chevron_right,
-                            tooltip: Tr.k(context, 'projects.nextImage'),
-                            onTap: controller.nextPage,
-                          ),
-                        ),
-                      ),
-                    ],
-                    PositionedDirectional(
-                      top: AppSizes.md,
-                      end: AppSizes.md,
-                      child: _NavButton(
-                        icon: Icons.close,
-                        tooltip: Tr.k(context, 'common.close'),
-                        onTap: onClose,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (hasMultiple)
-                _PageDots(
-                  count: images.length,
-                  activeIndex: currentIndex,
-                  onTap: controller.animateToPage,
-                ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _PageDots extends StatelessWidget {
-  final int count;
-  final int activeIndex;
-  final ValueChanged<int> onTap;
-
-  const _PageDots({
-    required this.count,
-    required this.activeIndex,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 14),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: List.generate(count, (index) {
-          final active = index == activeIndex;
-          return GestureDetector(
-            onTap: () => onTap(index),
-            child: AnimatedContainer(
-              duration: AppDurations.quick,
-              margin: const EdgeInsets.symmetric(horizontal: 3),
-              width: active ? 22 : 7,
-              height: 7,
-              decoration: BoxDecoration(
-                color: active
-                    ? AppColors.gold
-                    : Colors.white.withValues(alpha: 0.25),
-                borderRadius: BorderRadius.circular(AppSizes.xs),
-              ),
+        final overview = _Block(
+          title: Tr.k(context, 'projects.challenge'),
+          child: Text(
+            project.shortDescription.t(context),
+            style: const TextStyle(
+              color: _bodyText,
+              fontSize: 14.5,
+              height: 1.75,
             ),
-          );
-        }),
-      ),
-    );
-  }
-}
-
-class _NavButton extends StatelessWidget {
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-
-  const _NavButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-          child: Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.55),
-              borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
-            ),
-            child: Icon(icon, color: Colors.white, size: 18),
           ),
-        ),
-      ),
-    );
-  }
-}
+        );
+        final stack = _Block(
+          title: Tr.k(context, 'projects.techStack'),
+          child: Wrap(
+            spacing: AppSizes.sm,
+            runSpacing: AppSizes.sm,
+            children: [for (final tech in project.techs) _TechChip(tech)],
+          ),
+        );
 
-class _DetailsPanel extends StatelessWidget {
-  final ProjectItem project;
-
-  const _DetailsPanel({required this.project});
-
-  @override
-  Widget build(BuildContext context) {
-    final isMobile = context.isMobile;
-    final statusText = project.statusLabel.t(context);
-
-    return SingleChildScrollView(
-      child: Padding(
-        padding: EdgeInsets.all(isMobile ? AppSizes.xl : 30),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (statusText.isNotEmpty)
-              StatusPill(label: statusText, color: project.statusColor),
-            const SizedBox(height: 14),
-            GradientText.titleSheen(
-              project.title.t(context),
-              style: TextStyle(
-                fontSize: isMobile ? 22 : 26,
-                fontWeight: FontWeight.w800,
-                height: 1.25,
+        return SingleChildScrollView(
+          primary: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Hero(project: project, wide: wide, gutter: gutter),
+              gap,
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: gutter),
+                child: wide
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(flex: 62, child: overview),
+                          SizedBox(width: gutter),
+                          Expanded(flex: 38, child: stack),
+                        ],
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [overview, gap, stack],
+                      ),
               ),
-            ),
-            const SizedBox(height: 22),
-            _CaseStudyBlock(
-              icon: Icons.lightbulb_outline_rounded,
-              accent: AppColors.gold,
-              label: Tr.k(context, 'projects.challenge'),
-              child: Text(
-                project.shortDescription.t(context),
-                style: TextStyle(
-                  color: Colors.grey[300],
-                  fontSize: isMobile ? 13 : 14.5,
-                  height: 1.65,
+              if (project.impactHighlights.isNotEmpty) ...[
+                gap,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: gutter),
+                  child: _Highlights(project: project, wide: wide),
                 ),
-              ),
-            ),
-            if (project.impactHighlights.isNotEmpty) ...[
-              const SizedBox(height: AppSizes.headerGap),
-              _CaseStudyBlock(
-                icon: Icons.check_circle_outline_rounded,
-                accent: AppColors.success,
-                label: Tr.k(context, 'projects.solution'),
-                child: BulletList(
-                  items: [
-                    for (final impact in project.impactHighlights)
-                      impact.t(context),
-                  ],
-                  accent: AppColors.success,
-                  fontSize: isMobile ? 12.5 : 14,
-                  // The dialog's own entrance already animates this content in;
-                  // a second stagger on top just delays the read.
-                  animate: false,
-                ),
-              ),
+              ],
+              gap,
+              _Gallery(project: project, wide: wide, gutter: gutter),
+              const SizedBox(height: 40),
+              _NextProject(project: next, gutter: gutter, onTap: onNext),
             ],
-            const SizedBox(height: AppSizes.headerGap),
-            _CaseStudyBlock(
-              icon: Icons.terminal_rounded,
-              accent: AppColors.cyan,
-              label: Tr.k(context, 'projects.techStack'),
-              child: Wrap(
-                spacing: AppSizes.sm,
-                runSpacing: AppSizes.sm,
-                children: [
-                  for (final tech in project.techs)
-                    TagChip(
-                      label: tech,
-                      accent: AppColors.cyan,
-                      size: TagChipSize.medium,
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSizes.xxl),
-            _ProjectActions(project: project),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }
 
-/// Store / site links for a project.
-///
-/// The buttons are derived from the URLs themselves via [ProjectLinkKindX], so
-/// adding a link to `projects_data.dart` gets the right icon and label with no
-/// UI change — and the previous hand-rolled `url.contains(...)` ladders that
-/// had drifted apart between the primary and secondary slots are gone.
-class _ProjectActions extends StatelessWidget {
-  final ProjectItem project;
+class _Block extends StatelessWidget {
+  final String title;
+  final Widget child;
 
-  const _ProjectActions({required this.project});
+  const _Block({required this.title, required this.child});
 
   @override
   Widget build(BuildContext context) {
-    final links = <({String url, AppButtonVariant variant})>[
-      (url: project.apkUrl, variant: AppButtonVariant.primary),
-      (url: project.repoUrl, variant: AppButtonVariant.secondary),
-      if (project.websiteUrl != null)
-        (url: project.websiteUrl!, variant: AppButtonVariant.secondary),
-    ];
-
-    return Wrap(
-      spacing: AppSizes.md - 2,
-      runSpacing: AppSizes.sm,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final link in links)
-          _ProjectLinkButton(url: link.url, variant: link.variant),
+        Text(title, style: _blockTitle),
+        const SizedBox(height: 14),
+        child,
       ],
     );
   }
 }
+
+const TextStyle _blockTitle = TextStyle(
+  color: Colors.white,
+  fontSize: 19,
+  fontWeight: FontWeight.w800,
+  height: 1.3,
+);
+
+class _TechChip extends StatelessWidget {
+  final String label;
+
+  const _TechChip(this.label);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.md, vertical: 7),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.04),
+        borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.13)),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: Color(0xFFDBE3EE),
+          fontSize: 12.5,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+}
+
+/// Name, status and links beside the app itself. Everything a visitor in a
+/// hurry needs, before any scrolling.
+class _Hero extends StatelessWidget {
+  final ProjectItem project;
+  final bool wide;
+  final double gutter;
+
+  const _Hero({
+    required this.project,
+    required this.wide,
+    required this.gutter,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final intro = Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: gutter,
+        vertical: wide ? AppSizes.xxl : 28,
+      ),
+      child: _Intro(project: project, titleSize: wide ? 40 : 28),
+    );
+
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF0F1833), _surface],
+        ),
+      ),
+      child: wide
+          ? SizedBox(
+              height: 400,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: intro,
+                    ),
+                  ),
+                  Expanded(child: ProjectStage(project: project)),
+                ],
+              ),
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                intro,
+                AspectRatio(
+                  aspectRatio: 1.5,
+                  child: ProjectStage(project: project),
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+class _Intro extends StatelessWidget {
+  final ProjectItem project;
+  final double titleSize;
+
+  const _Intro({required this.project, required this.titleSize});
+
+  @override
+  Widget build(BuildContext context) {
+    final tagline = project.taglineOf(context);
+    final links = project.links;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(
+                color: project.statusColor,
+                shape: BoxShape.circle,
+              ),
+            ),
+            const SizedBox(width: AppSizes.sm),
+            Flexible(
+              child: Text(
+                project.statusLabel.t(context),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Color(0xFFCBD5E1),
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Text(
+          project.nameOf(context),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: titleSize,
+            fontWeight: FontWeight.w800,
+            height: 1.2,
+          ),
+        ),
+        if (tagline != null) ...[
+          const SizedBox(height: AppSizes.xs + 2),
+          Text(
+            tagline,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: project.cover.accent,
+              fontSize: 16.5,
+              fontWeight: FontWeight.w600,
+              height: 1.4,
+            ),
+          ),
+        ],
+        const SizedBox(height: AppSizes.xxl),
+        if (links.isEmpty) ...[
+          Text(
+            Tr.k(context, 'projects.onRequest'),
+            style: const TextStyle(
+              color: _bodyText,
+              fontSize: 13.5,
+              height: 1.6,
+            ),
+          ),
+          const SizedBox(height: AppSizes.lg),
+        ],
+        Wrap(
+          spacing: AppSizes.md - 2,
+          runSpacing: AppSizes.md - 2,
+          children: [
+            for (var i = 0; i < links.length; i++)
+              _ProjectLinkButton(
+                url: links[i],
+                variant: i == 0
+                    ? AppButtonVariant.primary
+                    : AppButtonVariant.secondary,
+              ),
+            _CopyLinkButton(slug: project.slug),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Icon for each kind of project link.
+const Map<ProjectLinkKind, IconData> projectLinkIcons = {
+  ProjectLinkKind.playStore: Icons.shop_outlined,
+  ProjectLinkKind.appStore: Icons.apple,
+  ProjectLinkKind.website: Icons.language_rounded,
+  ProjectLinkKind.repository: Icons.code,
+  ProjectLinkKind.apkDownload: Icons.download_rounded,
+};
 
 class _ProjectLinkButton extends StatelessWidget {
   final String url;
@@ -464,67 +481,359 @@ class _ProjectLinkButton extends StatelessWidget {
 
   const _ProjectLinkButton({required this.url, required this.variant});
 
-  static const _icons = {
-    ProjectLinkKind.playStore: Icons.shop_outlined,
-    ProjectLinkKind.appStore: Icons.apple,
-    ProjectLinkKind.website: Icons.language_rounded,
-    ProjectLinkKind.repository: Icons.code,
-    ProjectLinkKind.apkDownload: Icons.download_rounded,
-  };
-
   @override
   Widget build(BuildContext context) {
     final kind = ProjectLinkKindX.fromUrl(url);
     return AppButton(
       label: Tr.k(context, kind.labelKey),
-      icon: _icons[kind],
+      icon: projectLinkIcons[kind],
       variant: variant,
       onPressed: () => openUrl(url, context: context),
     );
   }
 }
 
-/// One titled block inside the lightbox — Challenge / Solution / Stack.
-class _CaseStudyBlock extends StatelessWidget {
-  final IconData icon;
-  final Color accent;
-  final String label;
-  final Widget child;
+/// Copies a link that opens this project directly, and says so on the button.
+class _CopyLinkButton extends StatefulWidget {
+  final String slug;
 
-  const _CaseStudyBlock({
-    required this.icon,
+  const _CopyLinkButton({required this.slug});
+
+  @override
+  State<_CopyLinkButton> createState() => _CopyLinkButtonState();
+}
+
+class _CopyLinkButtonState extends State<_CopyLinkButton> {
+  bool _copied = false;
+
+  Future<void> _copy() async {
+    final lang = isArabic(context) ? '&${PageParams.lang}=ar' : '';
+    await Clipboard.setData(
+      ClipboardData(
+        text: '${AppLinks.siteUrl}/'
+            '?${PageParams.project}=${widget.slug}$lang',
+      ),
+    );
+    if (mounted) setState(() => _copied = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppButton(
+      label: Tr.k(
+        context,
+        _copied ? 'projects.linkCopied' : 'projects.copyLink',
+      ),
+      icon: _copied ? Icons.check_rounded : Icons.link_rounded,
+      variant: AppButtonVariant.accent,
+      onPressed: _copy,
+    );
+  }
+}
+
+// --------------------- Highlights ---------------------
+
+class _Highlights extends StatelessWidget {
+  final ProjectItem project;
+  final bool wide;
+
+  const _Highlights({required this.project, required this.wide});
+
+  @override
+  Widget build(BuildContext context) {
+    final items = project.impactHighlights;
+    final cards = [
+      for (var i = 0; i < items.length; i++)
+        _Highlight(
+          number: i + 1,
+          text: items[i].t(context),
+          accent: project.cover.accent,
+        ),
+    ];
+
+    final columns = wide ? 2 : 1;
+    final rows = <Widget>[
+      for (var i = 0; i < cards.length; i += columns) ...[
+        if (i > 0) const SizedBox(height: AppSizes.xxl),
+        if (columns == 1)
+          cards[i]
+        else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: cards[i]),
+              const SizedBox(width: 32),
+              Expanded(
+                child: i + 1 < cards.length
+                    ? cards[i + 1]
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+      ],
+    ];
+
+    return _Block(
+      title: Tr.k(context, 'projects.solution'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: rows,
+      ),
+    );
+  }
+}
+
+class _Highlight extends StatelessWidget {
+  final int number;
+  final String text;
+  final Color accent;
+
+  const _Highlight({
+    required this.number,
+    required this.text,
     required this.accent,
-    required this.label,
-    required this.child,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
+    // "Heading — detail" reads as a heading and its detail.
+    final dash = text.indexOf(' — ');
+    final heading = dash < 0 ? null : text.substring(0, dash);
+    final detail = dash < 0 ? text : text.substring(dash + 3);
+
+    return Container(
+      padding: const EdgeInsets.only(top: AppSizes.lg),
+      decoration: BoxDecoration(
+        // A rule on top instead of a box, so neighbours of different lengths
+        // still line up.
+        border: Border(
+          top: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '$number'.padLeft(2, '0'),
+            style: TextStyle(
+              color: accent,
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: AppSizes.sm),
+          if (heading != null) ...[
+            Text(
+              heading,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: AppSizes.xs + 2),
+          ],
+          Text(
+            _capitalised(detail),
+            style: TextStyle(
+              color: heading == null ? _bodyText : const Color(0xFFA9B4C6),
+              fontSize: 13.5,
+              height: 1.65,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String _capitalised(String text) =>
+      text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
+}
+
+// --------------------- Gallery ---------------------
+
+/// Every screen side by side. A tap opens one at full size.
+class _Gallery extends StatefulWidget {
+  final ProjectItem project;
+  final bool wide;
+  final double gutter;
+
+  const _Gallery({
+    required this.project,
+    required this.wide,
+    required this.gutter,
+  });
+
+  @override
+  State<_Gallery> createState() => _GalleryState();
+}
+
+class _GalleryState extends State<_Gallery> {
+  static const double _spacing = 22;
+
+  final ScrollController _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _scroll(double by) {
+    if (!_controller.hasClients) return;
+    _controller.animateTo(
+      (_controller.offset + by)
+          .clamp(0.0, _controller.position.maxScrollExtent),
+      duration: AppDurations.scrollTo,
+      curve: Curves.easeInOutCubic,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final style = widget.project.screenStyle;
+    final screens = widget.project.screens;
+    final width = style == ScreenStyle.window
+        ? (widget.wide ? 480.0 : 280.0)
+        : (widget.wide ? 200.0 : 160.0);
+    final height = width * ScreenFrame.heightFactor(style);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final total = screens.length * (width + _spacing) - _spacing;
+        final scrolls = total > constraints.maxWidth - widget.gutter * 2;
+        final page = constraints.maxWidth * 0.7;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, size: 15, color: accent),
-            const SizedBox(width: AppSizes.sm - 1),
-            Flexible(
-              child: Text(
-                label.toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: accent,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.2,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: widget.gutter),
+              child: SizedBox(
+                height: 40,
+                child: Row(
+                  children: [
+                    Text(Tr.k(context, 'projects.screens'), style: _blockTitle),
+                    const SizedBox(width: AppSizes.sm),
+                    Text(
+                      '${screens.length}',
+                      style: _blockTitle.copyWith(color: _faintText),
+                    ),
+                    const Spacer(),
+                    if (scrolls) ...[
+                      SquareIconButton(
+                        icon: Icons.chevron_left_rounded,
+                        tooltip: Tr.k(context, 'projects.previousImage'),
+                        onTap: () => _scroll(-page),
+                      ),
+                      const SizedBox(width: AppSizes.sm),
+                      SquareIconButton(
+                        icon: Icons.chevron_right_rounded,
+                        tooltip: Tr.k(context, 'projects.nextImage'),
+                        onTap: () => _scroll(page),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSizes.md),
+            SizedBox(
+              height: height,
+              child: ListView.separated(
+                controller: _controller,
+                scrollDirection: Axis.horizontal,
+                clipBehavior: Clip.none,
+                padding: EdgeInsets.symmetric(horizontal: widget.gutter),
+                itemCount: screens.length,
+                separatorBuilder: (_, _) => const SizedBox(width: _spacing),
+                itemBuilder: (context, index) => MouseRegion(
+                  cursor: SystemMouseCursors.zoomIn,
+                  child: GestureDetector(
+                    onTap: () => ScreenViewer.show(context, screens, index),
+                    child: SizedBox(
+                      width: width,
+                      child: Align(
+                        alignment: Alignment.topCenter,
+                        child: ScreenFrame(
+                          path: screens[index],
+                          width: width,
+                          style: style,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
           ],
+        );
+      },
+    );
+  }
+}
+
+// --------------------- Next project ---------------------
+
+class _NextProject extends StatelessWidget {
+  final ProjectItem project;
+  final double gutter;
+  final VoidCallback onTap;
+
+  const _NextProject({
+    required this.project,
+    required this.gutter,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white.withValues(alpha: 0.03),
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: gutter, vertical: 26),
+          decoration: BoxDecoration(
+            border: Border(
+              top: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+            ),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      Tr.k(context, 'projects.next'),
+                      style: const TextStyle(color: _faintText, fontSize: 12.5),
+                    ),
+                    const SizedBox(height: AppSizes.xs),
+                    Text(
+                      project.nameOf(context),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.arrow_forward_rounded,
+                size: 24,
+                color: project.cover.accent,
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: AppSizes.md - 2),
-        child,
-      ],
+      ),
     );
   }
 }

@@ -76,7 +76,7 @@ class _ImageCover extends StatelessWidget {
         AnimatedScale(
           duration: const Duration(milliseconds: 420),
           curve: Curves.easeOutCubic,
-          scale: hovering ? 1.08 : 1.0,
+          scale: hovering ? 1.03 : 1.0,
           child: Image.asset(
             imagePath,
             fit: BoxFit.cover,

@@ -38,12 +38,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   google_fonts: ^6.3.2
   url_launcher: ^6.3.2
-  carousel_slider: ^5.1.1
-  animate_do: ^4.2.0
   flutter_animate: ^4.5.2
-  font_awesome_flutter: ^10.12.0
-  animated_text_kit: ^4.3.0
-  visibility_detector: ^0.4.0+2
+  font_awesome_flutter: ^11.0.0
   http: ^1.2.2
   web: ^1.1.1
 
@@ -67,6 +63,8 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  shaders:
+    - shaders/backdrop.frag
 
   # To add assets to your application, add an assets section, like this:
   assets:
@@ -74,16 +72,17 @@ flutter:
     - assets/images/captain_drive/
     - assets/images/certificates/
     - assets/images/ecommerce/
-    - assets/images/fortynine/
     - assets/images/haj/
-    - assets/images/logo/
-    - assets/images/my_photo/
     - assets/images/rack/
     - assets/images/saqqar/
     - assets/images/sijil/
     - assets/images/sprints/
     - assets/images/visits/
     - assets/images/hr/
+    - assets/images/hero/
+    - assets/images/shubbak/
+    - assets/images/mandoob/
+    - assets/images/pharmacy/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

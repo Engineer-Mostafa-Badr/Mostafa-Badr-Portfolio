@@ -1,15 +1,16 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
 import 'package:mostafa_badr_portfolio/data/projects_data.dart';
 import 'package:mostafa_badr_portfolio/models/project_item.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/tag_chip.dart';
 import 'package:mostafa_badr_portfolio/widgets/project_cover.dart';
 import 'package:mostafa_badr_portfolio/widgets/project_lightbox.dart';
+import 'package:mostafa_badr_portfolio/widgets/project_showcase.dart';
+import 'package:mostafa_badr_portfolio/widgets/scroll_reveal.dart';
 import 'package:mostafa_badr_portfolio/widgets/section_header.dart';
 
 class ProjectsSection extends StatefulWidget {
@@ -21,41 +22,131 @@ class ProjectsSection extends StatefulWidget {
 
 class _ProjectsSectionState extends State<ProjectsSection> {
   ProjectCategory? _activeFilter;
+  bool _showAll = false;
 
-  List<ProjectItem> get _visible {
-    final filter = _activeFilter;
-    if (filter == null) return projectsData;
-    return projectsData
-        .where((p) => p.categories.contains(filter))
-        .toList(growable: false);
-  }
+  List<ProjectItem> get _leading =>
+      [for (final p in projectsData) if (p.showcase.isNotEmpty) p];
+
+  List<ProjectItem> get _others =>
+      [for (final p in projectsData) if (p.showcase.isEmpty) p];
 
   @override
   Widget build(BuildContext context) {
-    final visible = _visible;
+    final filter = _activeFilter;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(
-          eyebrow: Tr.k(context, 'projects.eyebrow'),
           title: Tr.k(context, 'projects.title'),
           subtitle: Tr.k(context, 'projects.subtitle'),
-          icon: Icons.rocket_launch_outlined,
         ),
         _CategoryFilterRow(
-          active: _activeFilter,
+          active: filter,
           onChange: (cat) => setState(() => _activeFilter = cat),
         ),
         const SizedBox(height: AppSizes.lg),
-        if (visible.isEmpty)
-          const _EmptyState()
+        if (filter == null)
+          ..._everything(context)
         else
-          _ProjectGrid(
-            projects: visible,
-            filterKey: _activeFilter?.name ?? 'all',
-          ),
+          ..._filtered(filter),
       ],
+    );
+  }
+
+  /// Leading projects as full panels, the rest as cards.
+  List<Widget> _everything(BuildContext context) {
+    final leading = _leading;
+    final others = _others;
+    // Whole rows at three, two and one column.
+    const firstBatch = 6;
+    final hidden = others.length - firstBatch;
+    final shown = _showAll || hidden <= 0
+        ? others
+        : others.sublist(0, firstBatch);
+
+    return [
+      for (var i = 0; i < leading.length; i++) ...[
+        if (i > 0) const SizedBox(height: AppSizes.xl),
+        ScrollReveal(
+          key: ValueKey('showcase-${leading[i].slug}'),
+          child: ProjectShowcase(project: leading[i], index: i),
+        ),
+      ],
+      const SizedBox(height: 40),
+      Text(
+        Tr.k(context, 'projects.more'),
+        style: TextStyle(
+          color: AppPalette.of(context).textPrimary,
+          fontSize: 20,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+      const SizedBox(height: AppSizes.lg),
+      _ProjectGrid(projects: shown, filterKey: 'all'),
+      if (hidden > 0) ...[
+        const SizedBox(height: AppSizes.xxl),
+        Center(
+          child: _ShowAllButton(
+            showingAll: _showAll,
+            hidden: hidden,
+            onTap: () => setState(() => _showAll = !_showAll),
+          ),
+        ),
+      ],
+    ];
+  }
+
+  List<Widget> _filtered(ProjectCategory filter) {
+    final matches = [
+      for (final p in projectsData)
+        if (p.categories.contains(filter)) p,
+    ];
+    return [
+      if (matches.isEmpty)
+        const _EmptyState()
+      else
+        _ProjectGrid(projects: matches, filterKey: filter.name),
+    ];
+  }
+}
+
+class _ShowAllButton extends StatelessWidget {
+  final bool showingAll;
+  final int hidden;
+  final VoidCallback onTap;
+
+  const _ShowAllButton({
+    required this.showingAll,
+    required this.hidden,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+
+    return OutlinedButton.icon(
+      onPressed: onTap,
+      style: OutlinedButton.styleFrom(
+        foregroundColor: palette.textPrimary,
+        backgroundColor: palette.pillBackground,
+        side: BorderSide(color: palette.cardBorderStrong),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSizes.radiusLg),
+        ),
+      ),
+      icon: Icon(
+        showingAll ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+        size: 18,
+      ),
+      label: Text(
+        showingAll
+            ? Tr.k(context, 'projects.showLess')
+            : Tr.k(context, 'projects.showAll').replaceAll('{n}', '$hidden'),
+        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+      ),
     );
   }
 }
@@ -70,21 +161,21 @@ class _ProjectGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveBuilder(
       builder: (context, constraints, device) {
-        final columns = device == DeviceType.mobile ? 1 : 2;
+        final columns = switch (device) {
+          DeviceType.desktop => 3,
+          DeviceType.tablet => 2,
+          DeviceType.mobile => 1,
+        };
 
-        // Aspect ratio is derived from the real cell width rather than picked
-        // per device class. A card needs a roughly fixed body height (title,
-        // two lines of copy, a tag row); expressing that as a ratio keeps the
-        // cover proportional at any width instead of squashing it on the
-        // in-between sizes a fixed ratio never accounted for.
+        // Derived from the real cell width: the text needs a fixed height, and
+        // the cover keeps its own shape at any width.
         final spacing = AppSizes.headerGap;
         final available = constraints.hasBoundedWidth
             ? constraints.maxWidth
             : context.screenWidth;
         final cellWidth = (available - spacing * (columns - 1)) / columns;
-        final bodyHeight = device == DeviceType.mobile ? 140.0 : 156.0;
-        final coverHeight = cellWidth * 0.62;
-        final ratio = cellWidth / (coverHeight + bodyHeight);
+        final coverHeight = cellWidth * (507 / 900); // the covers' own shape
+        final ratio = cellWidth / (coverHeight + _cardBodyHeight);
 
         return GridView.builder(
           shrinkWrap: true,
@@ -97,28 +188,10 @@ class _ProjectGrid extends StatelessWidget {
             childAspectRatio: ratio,
           ),
           itemBuilder: (context, index) {
-            return ProjectCard(
-              project: projects[index],
+            return ScrollReveal(
               key: ValueKey('$filterKey-${projects[index].title.en}'),
-            )
-                .animate()
-                .fadeIn(
-                  duration: 600.ms,
-                  delay: Duration(milliseconds: 90 * index),
-                  curve: Curves.easeOut,
-                )
-                .slideY(
-                  begin: 0.12,
-                  end: 0,
-                  curve: Curves.easeOutCubic,
-                  duration: 600.ms,
-                )
-                .scaleXY(
-                  begin: 0.96,
-                  end: 1.0,
-                  curve: Curves.easeOutCubic,
-                  duration: 600.ms,
-                );
+              child: ProjectCard(project: projects[index]),
+            );
           },
         );
       },
@@ -223,6 +296,7 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     final cat = category;
     final label = cat == null
         ? Tr.k(context, 'projects.filter.all')
@@ -238,11 +312,9 @@ class _FilterChip extends StatelessWidget {
         gradient: isActive
             ? const LinearGradient(colors: AppColors.brandSweep)
             : null,
-        color: isActive ? null : Colors.white.withValues(alpha: 0.04),
+        color: isActive ? null : palette.pillBackground,
         border: Border.all(
-          color: isActive
-              ? Colors.transparent
-              : Colors.white.withValues(alpha: 0.10),
+          color: isActive ? Colors.transparent : palette.pillBorder,
         ),
       ),
       child: Material(
@@ -261,7 +333,7 @@ class _FilterChip extends StatelessWidget {
                 Text(
                   label,
                   style: TextStyle(
-                    color: isActive ? Colors.black : Colors.grey[200],
+                    color: isActive ? Colors.black : palette.textSecondary,
                     fontWeight: FontWeight.w700,
                     fontSize: 12.5,
                     letterSpacing: 0.2,
@@ -276,13 +348,13 @@ class _FilterChip extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isActive
                         ? Colors.black.withValues(alpha: 0.20)
-                        : Colors.white.withValues(alpha: 0.08),
+                        : palette.pillBorder,
                     borderRadius: BorderRadius.circular(AppSizes.radiusMd),
                   ),
                   child: Text(
                     '$count',
                     style: TextStyle(
-                      color: isActive ? Colors.black : Colors.grey[300],
+                      color: isActive ? Colors.black : palette.textSecondary,
                       fontWeight: FontWeight.w800,
                       fontSize: 10.5,
                     ),
@@ -297,6 +369,9 @@ class _FilterChip extends StatelessWidget {
   }
 }
 
+/// Name, tagline and a tag row.
+const double _cardBodyHeight = 126;
+
 class ProjectCard extends StatefulWidget {
   final ProjectItem project;
 
@@ -308,60 +383,17 @@ class ProjectCard extends StatefulWidget {
 
 class _ProjectCardState extends State<ProjectCard> {
   bool _hovering = false;
-  Offset _localPointer = Offset.zero;
-  Size _cardSize = Size.zero;
 
-  void _open() {
-    showDialog<void>(
-      context: context,
-      barrierColor: Colors.black87,
-      builder: (_) => ProjectLightboxDialog(project: widget.project),
-    );
-  }
-
-  void _onHover(PointerHoverEvent event) {
-    final renderBox = context.findRenderObject() as RenderBox?;
-    if (renderBox == null || !renderBox.hasSize) return;
-    setState(() {
-      _localPointer = event.localPosition;
-      _cardSize = renderBox.size;
-    });
-  }
-
-  /// Maps cursor position to a small 3D tilt (max ~5°). Falls back to a plain
-  /// lift when the pointer position is unknown or tilt is disabled.
-  Matrix4 _tiltTransform(bool enabled) {
-    if (!enabled ||
-        !_hovering ||
-        _cardSize.width == 0 ||
-        _cardSize.height == 0) {
-      return Matrix4.identity()
-        ..translateByDouble(0.0, _hovering ? -6.0 : 0.0, 0.0, 1.0);
-    }
-    final dx = (_localPointer.dx / _cardSize.width) - 0.5;
-    final dy = (_localPointer.dy / _cardSize.height) - 0.5;
-    return Matrix4.identity()
-      ..setEntry(3, 2, 0.0012) // perspective
-      ..rotateX(-dy * 0.08)
-      ..rotateY(dx * 0.08)
-      ..translateByDouble(0.0, -6.0, 0.0, 1.0);
-  }
+  void _open() => ProjectLightboxDialog.show(context, widget.project);
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = context.isMobile;
-    // Pointer tilt is meaningless without a pointer, and the extra rebuilds
-    // are wasted work on a phone.
-    final tiltEnabled = !isMobile;
-
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovering = true),
       onExit: (_) => setState(() {
         _hovering = false;
-        _localPointer = Offset.zero;
       }),
-      onHover: tiltEnabled ? _onHover : null,
       child: GestureDetector(
         onTap: _open,
         child: Semantics(
@@ -371,7 +403,7 @@ class _ProjectCardState extends State<ProjectCard> {
             duration: AppDurations.fast,
             curve: Curves.easeOut,
             transformAlignment: Alignment.center,
-            transform: _tiltTransform(tiltEnabled),
+            transform: Matrix4.translationValues(0, _hovering ? -4 : 0, 0),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppSizes.radiusXl),
               gradient: LinearGradient(
@@ -404,12 +436,11 @@ class _ProjectCardState extends State<ProjectCard> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(AppSizes.radiusXl),
               child: ColoredBox(
-                color: Colors.black.withValues(alpha: 0.30),
+                color: AppPalette.of(context).cardSurface,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
-                      flex: 5,
                       child: Stack(
                         children: [
                           Positioned.fill(
@@ -430,12 +461,11 @@ class _ProjectCardState extends State<ProjectCard> {
                         ],
                       ),
                     ),
-                    Expanded(
-                      flex: 4,
+                    SizedBox(
+                      height: _cardBodyHeight,
                       child: _CardBody(
                         project: widget.project,
                         hovering: _hovering,
-                        isMobile: isMobile,
                       ),
                     ),
                   ],
@@ -452,63 +482,61 @@ class _ProjectCardState extends State<ProjectCard> {
 class _CardBody extends StatelessWidget {
   final ProjectItem project;
   final bool hovering;
-  final bool isMobile;
 
-  const _CardBody({
-    required this.project,
-    required this.hovering,
-    required this.isMobile,
-  });
+  const _CardBody({required this.project, required this.hovering});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(isMobile ? 14 : AppSizes.lg),
+      padding: const EdgeInsets.all(AppSizes.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            project.title.t(context),
+            project.nameOf(context),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+              height: 1.3,
+            ),
+          ),
+          const SizedBox(height: AppSizes.xs),
+          Text(
+            // A project whose title has no second half shows its cover line.
+            project.taglineOf(context) ?? project.cover.subtitle.t(context),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: isMobile ? 15 : 17,
-              fontWeight: FontWeight.w800,
-              color: Colors.white,
-              height: 1.25,
+              color: Colors.grey[400],
+              fontSize: 13,
+              height: 1.4,
             ),
           ),
-          const SizedBox(height: AppSizes.xs + 2),
-          Expanded(
-            child: Text(
-              project.shortDescription.t(context),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: Colors.grey[400],
-                fontSize: isMobile ? 12 : 13,
-                height: 1.5,
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSizes.md - 2),
+          const Spacer(),
           Row(
             children: [
               Expanded(
-                child: Wrap(
-                  spacing: AppSizes.xs + 2,
-                  runSpacing: AppSizes.xs + 2,
-                  // One line of tags only — a second run would push the "View"
-                  // affordance out of the fixed-height card body.
-                  children: [
-                    for (final tech in project.techs.take(2))
-                      TagChip(
-                        label: tech,
-                        accent: Colors.grey.shade300,
-                        size: TagChipSize.tiny,
-                        muted: true,
-                      ),
-                  ],
+                child: SizedBox(
+                  height: 26,
+                  // One line of tags. Any that do not fit are left out.
+                  child: ClipRect(
+                    child: Wrap(
+                      spacing: AppSizes.xs + 2,
+                      runSpacing: AppSizes.xl,
+                      children: [
+                        for (final tech in project.techs.take(3))
+                          TagChip(
+                            label: tech,
+                            accent: Colors.grey.shade300,
+                            size: TagChipSize.tiny,
+                            muted: true,
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(width: AppSizes.sm),

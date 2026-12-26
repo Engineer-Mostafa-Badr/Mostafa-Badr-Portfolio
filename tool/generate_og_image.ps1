@@ -1,4 +1,4 @@
-# Generates web/og-image.png (1200x630) for Open Graph social card sharing.
+﻿# Generates web/og-image.png (1200x630) for Open Graph social card sharing.
 # Run from the project root:
 #   pwsh -File tool/generate_og_image.ps1
 # Or:
@@ -58,7 +58,7 @@ $g.FillRectangle($underlineBrush, $underlineRect)
 # --- Role line ---
 $roleFont = New-Object System.Drawing.Font('Segoe UI Semibold', 40)
 $roleBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 64, 196, 255))
-$g.DrawString('Mid-Level Flutter Developer', $roleFont, $roleBrush, 80, 250)
+$g.DrawString('Flutter Developer', $roleFont, $roleBrush, 80, 250)
 
 # --- Tagline ---
 $tagFont = New-Object System.Drawing.Font('Segoe UI', 26)
@@ -75,17 +75,17 @@ function Draw-Stat ($x, $value, $label, $r, $gc, $b) {
     $labelBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 180, 180, 200))
     $g.DrawString($label, $labelFont, $labelBrush, $x, 500)
 }
-Draw-Stat 80  '6'    'LIVE APPS'        64 196 255
-Draw-Stat 320 '4'    'ODOO ECOSYSTEM'   34 211 238
-Draw-Stat 600 '2.5+' 'YEARS'            255 215 0
+Draw-Stat 80  '8'    'LIVE APPS'        64 196 255
+Draw-Stat 320 '7'    'ODOO APPS'        34 211 238
+Draw-Stat 600 '2+' 'YEARS'            255 215 0
 
 # --- "Available" pill (top-right) ---
 $pillFont = New-Object System.Drawing.Font('Segoe UI', 18, [System.Drawing.FontStyle]::Bold)
 $pillBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 52, 211, 153))
 $pillBgBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(40, 52, 211, 153))
-$pillRect = New-Object System.Drawing.RectangleF 900, 80, 240, 50
+$pillRect = New-Object System.Drawing.RectangleF 860, 80, 280, 50
 $g.FillRectangle($pillBgBrush, $pillRect)
-$g.DrawString('● Available for hire', $pillFont, $pillBrush, 920, 92)
+$g.DrawString('● Available for hire', $pillFont, $pillBrush, 875, 87)
 
 # --- Save ---
 $bitmap.Save($outPath, [System.Drawing.Imaging.ImageFormat]::Png)

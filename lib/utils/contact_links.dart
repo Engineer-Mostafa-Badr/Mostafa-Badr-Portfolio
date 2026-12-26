@@ -17,7 +17,7 @@ class ContactMessages {
 
   static const String _scheduleAr =
       'مرحباً مصطفى،\n\n'
-      'شفت بورتفوليوك و حابب نحجز call عشان نتكلم في فرصة عمل / مشروع.\n\n'
+      'شفت بورتفوليوك وحابب نحجز call عشان نتكلم في فرصة عمل / مشروع.\n\n'
       'متى يناسبك خلال الأسبوع القادم؟';
 
   static const String _hireEn =

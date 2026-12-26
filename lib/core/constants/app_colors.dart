@@ -66,7 +66,7 @@ class AppColors {
   static const List<Color> ctaBanner = [
     slate900,
     Color(0xFF1E3A8A),
-    Color(0xFF06B6D4),
+    Color(0xFF0E7490),
   ];
 
   // ── Reusable gradients ─────────────────────────────────────────────────
@@ -127,13 +127,6 @@ class ProjectPalette {
     Color(0xFF10B981),
   ];
   static const Color alawalyAccent = Color(0xFF34D399);
-
-  static const List<Color> fortyNine = [
-    Color(0xFF7F1D1D),
-    Color(0xFFB91C1C),
-    Color(0xFFEF4444),
-  ];
-  static const Color fortyNineAccent = Color(0xFFFCA5A5);
 
   static const List<Color> saqqar = [
     Color(0xFF1F3C88),

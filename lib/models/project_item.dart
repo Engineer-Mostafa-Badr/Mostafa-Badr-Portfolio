@@ -32,7 +32,7 @@ class ProjectCoverSpec {
   });
 }
 
-enum ProjectCategory { erp, realEstate, ecommerce, superApp, rideHailing, ar }
+enum ProjectCategory { erp, realEstate, ecommerce, rideHailing, ar, desktop, offline }
 
 extension ProjectCategoryX on ProjectCategory {
   String get labelKey {
@@ -43,23 +43,41 @@ extension ProjectCategoryX on ProjectCategory {
         return 'projects.cat.realEstate';
       case ProjectCategory.ecommerce:
         return 'projects.cat.ecommerce';
-      case ProjectCategory.superApp:
-        return 'projects.cat.superApp';
       case ProjectCategory.rideHailing:
         return 'projects.cat.rideHailing';
       case ProjectCategory.ar:
         return 'projects.cat.ar';
+      case ProjectCategory.desktop:
+        return 'projects.cat.desktop';
+      case ProjectCategory.offline:
+        return 'projects.cat.offline';
     }
   }
 }
 
+/// How a project's screens are presented.
+enum ScreenStyle {
+  /// Plain phone screenshots, drawn inside a phone.
+  phone,
+
+  /// Desktop screenshots, drawn inside a window.
+  window,
+
+  /// Store artwork that already shows a device, so it gets no frame.
+  poster,
+}
+
 class ProjectItem {
+  /// Used in shared links: `?project=<slug>`. Do not change once published.
+  final String slug;
   final L18n title;
   final L18n shortDescription;
   final ProjectCoverSpec cover;
   final List<String> images;
-  final String apkUrl;
-  final String repoUrl;
+
+  /// Store or download links. Null for client work that has no public page.
+  final String? apkUrl;
+  final String? repoUrl;
 
   /// Optional third link (product site / landing page). When provided, the
   /// lightbox renders an extra "Website" action next to the store buttons.
@@ -71,13 +89,20 @@ class ProjectItem {
   final bool featured;
   final List<ProjectCategory> categories;
 
+  /// Screens for the full-width panel, leading one first. Projects without
+  /// any appear as an ordinary card.
+  final List<String> showcase;
+
+  final ScreenStyle screenStyle;
+
   const ProjectItem({
+    required this.slug,
     required this.title,
     required this.shortDescription,
     required this.cover,
     required this.images,
-    required this.apkUrl,
-    required this.repoUrl,
+    this.apkUrl,
+    this.repoUrl,
     this.websiteUrl,
     required this.techs,
     required this.statusLabel,
@@ -85,5 +110,33 @@ class ProjectItem {
     required this.impactHighlights,
     this.featured = false,
     this.categories = const [],
+    this.showcase = const [],
+    this.screenStyle = ScreenStyle.phone,
   });
+
+  static final RegExp _titleBreak = RegExp(r'\s+[—–]\s+');
+
+  /// The part of the title before the dash.
+  String nameOf(BuildContext context) =>
+      title.t(context).split(_titleBreak).first;
+
+  /// The part of the title after the dash, if it has one.
+  String? taglineOf(BuildContext context) {
+    final parts = title.t(context).split(_titleBreak);
+    return parts.length < 2 ? null : parts.sublist(1).join(' — ');
+  }
+
+  /// Every screen, the strongest ones first.
+  List<String> get screens => [
+        ...showcase,
+        for (final image in images)
+          if (!showcase.contains(image)) image,
+      ];
+
+  /// Every public link, stores first.
+  List<String> get links => [
+        if (apkUrl != null) apkUrl!,
+        if (repoUrl != null) repoUrl!,
+        if (websiteUrl != null) websiteUrl!,
+      ];
 }

@@ -1,20 +1,31 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
-import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
-import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
-import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
-import 'package:mostafa_badr_portfolio/utils/scroll_notifier.dart';
+import 'dart:ui' as ui;
 
-/// Drifting gradient orbs behind the whole page.
+import 'package:flutter/material.dart';
+import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
+
+/// The looks the page backdrop can take. The order matches `uStyle` in
+/// `shaders/backdrop.frag`.
+enum BackdropStyle {
+  /// Soft light beams from above, over a fine grid.
+  beams,
+
+  /// The glowing edge of a large sphere rising from the bottom of the page.
+  horizon,
+}
+
+/// The backdrop behind the whole page, drawn on the GPU by
+/// `shaders/backdrop.frag`.
 ///
-/// Rewritten as a single [CustomPainter] driven by a merged [Listenable].
-/// The previous version rebuilt a `Stack` of four `Container`s inside an
-/// `AnimatedBuilder` nested in a `ValueListenableBuilder` — that is a full
-/// widget-tree rebuild plus layout on every animation frame *and* every scroll
-/// pixel, for something that is purely decorative. Painting it directly skips
-/// build and layout entirely: same visuals, a fraction of the cost, and the
-/// [RepaintBoundary] keeps the repaint off the rest of the page.
+/// It moves slowly at one constant pace and ignores the mouse and the scroll
+/// on purpose: nothing here should pull the eye away from the text in front.
 class AnimatedBackground extends StatefulWidget {
+  /// Change this one word to switch the look of the whole site.
+  static const BackdropStyle style = BackdropStyle.beams;
+
+  /// One full, seamless loop. Longer means slower.
+  static const Duration loop = Duration(seconds: 75);
+
   const AnimatedBackground({super.key});
 
   @override
@@ -22,170 +33,111 @@ class AnimatedBackground extends StatefulWidget {
 }
 
 class _AnimatedBackgroundState extends State<AnimatedBackground>
-    with TickerProviderStateMixin {
-  late final AnimationController _slow = AnimationController(
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _time = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 18),
-  )..repeat();
+    duration: AnimatedBackground.loop,
+  );
 
-  late final AnimationController _medium = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 10),
-  )..repeat(reverse: true);
+  ui.FragmentShader? _shader;
 
-  late final Listenable _repaint =
-      Listenable.merge([_slow, _medium, AppScroll.offset]);
+  @override
+  void initState() {
+    super.initState();
+    _loadShader();
+  }
+
+  Future<void> _loadShader() async {
+    try {
+      final program = await ui.FragmentProgram.fromAsset(
+        'shaders/backdrop.frag',
+      );
+      if (!mounted) return;
+      setState(() => _shader = program.fragmentShader());
+    } catch (error) {
+      // Decoration only: without the shader the plain gradient stays.
+      debugPrint('Backdrop shader unavailable: $error');
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Honour the system's "reduce motion" setting with a still backdrop.
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _time.stop();
+    } else if (!_time.isAnimating) {
+      _time.repeat();
+    }
+  }
 
   @override
   void dispose() {
-    _slow.dispose();
-    _medium.dispose();
+    _time.dispose();
+    _shader?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final isLight = isLightMode(context);
-    final orbScale = context.responsive(
-      mobile: 0.55,
-      tablet: 0.75,
-      desktop: 1.0,
-    );
+    final shader = _shader;
 
     return RepaintBoundary(
-      child: CustomPaint(
-        painter: _BackdropPainter(
-          repaint: _repaint,
-          slow: _slow,
-          medium: _medium,
-          scroll: AppScroll.offset,
-          orbScale: orbScale,
-          isLight: isLight,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: isLight ? AppColors.backdropLight : AppColors.backdropDark,
+          ),
         ),
-        // Expands to fill the Stack it sits in without needing a child.
-        size: Size.infinite,
+        child: SizedBox.expand(
+          // Fades in over the gradient once the shader has loaded.
+          child: AnimatedOpacity(
+            opacity: shader == null ? 0 : 1,
+            duration: const Duration(milliseconds: 900),
+            child: shader == null
+                ? null
+                : CustomPaint(
+                    painter: _BackdropPainter(
+                      shader: shader,
+                      time: _time,
+                      isLight: isLight,
+                    ),
+                    size: Size.infinite,
+                  ),
+          ),
+        ),
       ),
     );
   }
 }
 
 class _BackdropPainter extends CustomPainter {
-  final Animation<double> slow;
-  final Animation<double> medium;
-  final ValueListenable<double> scroll;
-  final double orbScale;
+  final ui.FragmentShader shader;
+  final Animation<double> time;
   final bool isLight;
 
   _BackdropPainter({
-    required Listenable repaint,
-    required this.slow,
-    required this.medium,
-    required this.scroll,
-    required this.orbScale,
+    required this.shader,
+    required this.time,
     required this.isLight,
-  }) : super(repaint: repaint);
+  }) : super(repaint: time);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    final s = slow.value;
-    final m = medium.value;
-    final offset = scroll.value;
-
-    _paintBaseGradient(canvas, rect);
-
-    final orbOpacity = isLight ? 0.18 : 0.10;
-
-    // Each orb drifts at its own fraction of the scroll offset so they
-    // decouple visually instead of moving as one sheet.
-    _paintOrb(
-      canvas,
-      center: Offset(40 + 120 * s, 60 + 40 * (1 - m) - offset * 0.12),
-      diameter: 320 * orbScale,
-      color: AppColors.gold,
-      opacity: orbOpacity,
-    );
-    _paintOrb(
-      canvas,
-      center: Offset(
-        size.width - (30 + 90 * (1 - s)),
-        250 + 100 * m - offset * 0.08,
-      ),
-      diameter: 360 * orbScale,
-      color: AppColors.cyan,
-      opacity: orbOpacity,
-    );
-    _paintOrb(
-      canvas,
-      center: Offset(
-        100 + 60 * m,
-        size.height - (80 + 80 * (1 - s)) + offset * 0.18,
-      ),
-      diameter: 300 * orbScale,
-      color: AppColors.purple,
-      opacity: orbOpacity - 0.01,
-    );
-
-    _paintVignette(canvas, rect);
-  }
-
-  void _paintBaseGradient(Canvas canvas, Rect rect) {
-    final colors = isLight ? AppColors.backdropLight : AppColors.backdropDark;
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Colors.transparent, Colors.transparent],
-        ).createShader(rect)
-        ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: colors,
-        ).createShader(rect),
-    );
-  }
-
-  void _paintOrb(
-    Canvas canvas, {
-    required Offset center,
-    required double diameter,
-    required Color color,
-    required double opacity,
-  }) {
-    final radius = diameter / 2;
-    // Top-left anchored like the original Positioned boxes, so the drift
-    // geometry matches the previous design exactly.
-    final orbCenter = center + Offset(radius, radius);
-    final bounds = Rect.fromCircle(center: orbCenter, radius: radius);
-
-    canvas.drawCircle(
-      orbCenter,
-      radius,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [color.withValues(alpha: opacity), Colors.transparent],
-        ).createShader(bounds),
-    );
-  }
-
-  void _paintVignette(Canvas canvas, Rect rect) {
-    final color = isLight
-        ? Colors.white.withValues(alpha: 0.20)
-        : Colors.black.withValues(alpha: 0.35);
-
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = RadialGradient(
-          radius: 1.3,
-          colors: [Colors.transparent, color],
-        ).createShader(rect),
-    );
+    if (size.isEmpty) return;
+    shader
+      ..setFloat(0, size.width)
+      ..setFloat(1, size.height)
+      ..setFloat(2, time.value)
+      ..setFloat(3, AnimatedBackground.style.index.toDouble())
+      ..setFloat(4, isLight ? 1 : 0);
+    canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
   }
 
   @override
   bool shouldRepaint(covariant _BackdropPainter old) =>
-      old.orbScale != orbScale || old.isLight != isLight;
+      old.isLight != isLight || old.shader != shader;
 }

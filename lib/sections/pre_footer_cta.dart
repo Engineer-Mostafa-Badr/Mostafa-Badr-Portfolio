@@ -23,6 +23,9 @@ class PreFooterCta extends StatelessWidget {
     final ar = isArabic(context);
 
     return Container(
+      width: double.infinity,
+      // Clips the glows to the banner's own rounded edge.
+      clipBehavior: Clip.antiAlias,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 22 : 48,
         vertical: isMobile ? 36 : 56,
@@ -43,87 +46,85 @@ class PreFooterCta extends StatelessWidget {
           ),
         ],
       ),
-      child: ClipRect(
-        // The decorative orbs are positioned outside the content box; clipping
-        // keeps them from bleeding past the banner's rounded corners.
-        child: Stack(
-          children: [
-            const Positioned(
-              top: -40,
-              right: -40,
-              child: _GlowOrb(size: 200, color: AppColors.gold),
-            ),
-            const Positioned(
-              bottom: -60,
-              left: -60,
-              child: _GlowOrb(size: 240, color: AppColors.purple),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const _AvailabilityEyebrow(),
-                const SizedBox(height: AppSizes.xl),
-                GradientText.titleSheen(
-                  Tr.k(context, 'cta.headline'),
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: [
+          const Positioned(
+            top: -40,
+            right: -40,
+            child: _GlowOrb(size: 200, color: AppColors.gold),
+          ),
+          const Positioned(
+            bottom: -60,
+            left: -60,
+            child: _GlowOrb(size: 240, color: AppColors.purple),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const _AvailabilityEyebrow(),
+              const SizedBox(height: AppSizes.xl),
+              GradientText.titleSheen(
+                Tr.k(context, 'cta.headline'),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: isMobile ? 26 : 38,
+                  fontWeight: FontWeight.w900,
+                  height: 1.2,
+                  letterSpacing: -0.5,
+                ),
+              ),
+              const SizedBox(height: AppSizes.md),
+              ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppSizes.ctaCopyMaxWidth,
+                ),
+                child: Text(
+                  Tr.k(context, 'cta.body'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: isMobile ? 26 : 38,
-                    fontWeight: FontWeight.w900,
-                    height: 1.2,
-                    letterSpacing: -0.5,
+                    color: Colors.white.withValues(alpha: 0.88),
+                    fontSize: isMobile ? 14 : 16,
+                    fontWeight: FontWeight.w500,
+                    height: 1.6,
                   ),
                 ),
-                const SizedBox(height: AppSizes.md),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AppSizes.ctaCopyMaxWidth,
-                  ),
-                  child: Text(
-                    Tr.k(context, 'cta.body'),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.88),
-                      fontSize: isMobile ? 14 : 16,
-                      fontWeight: FontWeight.w500,
-                      height: 1.6,
+              ),
+              const SizedBox(height: 28),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: AppSizes.md,
+                runSpacing: AppSizes.md,
+                children: [
+                  AppButton(
+                    label: Tr.k(context, 'hero.ctaScheduleCall'),
+                    icon: Icons.event_available_outlined,
+                    size: isMobile
+                        ? AppButtonSize.medium
+                        : AppButtonSize.large,
+                    onPressed: () => openUrl(
+                      scheduleCallLink(arabic: ar),
+                      context: context,
                     ),
                   ),
-                ),
-                const SizedBox(height: 28),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: AppSizes.md,
-                  runSpacing: AppSizes.md,
-                  children: [
-                    AppButton(
-                      label: Tr.k(context, 'hero.ctaScheduleCall'),
-                      icon: Icons.event_available_outlined,
-                      size: isMobile
-                          ? AppButtonSize.medium
-                          : AppButtonSize.large,
-                      onPressed: () => openUrl(
-                        scheduleCallLink(arabic: ar),
-                        context: context,
-                      ),
-                    ),
-                    AppButton(
-                      label: Tr.k(context, 'hero.ctaCV'),
-                      icon: Icons.download_rounded,
-                      variant: AppButtonVariant.secondary,
-                      size: isMobile
-                          ? AppButtonSize.medium
-                          : AppButtonSize.large,
-                      onPressed: () =>
-                          openUrl(AppAssets.cvPdf, context: context),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSizes.lg),
-                const _TrustLine(),
-              ],
-            ),
-          ],
-        ),
+                  AppButton(
+                    label: Tr.k(context, 'hero.ctaCV'),
+                    icon: Icons.download_rounded,
+                    variant: AppButtonVariant.secondary,
+                    size: isMobile
+                        ? AppButtonSize.medium
+                        : AppButtonSize.large,
+                    onPressed: () =>
+                        openUrl(AppAssets.cvPdf, context: context),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSizes.lg),
+              const _TrustLine(),
+            ],
+          ),
+        ],
       ),
     )
         .animate()

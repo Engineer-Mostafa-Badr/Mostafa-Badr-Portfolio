@@ -7,7 +7,7 @@ class AppLinks {
 
   // ── Identity ───────────────────────────────────────────────────────────
   static const String siteUrl = 'https://mostafabadr.com';
-  static const String email = 'mostafamostafabadrbadr@gmail.com';
+  static const String email = 'engineermostafabadr@gmail.com';
   static const String whatsappNumber = '201004652998';
   static const String githubUser = 'Engineer-Mostafa-Badr';
 
@@ -28,8 +28,6 @@ class AppLinks {
   // ── Attribution targets ────────────────────────────────────────────────
   static const String flutterHome = 'https://flutter.dev';
   static const String cloudflareHome = 'https://cloudflare.com';
-  static const String pageSpeedReport =
-      'https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fmostafabadr.com%2F';
 
   // ── Contact form backend ───────────────────────────────────────────────
   /// Formspree endpoint that receives inline contact-form submissions.

@@ -8,6 +8,12 @@ const _live = L18n('Live · iOS & Android', 'منشور · iOS و Android');
 /// Featured items get a "FEATURED" badge on their cover.
 const List<ProjectItem> projectsData = [
   ProjectItem(
+    slug: 'al-rajhi-hajj',
+    showcase: [
+      'assets/images/haj/2.webp',
+      'assets/images/haj/8.webp',
+      'assets/images/haj/3.webp',
+    ],
     featured: true,
     categories: [ProjectCategory.erp],
     title: L18n(
@@ -16,14 +22,14 @@ const List<ProjectItem> projectsData = [
     ),
     shortDescription: L18n(
       'A unified Flutter app for Al Rajhi pilgrims and supervisors — covers the full Hajj journey from application to completion. Integrated with an Odoo ERP backend over REST APIs. Bilingual (Arabic / English) with Hijri & Gregorian calendars. Live on the App Store and Google Play.',
-      'تطبيق Flutter موحّد لحجاج و مشرفي الراجحي — يغطي رحلة الحج كاملةً من التقديم للانتهاء. متكامل مع باك إند Odoo ERP عبر REST APIs. ثنائي اللغة (عربي / إنجليزي) مع تقويم هجري و ميلادي. منشور على App Store و Google Play.',
+      'تطبيق Flutter موحّد لحجاج ومشرفي الراجحي — يغطي رحلة الحج كاملةً من التقديم للانتهاء. متكامل مع باك إند Odoo ERP عبر REST APIs. ثنائي اللغة (عربي / إنجليزي) مع تقويم هجري وميلادي. منشور على App Store و Google Play.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'RH',
       appName: L18n('Al Rajhi Hajj', 'الراجحي للحج'),
       subtitle: L18n(
         'End-to-end Hajj services for pilgrims & supervisors.',
-        'خدمات حج متكاملة للحجاج و المشرفين.',
+        'خدمات حج متكاملة للحجاج والمشرفين.',
       ),
       features: [
         ProjectFeature(
@@ -78,23 +84,29 @@ const List<ProjectItem> projectsData = [
       ),
       L18n(
         'Two roles in one app — pilgrims (application, services, worship corner) and supervisors (QR/NFC, placement, attendance).',
-        'دورين في تطبيق واحد — الحجاج (التقديم و الخدمات و ركن العبادات) و المشرفين (QR/NFC و التوزيع و الحضور).',
+        'دورين في تطبيق واحد — الحجاج (التقديم والخدمات وركن العبادات) والمشرفين (QR/NFC والتوزيع والحضور).',
       ),
       L18n(
         'Integrated with an Odoo ERP backend over REST APIs — handling applications, pilgrim records, and supervisor workflows.',
-        'متكامل مع باك إند Odoo ERP عبر REST APIs — يتعامل مع طلبات التقديم و سجلات الحجاج و رحلات المشرفين.',
+        'متكامل مع باك إند Odoo ERP عبر REST APIs — يتعامل مع طلبات التقديم وسجلات الحجاج ورحلات المشرفين.',
       ),
       L18n(
         'Multi-step application with auto-save, skeleton loading, staggered animations, and seamless RTL/LTR experience.',
-        'تقديم متعدد الخطوات مع حفظ تلقائي و skeleton loading و حركات متدرجة و دعم سلس لـ RTL/LTR.',
+        'تقديم متعدد الخطوات مع حفظ تلقائي و skeleton loading وحركات متدرجة ودعم سلس لـ RTL/LTR.',
       ),
       L18n(
         'Full Arabic/English support with both Hijri and Gregorian calendar pickers.',
-        'دعم كامل للعربية و الإنجليزية مع تقويم هجري و ميلادي.',
+        'دعم كامل للعربية والإنجليزية مع تقويم هجري وميلادي.',
       ),
     ],
   ),
   ProjectItem(
+    slug: 'saqqar',
+    showcase: [
+      'assets/images/saqqar/home.webp',
+      'assets/images/saqqar/chat.webp',
+      'assets/images/saqqar/apps.webp',
+    ],
     featured: true,
     categories: [ProjectCategory.erp],
     title: L18n(
@@ -138,15 +150,27 @@ const List<ProjectItem> projectsData = [
           label: L18n('Apple Watch', 'Apple Watch'),
         ),
       ],
-      gradient: [Color(0xFF030712), Color(0xFF1F3C88), Color(0xFF06B6D4)],
-      accent: Color(0xFF22D3EE),
-      coverImage: 'assets/images/saqqar/cover.webp',
+      gradient: [Color(0xFF05070D), Color(0xFF12307F), Color(0xFF2F63FF)],
+      accent: Color(0xFF7EA2FF),
+      coverImage: 'assets/images/saqqar/saqqar_cover.webp',
     ),
     images: [
-      'assets/images/saqqar/Screenshot_1783481354.webp',
-      'assets/images/saqqar/Screenshot_1784388612.webp',
-      'assets/images/saqqar/Screenshot_1784388260.webp',
-      'assets/images/saqqar/Screenshot_1784388623.webp',
+      'assets/images/saqqar/home.webp',
+      'assets/images/saqqar/chat.webp',
+      'assets/images/saqqar/apps.webp',
+      'assets/images/saqqar/schedule.webp',
+      'assets/images/saqqar/chats.webp',
+      'assets/images/saqqar/preferences.webp',
+      'assets/images/saqqar/plans.webp',
+      'assets/images/saqqar/pricing.webp',
+      'assets/images/saqqar/workspace.webp',
+      'assets/images/saqqar/trial.webp',
+      'assets/images/saqqar/apps_more.webp',
+      'assets/images/saqqar/tasks.webp',
+      'assets/images/saqqar/notifications.webp',
+      'assets/images/saqqar/devices.webp',
+      'assets/images/saqqar/sections.webp',
+      'assets/images/saqqar/files.webp',
     ],
     apkUrl:
         'https://play.google.com/store/apps/details?id=sa.com.digitalharbor.saqqar',
@@ -187,6 +211,84 @@ const List<ProjectItem> projectsData = [
     ],
   ),
   ProjectItem(
+    slug: 'shubbak',
+    showcase: [
+      'assets/images/shubbak/1.webp',
+      'assets/images/shubbak/2.webp',
+    ],
+    screenStyle: ScreenStyle.window,
+    featured: true,
+    categories: [ProjectCategory.desktop, ProjectCategory.offline],
+    title: L18n(
+      'Shubbak — Cinema Box Office System',
+      'شبّاك — نظام شباك تذاكر السينما',
+    ),
+    shortDescription: L18n(
+      'A Windows box-office system for cinemas, delivered to a real client. The cashier picks a show, taps seats on a live hall map and prints the ticket in seconds, all without internet. An online edition receives website bookings live over WebSockets.',
+      'نظام ويندوز لشباك تذاكر السينما، متسلّم لعميل حقيقي. الموظف بيختار العرض، ويحدد الكراسي على خريطة القاعة، ويطبع التذكرة في ثواني، وكل ده من غير إنترنت. والنسخة الأونلاين بتستقبل حجوزات الموقع لحظيًا عبر WebSockets.',
+    ),
+    cover: ProjectCoverSpec(
+      logoText: 'SH',
+      appName: L18n('Shubbak', 'شبّاك'),
+      subtitle: L18n('Cinema box office for Windows.', 'شباك تذاكر السينما على ويندوز.'),
+      features: [
+        ProjectFeature(
+          icon: Icons.event_seat_outlined,
+          label: L18n('Seat Map', 'خريطة الكراسي'),
+        ),
+        ProjectFeature(
+          icon: Icons.print_outlined,
+          label: L18n('Ticket Printing', 'طباعة التذاكر'),
+        ),
+        ProjectFeature(
+          icon: Icons.bar_chart_rounded,
+          label: L18n('Reports', 'التقارير'),
+        ),
+      ],
+      gradient: [Color(0xFF0B0C12), Color(0xFF2A0D12), Color(0xFF7F1D1D)],
+      accent: Color(0xFFF5B03A),
+      coverImage: 'assets/images/shubbak/cover.webp',
+    ),
+    images: [
+      'assets/images/shubbak/1.webp',
+      'assets/images/shubbak/2.webp',
+      'assets/images/shubbak/3.webp',
+      'assets/images/shubbak/4.webp',
+      'assets/images/shubbak/5.webp',
+      'assets/images/shubbak/6.webp',
+      'assets/images/shubbak/7.webp',
+    ],
+    techs: [
+      'Flutter Desktop',
+      'Riverpod',
+      'Drift (SQLite)',
+      'WebSockets',
+      'Win32 / FFI',
+      'PDF & Excel',
+    ],
+    statusLabel: L18n('Delivered to client · Windows', 'متسلّم لعميل · Windows'),
+    statusColor: Color(0xFFFBBF24),
+    impactHighlights: [
+      L18n(
+        'Complete box-office flow — live seat map, temporary holds, cash or card, ticket printing, cancellation and reprint.',
+        'دورة شباك كاملة — خريطة كراسي حية، وحجز مؤقت، وكاش أو بطاقة، وطباعة التذكرة، وإلغاء وإعادة طباعة.',
+      ),
+      L18n(
+        'Runs on Windows 7 and later, on the computers the cinema already owns.',
+        'شغال على Windows 7 والأحدث، على الأجهزة الموجودة عند السينما أصلًا.',
+      ),
+      L18n(
+        'Shift closing with cash count, tax breakdown and reports by hall and film, exported to Excel and PDF.',
+        'إقفال وردية بجرد النقدية، وتفصيل الضرائب، وتقارير بالقاعة والفيلم، مع تصدير Excel و PDF.',
+      ),
+      L18n(
+        'Online edition with a self-healing WebSocket connection, so a dropped network never loses a booking.',
+        'نسخة أونلاين باتصال WebSocket بيرجع لوحده، فانقطاع الشبكة ما بيضيّعش أي حجز.',
+      ),
+    ],
+  ),
+  ProjectItem(
+    slug: 'hr',
     categories: [ProjectCategory.erp],
     title: L18n(
       'HR — Employee Self-Service for Odoo',
@@ -278,6 +380,13 @@ const List<ProjectItem> projectsData = [
     ],
   ),
   ProjectItem(
+    slug: 'field-visits',
+    featured: true,
+    showcase: [
+      'assets/images/visits/Screenshot_1786260328.webp',
+      'assets/images/visits/Screenshot_1786260349.webp',
+      'assets/images/visits/Screenshot_1786260340.webp',
+    ],
     categories: [ProjectCategory.erp],
     title: L18n(
       'Field Visits — GPS-verified Visit Management',
@@ -333,8 +442,7 @@ const List<ProjectItem> projectsData = [
     ],
     apkUrl:
         'https://play.google.com/store/apps/details?id=net.digitalharbor.visits',
-    repoUrl:
-        'https://play.google.com/store/apps/details?id=net.digitalharbor.visits',
+    repoUrl: 'https://apps.apple.com/us/app/dhvisitsksa/id6793164809',
     techs: [
       'Flutter',
       'Bloc / Cubit',
@@ -372,6 +480,7 @@ const List<ProjectItem> projectsData = [
     ],
   ),
   ProjectItem(
+    slug: 'dh-sprints',
     categories: [ProjectCategory.erp],
     title: L18n(
       'DH Sprints — Odoo Projects & Tasks Companion',
@@ -459,6 +568,7 @@ const List<ProjectItem> projectsData = [
     ],
   ),
   ProjectItem(
+    slug: 'sijil-it',
     categories: [ProjectCategory.erp],
     title: L18n(
       'Sijil IT — IT Asset Management for Odoo',
@@ -550,6 +660,8 @@ const List<ProjectItem> projectsData = [
     ],
   ),
   ProjectItem(
+    slug: 'rack-design',
+    screenStyle: ScreenStyle.poster,
     categories: [ProjectCategory.ar],
     title: L18n(
       'Rack Design — AR Preview for Datacenter Designs',
@@ -641,18 +753,155 @@ const List<ProjectItem> projectsData = [
     ],
   ),
   ProjectItem(
+    slug: 'mandoob',
+    categories: [ProjectCategory.erp, ProjectCategory.offline],
+    title: L18n(
+      'Mandoob — Offline-First Field Sales',
+      'مندوب — مبيعات ميدانية تعمل بدون إنترنت',
+    ),
+    shortDescription: L18n(
+      'The field-sales app of a Saudi concrete company. A sales rep manages customers, follows the pipeline, sends quotations and books concrete deliveries from the phone. It keeps working offline and syncs with Odoo when the connection returns.',
+      'تطبيق المبيعات الميدانية لشركة خرسانة سعودية. المندوب بيدير العملاء، ويتابع الفرص، ويبعت عروض الأسعار، ويحجز صبّات الخرسانة من الموبايل. بيشتغل أوفلاين وبيتزامن مع Odoo أول ما الاتصال يرجع.',
+    ),
+    cover: ProjectCoverSpec(
+      logoText: 'MN',
+      appName: L18n('Mandoob', 'مندوب'),
+      subtitle: L18n('Sales, customers and bookings.', 'مبيعات وعملاء وحجوزات.'),
+      features: [
+        ProjectFeature(
+          icon: Icons.view_kanban_outlined,
+          label: L18n('Pipeline', 'الفرص'),
+        ),
+        ProjectFeature(
+          icon: Icons.request_quote_outlined,
+          label: L18n('Quotations', 'عروض الأسعار'),
+        ),
+        ProjectFeature(
+          icon: Icons.local_shipping_outlined,
+          label: L18n('Bookings', 'الحجوزات'),
+        ),
+      ],
+      gradient: [Color(0xFF04282E), Color(0xFF0C5F68), Color(0xFF0F766E)],
+      accent: Color(0xFFF5A800),
+      coverImage: 'assets/images/mandoob/cover.webp',
+    ),
+    images: [
+      'assets/images/mandoob/1.webp',
+      'assets/images/mandoob/2.webp',
+      'assets/images/mandoob/3.webp',
+      'assets/images/mandoob/4.webp',
+      'assets/images/mandoob/5.webp',
+      'assets/images/mandoob/6.webp',
+    ],
+    techs: [
+      'Flutter',
+      'Bloc / Cubit',
+      'Clean Architecture',
+      'SQLCipher',
+      'Odoo (REST)',
+      'flutter_map',
+      'Sentry',
+    ],
+    statusLabel: L18n('Client project · iOS & Android', 'مشروع عميل · iOS و Android'),
+    statusColor: Color(0xFFFBBF24),
+    impactHighlights: [
+      L18n(
+        'Offline-first — every screen reads from an encrypted local database, and changes sync with Odoo in the background.',
+        'أوفلاين أولًا — كل الشاشات بتقرا من قاعدة بيانات محلية مشفّرة، والتعديلات بتتزامن مع Odoo في الخلفية.',
+      ),
+      L18n(
+        'The whole sales day in one place — overdue activities, open opportunities, quotations with PDF, and upcoming pours.',
+        'يوم المبيعات كله في مكان واحد — الأنشطة المتأخرة، والفرص المفتوحة، وعروض أسعار PDF، والصبّات القادمة.',
+      ),
+      L18n(
+        'More than 2,500 automated tests run on every change before a release is built.',
+        'أكتر من 2,500 اختبار آلي بيشتغلوا مع كل تعديل قبل بناء أي إصدار.',
+      ),
+      L18n(
+        'Arabic and English with full RTL, biometric lock and dark mode.',
+        'عربي وإنجليزي مع RTL كامل، وقفل بالبصمة، ووضع داكن.',
+      ),
+    ],
+  ),
+  ProjectItem(
+    slug: 'pharmacy',
+    categories: [ProjectCategory.offline],
+    title: L18n(
+      'Pharmacy Manager — Fully Offline',
+      'إدارة الصيدلية — أوفلاين بالكامل',
+    ),
+    shortDescription: L18n(
+      'An Android app that runs a pharmacy from one phone: medicines and expiry dates, sales by barcode, purchases, a shortages notebook, and customer and supplier accounts. No server and no internet.',
+      'تطبيق Android بيدير الصيدلية من موبايل واحد: الأدوية وتواريخ الصلاحية، والبيع بالباركود، والمشتريات، وكشكول النواقص، وحسابات العملاء والموردين. من غير سيرفر ولا إنترنت.',
+    ),
+    cover: ProjectCoverSpec(
+      logoText: 'PH',
+      appName: L18n('Pharmacy', 'إدارة الصيدلية'),
+      subtitle: L18n('Stock, sales and accounts.', 'مخزون ومبيعات وحسابات.'),
+      features: [
+        ProjectFeature(
+          icon: Icons.medication_outlined,
+          label: L18n('Medicines', 'الأدوية'),
+        ),
+        ProjectFeature(
+          icon: Icons.qr_code_scanner,
+          label: L18n('Barcode', 'باركود'),
+        ),
+        ProjectFeature(
+          icon: Icons.account_balance_wallet_outlined,
+          label: L18n('Accounts', 'الحسابات'),
+        ),
+      ],
+      gradient: [Color(0xFF04121F), Color(0xFF073B3A), Color(0xFF0F766E)],
+      accent: Color(0xFF2DD4BF),
+      coverImage: 'assets/images/pharmacy/cover.webp',
+    ),
+    images: [
+      'assets/images/pharmacy/1.webp',
+      'assets/images/pharmacy/2.webp',
+      'assets/images/pharmacy/3.webp',
+      'assets/images/pharmacy/4.webp',
+      'assets/images/pharmacy/5.webp',
+    ],
+    techs: [
+      'Flutter',
+      'Bloc / Cubit',
+      'Drift (SQLite)',
+      'ML Kit (OCR)',
+      'mobile_scanner',
+      'Encrypted Backup',
+    ],
+    statusLabel: L18n('Client project · Android', 'مشروع عميل · Android'),
+    statusColor: Color(0xFFFBBF24),
+    impactHighlights: [
+      L18n(
+        'Load-tested with 5,000 medicines and 50,000 invoices, about two years of a busy pharmacy.',
+        'متجرّب على 5,000 دوا و 50,000 فاتورة، يعني حوالي سنتين من شغل صيدلية زحمة.',
+      ),
+      L18n(
+        'Shortages fill themselves in when stock runs low, and expiry alerts arrive before the loss does.',
+        'النواقص بتتسجل لوحدها لما المخزون يقل، وتنبيهات الصلاحية بتوصل قبل الخسارة.',
+      ),
+      L18n(
+        'Adding a medicine is quick — scan the barcode or photograph the box and the name is read from it.',
+        'إضافة الدوا سريعة — امسح الباركود أو صوّر العلبة والاسم بيتقرا منها.',
+      ),
+    ],
+  ),
+  ProjectItem(
+    slug: 'alawaly',
     categories: [ProjectCategory.realEstate],
     title: L18n('Alawaly – Real Estate', 'العوالي — تطبيق عقاري'),
     shortDescription: L18n(
       'Real estate sales & rental platform with OTP authentication, multi-role accounts, admin dashboard, and bank financing integration. Live on the App Store and Google Play.',
-      'منصة بيع و تأجير عقارية مع تسجيل OTP و حسابات متعددة الأدوار و لوحة إدارة و تكامل مع التمويل البنكي. منشور على App Store و Google Play.',
+      'منصة بيع وتأجير عقارية مع تسجيل OTP وحسابات متعددة الأدوار ولوحة إدارة وتكامل مع التمويل البنكي. منشور على App Store و Google Play.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'AL',
       appName: L18n('Alawaly', 'العوالي'),
       subtitle: L18n(
         'Real-estate platform for buying, renting & financing.',
-        'منصة عقارية للشراء و التأجير و التمويل.',
+        'منصة عقارية للشراء والتأجير والتمويل.',
       ),
       features: [
         ProjectFeature(
@@ -706,92 +955,19 @@ const List<ProjectItem> projectsData = [
     ],
   ),
   ProjectItem(
-    categories: [ProjectCategory.superApp],
-    title: L18n('FortyNine – 49-in-1 Super App', 'FortyNine — سوبر آب 49 في 1'),
-    shortDescription: L18n(
-      'A super-app bundling 49+ services in a single platform — social feed, doctor booking, matchmaking, delivery, marketplace, video & Reels, and chat. Contributed to several modules within the FortyNine ecosystem.',
-      'سوبر آب يضمّ أكثر من 49 خدمة في منصة واحدة — feed سوشيال و حجز أطباء و تعارف و توصيل و marketplace و فيديو و Reels و شات. ساهمت في عدة modules ضمن منظومة FortyNine.',
-    ),
-    cover: ProjectCoverSpec(
-      logoText: '49',
-      appName: L18n('FortyNine', 'FortyNine'),
-      subtitle: L18n(
-        'A super-app bundling 49+ services in one platform.',
-        'سوبر آب يضم 49+ خدمة في منصة واحدة.',
-      ),
-      features: [
-        ProjectFeature(
-          icon: Icons.directions_car_filled_outlined,
-          label: L18n('Rides', 'رحلات'),
-        ),
-        ProjectFeature(
-          icon: Icons.restaurant_outlined,
-          label: L18n('Food', 'طعام'),
-        ),
-        ProjectFeature(
-          icon: Icons.medical_services_outlined,
-          label: L18n('Health', 'صحة'),
-        ),
-        ProjectFeature(
-          icon: Icons.local_shipping_outlined,
-          label: L18n('Delivery', 'توصيل'),
-        ),
-        ProjectFeature(
-          icon: Icons.chat_bubble_outline,
-          label: L18n('Chat', 'شات'),
-        ),
-        ProjectFeature(
-          icon: Icons.play_circle_outline,
-          label: L18n('Reels', 'Reels'),
-        ),
-      ],
-      gradient: [Color(0xFF7F1D1D), Color(0xFFB91C1C), Color(0xFFEF4444)],
-      accent: Color(0xFFFCA5A5),
-      coverImage: 'assets/images/fortynine/cover.webp',
-    ),
-    images: [
-      'assets/images/fortynine/1.webp',
-      'assets/images/fortynine/2.webp',
-      'assets/images/fortynine/3.webp',
-      'assets/images/fortynine/4.webp',
-      'assets/images/fortynine/5.webp',
-      'assets/images/fortynine/6.webp',
-      'assets/images/fortynine/7.webp',
-    ],
-    apkUrl:
-        'https://play.google.com/store/apps/details?id=com.fourtyninehub.fourtynine&hl=en-US',
-    repoUrl: 'https://apps.apple.com/us/app/49-app/id1632305652',
-    techs: ['Flutter', 'Firebase'],
-    statusLabel: _live,
-    statusColor: Colors.green,
-    impactHighlights: [
-      L18n(
-        'Live super-app combining 49+ services in one platform — shipped on both iOS and Android.',
-        'سوبر آب منشور يضم أكثر من 49 خدمة في منصة واحدة — على iOS و Android.',
-      ),
-      L18n(
-        'Built modules across social feed, chat, video/Reels, and booking flows.',
-        'بنيت modules تشمل feed السوشيال و الشات و Video/Reels و رحلات الحجز.',
-      ),
-      L18n(
-        'Worked within a large modular architecture serving multiple verticals.',
-        'اشتغلت ضمن معمارية modular كبيرة تخدم قطاعات متعددة.',
-      ),
-    ],
-  ),
-  ProjectItem(
+    slug: 'e-commerce',
     categories: [ProjectCategory.ecommerce],
     title: L18n('E-Commerce App', 'تطبيق تجارة إلكترونية'),
     shortDescription: L18n(
       'E-commerce app: products, reviews, cart and real-time syncing via Supabase.',
-      'تطبيق تجارة إلكترونية: منتجات و مراجعات و سلة شراء و مزامنة فورية عبر Supabase.',
+      'تطبيق تجارة إلكترونية: منتجات ومراجعات وسلة شراء ومزامنة فورية عبر Supabase.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'EC',
       appName: L18n('E-Commerce', 'تجارة إلكترونية'),
       subtitle: L18n(
         'Shop products, browse reviews & checkout in real time.',
-        'تسوق منتجات و راجع التقييمات و ادفع فورياً.',
+        'تسوق منتجات وراجع التقييمات وادفع فورياً.',
       ),
       features: [
         ProjectFeature(
@@ -816,11 +992,11 @@ const List<ProjectItem> projectsData = [
       coverImage: 'assets/images/ecommerce/cover.webp',
     ),
     images: [
-      'assets/images/ecommerce/IMG-20250411-WA0088.webp',
+      'assets/images/ecommerce/IMG-20250411-WA0101.webp',
       'assets/images/ecommerce/IMG-20250411-WA0090.webp',
+      'assets/images/ecommerce/IMG-20250411-WA0088.webp',
       'assets/images/ecommerce/IMG-20250411-WA0096.webp',
       'assets/images/ecommerce/IMG-20250411-WA0099.webp',
-      'assets/images/ecommerce/IMG-20250411-WA0101.webp',
       'assets/images/ecommerce/IMG-20250411-WA0104.webp',
     ],
     apkUrl:
@@ -832,15 +1008,16 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'Realtime cart & inventory powered by Supabase.',
-        'سلة شراء و مخزون فوري مدعومين بـ Supabase.',
+        'سلة شراء ومخزون فوري مدعومين بـ Supabase.',
       ),
       L18n(
         'Reviews, filters, and checkout ready for QA.',
-        'تقييمات و فلاتر و checkout جاهزين للاختبار.',
+        'تقييمات وفلاتر و checkout جاهزين للاختبار.',
       ),
     ],
   ),
   ProjectItem(
+    slug: 'captain-drive',
     categories: [ProjectCategory.rideHailing],
     title: L18n(
       'Captain Drive – Ride-Hailing Platform',
@@ -880,12 +1057,12 @@ const List<ProjectItem> projectsData = [
       coverImage: 'assets/images/captain_drive/cover.webp',
     ),
     images: [
+      'assets/images/captain_drive/iPhone 14 & 15 Pro Max - 86.webp',
+      'assets/images/captain_drive/iPhone 14 & 15 Pro Max - 89.webp',
       'assets/images/captain_drive/iPhone 14 & 15 Pro Max - 75.webp',
       'assets/images/captain_drive/iPhone 14 & 15 Pro Max - 76.webp',
       'assets/images/captain_drive/iPhone 14 & 15 Pro Max - 77.webp',
       'assets/images/captain_drive/iPhone 14 & 15 Pro Max - 84.webp',
-      'assets/images/captain_drive/iPhone 14 & 15 Pro Max - 86.webp',
-      'assets/images/captain_drive/iPhone 14 & 15 Pro Max - 89.webp',
     ],
     apkUrl:
         'https://drive.google.com/file/d/1-XcYMLJmfAivH3k5Ny2VG7U4hBrdpc1o/view?usp=sharing',
@@ -896,11 +1073,11 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'Multi-role ride-hailing flows for captains and passengers.',
-        'رحلات ride-hailing متعددة الأدوار للكباتن و الركاب.',
+        'رحلات ride-hailing متعددة الأدوار للكباتن والركاب.',
       ),
       L18n(
         'OTP login, payment split, and push notifications shipped.',
-        'تسجيل OTP و تقسيم المدفوعات و الإشعارات الفورية شُحنوا.',
+        'تسجيل OTP وتقسيم المدفوعات والإشعارات الفورية شُحنوا.',
       ),
     ],
   ),

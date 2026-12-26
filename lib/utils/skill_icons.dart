@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class SkillIcon {
-  final IconData icon;
+  final FaIconData icon;
   final Color color;
   const SkillIcon(this.icon, this.color);
 }
@@ -173,5 +173,5 @@ SkillIcon iconForSkill(String skill, Color fallback) {
     return const SkillIcon(FontAwesomeIcons.syringe, Color(0xFFFFD700));
   }
 
-  return SkillIcon(Icons.code, fallback);
+  return SkillIcon(FontAwesomeIcons.code, fallback);
 }

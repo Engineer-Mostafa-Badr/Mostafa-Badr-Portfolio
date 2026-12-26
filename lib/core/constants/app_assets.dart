@@ -11,9 +11,12 @@ class AppAssets {
   static const String _images = 'assets/images';
 
   // ── Brand / personal ───────────────────────────────────────────────────
-  static const String heroBackdrop =
-      '$_images/logo/7c1ae715-563b-4455-9465-c93bd935db61.webp';
-  static const String portrait = '$_images/my_photo/portrait.webp';
+  static const String heroKeyboard = '$_images/hero/keyboard.webp';
+  static const String heroSaqqar = '$_images/hero/saqqar_chat.webp';
+  static const String heroSprints =
+      '$_images/sprints/Screenshot_1783863008.webp';
+  static const String portraitCutout =
+      '$_images/hero/portrait_cutout.webp';
 
   /// Résumé served from `web/cv/`. Relative on purpose: [openUrl] resolves it
   /// against the page origin so it works on any host without a hard-coded
@@ -51,25 +54,25 @@ class ProjectAssets {
     '$_images/alawaly/نتائج البحث علي الخريطة2.webp',
   ];
 
-  // ── 49 Super App ───────────────────────────────────────────────────────
-  static const String fortyNineCover = '$_images/fortynine/cover.webp';
-  static const List<String> fortyNine = [
-    '$_images/fortynine/1.webp',
-    '$_images/fortynine/2.webp',
-    '$_images/fortynine/3.webp',
-    '$_images/fortynine/4.webp',
-    '$_images/fortynine/5.webp',
-    '$_images/fortynine/6.webp',
-    '$_images/fortynine/7.webp',
-  ];
-
   // ── Saqqar ─────────────────────────────────────────────────────────────
-  static const String saqqarCover = '$_images/saqqar/cover.webp';
+  static const String saqqarCover = '$_images/saqqar/saqqar_cover.webp';
   static const List<String> saqqar = [
-    '$_images/saqqar/Screenshot_1783481354.webp',
-    '$_images/saqqar/Screenshot_1784388612.webp',
-    '$_images/saqqar/Screenshot_1784388260.webp',
-    '$_images/saqqar/Screenshot_1784388623.webp',
+    '$_images/saqqar/home.webp',
+    '$_images/saqqar/chat.webp',
+    '$_images/saqqar/apps.webp',
+    '$_images/saqqar/schedule.webp',
+    '$_images/saqqar/chats.webp',
+    '$_images/saqqar/preferences.webp',
+    '$_images/saqqar/plans.webp',
+    '$_images/saqqar/pricing.webp',
+    '$_images/saqqar/workspace.webp',
+    '$_images/saqqar/trial.webp',
+    '$_images/saqqar/apps_more.webp',
+    '$_images/saqqar/tasks.webp',
+    '$_images/saqqar/notifications.webp',
+    '$_images/saqqar/devices.webp',
+    '$_images/saqqar/sections.webp',
+    '$_images/saqqar/files.webp',
   ];
 
   // ── Customer Visits ────────────────────────────────────────────────────

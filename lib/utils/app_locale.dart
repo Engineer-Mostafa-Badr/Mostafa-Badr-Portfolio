@@ -55,6 +55,7 @@ class Tr {
   /// same" apart from "someone forgot to translate this".
   static const Set<String> _sameInBothLanguages = {
     'hero.roleSuffix',
+    'hero.note.company',
     'projects.cat.erp',
     'locale.toAr',
     'locale.toEn',
@@ -64,9 +65,6 @@ class Tr {
     'palette.localeHint',
     'palette.themeHint',
     'cv.subtitle',
-    'about.pill.odoo',
-    'about.pill.cleanArch',
-    'about.pill.bilingual',
   };
 
   /// Verifies both maps cover the same keys and that nothing was left
@@ -102,8 +100,6 @@ class Tr {
     'common.close': 'Close',
     'common.menu': 'Menu',
     'common.download': 'Download',
-    'common.backToTop': 'Back to top',
-    'common.or': 'OR',
 
     // ── Errors ───────────────────────────────────────────────────────────
     // Each error is a pair: what happened, then what to do about it.
@@ -154,88 +150,47 @@ class Tr {
     'nav.jumpTo': 'Jump to',
 
     // ── Hero ─────────────────────────────────────────────────────────────
-    'hero.eyebrow': 'Mid-Level Flutter Developer',
     'hero.roleSuffix': 'Flutter Developer',
-    'hero.greeting': "Hi, I'm Mostafa Badr",
     'hero.name': 'Mostafa Badr',
-    'hero.role': 'Mid-Level Flutter Developer',
+    'hero.note.company': 'Digital Harbor',
+    'hero.note.companyDetail': 'Golden Odoo Partner',
+    'about.fact.now': 'Now',
+    'about.fact.nowValue': 'Flutter Developer, Digital Harbor',
+    'about.fact.focus': 'Focus',
+    'about.fact.focusValue': 'Flutter apps on top of Odoo ERP',
+    'about.fact.location': 'Based in',
+    'about.fact.locationValue': 'Gharbia, Egypt · Working remotely',
+    'about.fact.languages': 'Languages',
+    'hero.role': 'Flutter Developer',
     'hero.tagline':
-        '2+ years building production-grade cross-platform Flutter apps — '
-        'currently specialising in Odoo ERP integration, Clean Architecture, '
-        'and bilingual experiences with full RTL. Shipped {live} live apps with '
-        'Sentry observability and scalable architecture.',
-    'hero.ctaProjects': 'View Projects',
+        'I build Flutter apps that companies run on: Arabic and English, connected to Odoo ERP, and live on the App Store and Google Play.',
+    'hero.ctaProjects':
+        'View my work',
     'hero.ctaCV': 'Download CV',
-    'hero.ctaResume': 'Download Resume',
     'hero.ctaScheduleCall': 'Schedule a Call',
-    'hero.ctaTalk': "Let's Talk",
-    'hero.statApps': 'Live apps',
-    'hero.statYears': 'Years',
-    'hero.statCourses': 'Courses',
-    'hero.stat.liveApps': 'LIVE APPS',
-    'hero.stat.odoo': 'ODOO ECOSYSTEM',
-    'hero.stat.years': 'YEARS EXPERIENCE',
-    'hero.badge.android': 'Android',
-    'hero.badge.ios': 'iOS',
-    'hero.badge.web': 'Web',
-    'hero.badge.desktop': 'Desktop',
-    'hero.openToWork': "I'm open to work",
-    'hero.openToWorkDetail':
-        'Mid-Level Flutter · Remote from Egypt · Available now',
+    'hero.ctaTalk':
+        "Let's talk",
+    'hero.stat.liveApps':
+        'apps live on the stores',
+    'hero.stat.odoo':
+        'apps built on Odoo',
+    'hero.stat.years':
+        'years of experience',
+    'hero.openToWork':
+        'Open to work · Remote from Egypt',
 
     // ── Sticky stats banner ──────────────────────────────────────────────
-    'sticky.liveApps': 'Live',
-    'sticky.liveAppsLong': 'Live apps',
-    'sticky.odoo': 'Odoo',
-    'sticky.years': 'Years',
-    'sticky.available': 'Open',
-    'sticky.availableLong': 'Available',
 
     // ── About ────────────────────────────────────────────────────────────
-    'about.eyebrow': 'About me',
     'about.title': 'About',
-    'about.subtitle':
-        'Mid-Level Flutter Developer with 2+ years building production apps '
-        'across multiple domains.',
-    'about.icon.bg': 'Background',
-    'about.icon.focus': 'Focus',
-    'about.icon.education': 'Education',
-    'about.icon.languages': 'Languages',
-    'about.background':
-        'Flutter developer focused on shipping reliable, maintainable '
-        'cross-platform mobile apps. Comfortable across the full stack — '
-        'owning the mobile side and integrating with REST APIs from Laravel, '
-        'Node.js, Firebase, Supabase, and Odoo.',
-    'about.focus':
-        'Clean Architecture, SOLID, scalable state management '
-        '(Bloc/Cubit/Provider/GetX), and shipping pixel-perfect responsive '
-        'UIs.',
-    'about.education':
-        'B.Sc. — Faculty of Computers and Artificial Intelligence, Beni-Suef '
-        'University.',
     'about.languages': 'Arabic (Native) · English (Professional)',
     'about.body1':
-        "I'm Mostafa Badr — a Mid-Level Flutter Developer with 2+ years of "
-        'hands-on experience shipping production-grade Android and iOS apps. '
-        'Currently in the Odoo Apps team at Digital Harbor (Golden Odoo '
-        'Partner), building enterprise mobile companions integrated with Odoo '
-        '18/19 ERP. Previously shipped apps for New Touch and Green Line '
-        'across real estate, e-commerce, and ride-hailing.',
+        'I work in the Odoo Apps team at Digital Harbor, a Golden Odoo Partner, building the mobile side of enterprise apps: Hajj services, HR, field visits, project tasks and IT assets.',
     'about.body2':
-        'Specialisation: Odoo ERP integration (REST + JSON-RPC), Clean '
-        'Architecture, Bloc/Cubit, bilingual experiences with full RTL, and '
-        'production observability via Sentry. I apply SOLID and design '
-        'patterns to deliver scalable, maintainable products built for '
-        'long-term teams.',
-    'about.pill.odoo': '🧩 Odoo ERP Specialist',
-    'about.pill.liveApps': '🚀 {live} Live Apps',
-    'about.pill.cleanArch': '🧱 Clean Architecture',
-    'about.pill.bilingual': '🌐 AR / EN · RTL',
-    'about.pill.performance': '⚡ Performance-first',
+        'Before that I shipped real estate, e-commerce and ride-hailing apps with New Touch and Green Line. What I care about is software that holds up after release: Clean Architecture, clear error handling, Sentry watching production, and Arabic that reads as well as the English.',
 
     // ── Skills ───────────────────────────────────────────────────────────
-    'skills.eyebrow': 'What I bring',
-    'skills.title': 'Skills & Tools',
+    'skills.title': 'Skills',
     'skills.subtitle':
         'The tech stack I use to ship reliable, fast, and maintainable apps.',
     'skills.group.core': 'Core',
@@ -246,44 +201,50 @@ class Tr {
     'skills.group.tooling': 'Tooling',
 
     // ── Tools ────────────────────────────────────────────────────────────
-    'tools.eyebrow': 'Daily drivers',
-    'tools.title': 'Tools I use',
-    'tools.subtitle':
-        'The stack I reach for every day — from editor to release.',
 
     // ── Process ──────────────────────────────────────────────────────────
-    'process.eyebrow': 'How I work',
     'process.title': 'From idea to production',
     'process.subtitle':
         'The four-step rhythm I follow on every feature and every product.',
 
     // ── Experience ───────────────────────────────────────────────────────
-    'experience.eyebrow': 'Where I worked',
     'experience.title': 'Work Experience',
     'experience.subtitle':
         'Companies and teams I shipped production Flutter apps with.',
     'experience.current': 'CURRENT',
 
     // ── Projects ─────────────────────────────────────────────────────────
-    'projects.eyebrow': 'Selected work',
     'projects.title': 'Projects',
     'projects.subtitle':
-        'Production apps and showcase projects across ride-hailing, real '
-        'estate, e-commerce, social, and healthcare. Tap any project to '
-        'explore.',
+        'Production apps and showcase projects across Odoo ERP, real '
+        'estate, augmented reality, e-commerce, and ride-hailing. Tap any '
+        'project to explore.',
     'projects.view': 'View',
+    'projects.open': 'See the project',
+    'projects.more': 'More projects',
+    'projects.showAll': 'Show {n} more',
+    'projects.showLess': 'Show less',
+    'projects.copyLink': 'Copy link',
+    'projects.linkCopied': 'Link copied',
     'projects.featured': 'FEATURED',
     'projects.highlights': 'HIGHLIGHTS',
-    'projects.techStack': 'TECH STACK',
-    'projects.challenge': 'The Challenge',
-    'projects.solution': 'Solution & Impact',
+    'projects.techStack': 'Tech stack',
+    'projects.screens': 'Screens',
+    'projects.next': 'Next project',
+    'projects.previous': 'Previous project',
+    'projects.challenge': 'Overview',
+    'projects.solution': 'Highlights',
     'projects.filter.all': 'All',
     'projects.cat.erp': 'Odoo · ERP',
     'projects.cat.realEstate': 'Real Estate',
     'projects.cat.ecommerce': 'E-commerce',
-    'projects.cat.superApp': 'Super App',
     'projects.cat.rideHailing': 'Ride-hailing',
     'projects.cat.ar': 'AR · 3D',
+    'projects.cat.desktop': 'Desktop',
+    'projects.cat.offline': 'Offline-first',
+    'projects.onRequest':
+        'Client project with no public link. Message me and I will walk you '
+        'through it.',
     'projects.playStore': 'Open in Play Store',
     'projects.appStore': 'Open in App Store',
     'projects.downloadApk': 'Download APK',
@@ -291,46 +252,27 @@ class Tr {
     'projects.website': 'Visit Website',
     'projects.empty': 'No projects in this category yet',
     'projects.emptyHint': 'Pick another filter to see the rest of my work.',
-    'projects.previousImage': 'Previous screenshot',
-    'projects.nextImage': 'Next screenshot',
+    'projects.previousImage':
+        'Previous image',
+    'projects.nextImage':
+        'Next image',
 
     // ── Certifications ───────────────────────────────────────────────────
-    'certs.eyebrow': 'Recognised work',
-    'certs.title': 'Certifications',
-    'certs.subtitle':
-        'Certificates that validate the technologies and practices I work '
-        'with daily.',
-    'certs.viewCertificate': 'View Certificate',
 
     // ── Courses ──────────────────────────────────────────────────────────
-    'courses.eyebrow': 'Always learning',
-    'courses.title': 'Courses',
-    'courses.subtitle':
-        'Self-driven training I completed to sharpen Flutter, architecture, '
-        'and full-stack skills.',
-    'courses.viewCourse': 'View Course',
-    'courses.badge.course': 'COURSE',
-    'courses.badge.cert': 'CERT',
+    'courses.title':
+        'Education & certificates',
 
     // ── Education ────────────────────────────────────────────────────────
-    'education.eyebrow': 'Academic background',
-    'education.title': 'Education',
-    'education.subtitle':
-        'Formal training that grounds my engineering practice.',
     'education.degree': 'Bachelor — Faculty of Computers and Information',
     'education.university': 'Tanta University, Tanta, Egypt',
     'education.dates': 'Oct 2023 – Aug 2027',
 
     // ── Contact ──────────────────────────────────────────────────────────
-    'contact.eyebrow': "Let's connect",
-    'contact.title': 'Contact',
     'contact.subtitle':
-        "Open to Flutter roles, freelance projects, and collaborations. I'll "
-        'get back within a day.',
+        "Open to new Flutter roles and collaborations. I'll get back within a "
+        'day.',
     'contact.heading': "Let's build something together",
-    'contact.body':
-        'Have a Flutter project in mind, or want to chat about a role? '
-        "I'm one message away.",
     'contact.callMe': 'Call me',
     'contact.emailMe': 'Email me',
     'contact.whatsapp': 'WhatsApp',
@@ -339,7 +281,8 @@ class Tr {
     'contact.email': 'Email',
 
     // ── Contact form ─────────────────────────────────────────────────────
-    'form.prompt': 'Or drop me a quick message',
+    'form.prompt':
+        'Send me a message',
     'form.name': 'Your name',
     'form.email': 'Your email',
     'form.message': 'Your message',
@@ -357,26 +300,26 @@ class Tr {
 
     // ── Pre-footer CTA ───────────────────────────────────────────────────
     'cta.available': 'Available now',
-    'cta.headline': 'Got a Flutter project in mind?',
+    'cta.headline':
+        'Like what you see?',
     'cta.body':
-        'From Odoo ERP integrations to bilingual multi-tenant apps — '
-        "let's hop on a quick call and ship it together.",
-    'cta.trust': 'Reply within 24 hours · No commitment',
+        'Tell me about your team and what you are building.',
+    'cta.trust':
+        'Reply within 24 hours',
 
     // ── Footer ───────────────────────────────────────────────────────────
     'footer.tagline':
-        'Mid-Level Flutter Developer crafting production-ready cross-platform '
+        'Flutter Developer crafting production-ready cross-platform '
         'apps.',
     'footer.copyright': 'Crafted with Flutter',
     'footer.builtWith': 'Built with Flutter',
     'footer.hostedOn': 'Hosted on Cloudflare',
     'footer.viewSource': 'View source',
-    'footer.lighthouse': 'Open Lighthouse report on PageSpeed Insights',
     'footer.ownerName': 'Mostafa Badr',
 
     // ── CV modal ─────────────────────────────────────────────────────────
     'cv.title': 'Resume — Mostafa Badr',
-    'cv.subtitle': 'Mid-Level Flutter Developer · Odoo ERP Specialist',
+    'cv.subtitle': 'Flutter Developer · Odoo ERP Specialist',
     'cv.openInNewTab': 'Open in a new tab',
     'cv.previewUnavailable': 'Preview needs a moment',
     'cv.previewUnavailableHint':
@@ -421,13 +364,11 @@ class Tr {
     'common.close': 'إغلاق',
     'common.menu': 'القائمة',
     'common.download': 'تحميل',
-    'common.backToTop': 'العودة للأعلى',
-    'common.or': 'أو',
 
     // ── Errors ───────────────────────────────────────────────────────────
     'error.offline.title': 'يبدو إنك غير متصل بالإنترنت',
     'error.offline.action':
-        'اطمّن على اتصالك بالإنترنت و جرّب تاني — أو كلّمني على واتساب، '
+        'اطمّن على اتصالك بالإنترنت وجرّب تاني — أو كلّمني على واتساب، '
         'بيشتغل حتى لو الشبكة ضعيفة.',
     'error.timeout.title': 'السيرفر أخد وقت طويل في الرد',
     'error.timeout.action':
@@ -435,7 +376,7 @@ class Tr {
         'واتساب.',
     'error.invalidInput.title': 'في بيانات ما اتقبلتش',
     'error.invalidInput.action':
-        'راجع الاسم و الإيميل و الرسالة، و ابعت تاني.',
+        'راجع الاسم والإيميل والرسالة، وابعت تاني.',
     'error.rateLimited.title': 'رسائل كتير في وقت قصير',
     'error.rateLimited.action':
         'استنى دقيقة قبل ما تبعت تاني، أو تواصل معايا على واتساب فوراً.',
@@ -454,7 +395,7 @@ class Tr {
     'error.cannotOpenLink.title': 'مش قادر أفتح اللينك ده',
     'error.cannotOpenLink.action':
         'المتصفح يمكن يكون منع النافذة المنبثقة. اسمح بالـ pop-ups للموقع ده، '
-        'أو انسخ اللينك و افتحه في تاب جديد.',
+        'أو انسخ اللينك وافتحه في تاب جديد.',
     'error.unknown.title': 'حصلت مشكلة',
     'error.unknown.action':
         'الرسالة ما اتبعتتش. جرّب تاني، أو تواصل معايا على واتساب.',
@@ -471,132 +412,100 @@ class Tr {
     'nav.jumpTo': 'الانتقال إلى',
 
     // ── Hero ─────────────────────────────────────────────────────────────
-    'hero.eyebrow': 'مطور Flutter متوسط الخبرة',
     'hero.roleSuffix': 'Flutter Developer',
-    'hero.greeting': 'أهلاً، أنا مصطفى بدر',
     'hero.name': 'مصطفى بدر',
-    'hero.role': 'مطور Flutter متوسط الخبرة',
+    'hero.note.company': 'Digital Harbor',
+    'hero.note.companyDetail': 'الشريك الذهبي لـ Odoo',
+    'about.fact.now': 'حاليًا',
+    'about.fact.nowValue': 'مطور Flutter في Digital Harbor',
+    'about.fact.focus': 'التخصص',
+    'about.fact.focusValue': 'تطبيقات Flutter متصلة بـ Odoo ERP',
+    'about.fact.location': 'المكان',
+    'about.fact.locationValue': 'الغربية، مصر · عمل عن بُعد',
+    'about.fact.languages': 'اللغات',
+    'hero.role': 'مطور Flutter',
     'hero.tagline':
-        'أكثر من سنتين خبرة في بناء تطبيقات Flutter cross-platform بمستوى '
-        'إنتاجي — متخصص دلوقتي في تكامل Odoo ERP، Clean Architecture، و تجارب '
-        'ثنائية اللغة مع RTL كامل. سلّمت {live} تطبيقات حية مع Sentry observability '
-        'و معمارية قابلة للتوسع.',
-    'hero.ctaProjects': 'عرض المشاريع',
+        'أبني تطبيقات Flutter تعتمد عليها الشركات: بالعربية والإنجليزية، ومتصلة بنظام Odoo، ومنشورة على App Store وGoogle Play.',
+    'hero.ctaProjects':
+        'شاهد أعمالي',
     'hero.ctaCV': 'تحميل السيرة الذاتية',
-    'hero.ctaResume': 'تحميل السيرة الذاتية',
-    'hero.ctaScheduleCall': 'احجز Call',
-    'hero.ctaTalk': 'تواصل معي',
-    'hero.statApps': 'تطبيق منشور',
-    'hero.statYears': 'سنوات',
-    'hero.statCourses': 'كورس',
-    'hero.stat.liveApps': 'تطبيقات منشورة',
-    'hero.stat.odoo': 'تطبيقات Odoo',
-    'hero.stat.years': 'سنوات خبرة',
-    'hero.badge.android': 'أندرويد',
-    'hero.badge.ios': 'iOS',
-    'hero.badge.web': 'ويب',
-    'hero.badge.desktop': 'سطح المكتب',
-    'hero.openToWork': 'متاح لفرص جديدة',
-    'hero.openToWorkDetail': 'Mid-Level Flutter · عن بُعد من مصر · متاح الآن',
+    'hero.ctaScheduleCall': 'احجز مكالمة',
+    'hero.ctaTalk':
+        'تواصل معي',
+    'hero.stat.liveApps':
+        'تطبيقات على المتاجر',
+    'hero.stat.odoo':
+        'تطبيقات مبنية على Odoo',
+    'hero.stat.years':
+        'سنوات خبرة',
+    'hero.openToWork':
+        'متاح للعمل · عن بُعد من مصر',
 
     // ── Sticky stats banner ──────────────────────────────────────────────
-    'sticky.liveApps': 'تطبيقات',
-    'sticky.liveAppsLong': 'تطبيقات حية',
-    'sticky.odoo': 'Odoo',
-    'sticky.years': 'سنوات',
-    'sticky.available': 'متاح',
-    'sticky.availableLong': 'متاح للعمل',
 
     // ── About ────────────────────────────────────────────────────────────
-    'about.eyebrow': 'تعريف بسيط',
     'about.title': 'نبذة عني',
-    'about.subtitle':
-        'مطور Flutter متوسط الخبرة، أكثر من سنتين في بناء تطبيقات إنتاجية في '
-        'مجالات متعددة.',
-    'about.icon.bg': 'الخلفية',
-    'about.icon.focus': 'التخصص',
-    'about.icon.education': 'التعليم',
-    'about.icon.languages': 'اللغات',
-    'about.background':
-        'مطور Flutter بأركز على شحن تطبيقات mobile موثوقة و قابلة للصيانة على '
-        'iOS و Android. مرتاح في التعامل مع الـ stack كامل — مسؤول عن جانب '
-        'الموبايل و التكامل مع REST APIs من Laravel و Node.js و Firebase و '
-        'Supabase و Odoo.',
-    'about.focus':
-        'Clean Architecture و SOLID و إدارة state قابلة للتوسع '
-        '(Bloc/Cubit/Provider/GetX)، و بناء واجهات responsive pixel-perfect.',
-    'about.education':
-        'بكالوريوس — كلية الحاسبات و الذكاء الاصطناعي، جامعة بني سويف.',
     'about.languages': 'العربية (لغة أم) · الإنجليزية (مستوى احترافي)',
     'about.body1':
-        'أنا مصطفى بدر — مطور Flutter متوسط الخبرة، عندي أكثر من سنتين خبرة '
-        'عملية في شحن تطبيقات أندرويد و iOS بمستوى إنتاجي. حالياً في فريق '
-        'Odoo Apps في Digital Harbor (Golden Odoo Partner) بشتغل على تطبيقات '
-        'موبايل enterprise متكاملة مع Odoo 18/19 ERP. قبل كده شحنت تطبيقات لـ '
-        'New Touch و Green Line في مجالات العقارات و التجارة الإلكترونية و '
-        'ride-hailing.',
+        'أعمل في فريق تطبيقات Odoo بشركة Digital Harbor، الشريك الذهبي لـ Odoo، وأبني جانب الموبايل في تطبيقات الشركات: خدمات الحج، والموارد البشرية، والزيارات الميدانية، ومهام المشاريع، والأصول التقنية.',
     'about.body2':
-        'تخصصي: تكامل Odoo ERP (REST + JSON-RPC)، Clean Architecture، '
-        'Bloc/Cubit، تجارب ثنائية اللغة مع RTL كامل، و observability احترافي '
-        'عبر Sentry. بطبّق SOLID و Design Patterns عشان أقدم منتجات قابلة '
-        'للتوسع و الصيانة لفرق طويلة المدى.',
-    'about.pill.odoo': '🧩 Odoo ERP Specialist',
-    'about.pill.liveApps': '🚀 {live} تطبيقات حية',
-    'about.pill.cleanArch': '🧱 Clean Architecture',
-    'about.pill.bilingual': '🌐 AR / EN · RTL',
-    'about.pill.performance': '⚡ الأداء أولاً',
+        'قبلها سلّمت تطبيقات عقارات وتجارة إلكترونية ونقل مع New Touch وGreen Line. ما يهمني هو برنامج يصمد بعد الإطلاق: معمارية نظيفة، ومعالجة واضحة للأخطاء، ومتابعة عبر Sentry، وواجهة عربية بجودة الإنجليزية.',
 
     // ── Skills ───────────────────────────────────────────────────────────
-    'skills.eyebrow': 'ما أقدمه',
-    'skills.title': 'المهارات و الأدوات',
+    'skills.title': 'المهارات',
     'skills.subtitle':
-        'الـ tech stack اللي بستخدمه لشحن تطبيقات موثوقة و سريعة و قابلة '
+        'الـ tech stack اللي بستخدمه لشحن تطبيقات موثوقة وسريعة وقابلة '
         'للصيانة.',
     'skills.group.core': 'الأساسيات',
-    'skills.group.architecture': 'المعمارية و الـ DI',
+    'skills.group.architecture': 'المعمارية والـ DI',
     'skills.group.state': 'إدارة الحالة',
-    'skills.group.backend': 'الباك إند و الـ APIs',
+    'skills.group.backend': 'الباك إند والـ APIs',
     'skills.group.mobile': 'مزايا الموبايل',
     'skills.group.tooling': 'أدوات العمل',
 
     // ── Tools ────────────────────────────────────────────────────────────
-    'tools.eyebrow': 'أدوات العمل اليومية',
-    'tools.title': 'الأدوات اللي بستخدمها',
-    'tools.subtitle':
-        'الـ stack اللي بشتغل بيه يومياً — من الـ editor للـ release.',
 
     // ── Process ──────────────────────────────────────────────────────────
-    'process.eyebrow': 'طريقة عملي',
     'process.title': 'من الفكرة للإنتاج',
     'process.subtitle':
         'الخطوات الأربعة اللي ببنيها لما أبدأ feature جديدة أو منتج كامل.',
 
     // ── Experience ───────────────────────────────────────────────────────
-    'experience.eyebrow': 'مسيرتي العملية',
     'experience.title': 'الخبرات العملية',
     'experience.subtitle':
-        'الشركات و الفرق اللي شحنت معاها تطبيقات Flutter في الإنتاج.',
+        'الشركات والفرق اللي شحنت معاها تطبيقات Flutter في الإنتاج.',
     'experience.current': 'حالياً',
 
     // ── Projects ─────────────────────────────────────────────────────────
-    'projects.eyebrow': 'أعمال مختارة',
     'projects.title': 'المشاريع',
     'projects.subtitle':
-        'تطبيقات إنتاجية و مشاريع متنوعة — ride-hailing و عقارات و تجارة '
-        'إلكترونية و سوشيال و رعاية صحية. اضغط على أي مشروع للتفاصيل.',
+        'تطبيقات إنتاجية ومشاريع متنوعة — Odoo ERP وعقارات وواقع معزز '
+        'وتجارة إلكترونية و ride-hailing. اضغط على أي مشروع للتفاصيل.',
     'projects.view': 'عرض',
+    'projects.open': 'شوف المشروع',
+    'projects.more': 'مشاريع تانية',
+    'projects.showAll': 'عرض {n} كمان',
+    'projects.showLess': 'عرض أقل',
+    'projects.copyLink': 'نسخ الرابط',
+    'projects.linkCopied': 'اتنسخ الرابط',
     'projects.featured': 'مميّز',
     'projects.highlights': 'أبرز النقاط',
     'projects.techStack': 'التقنيات',
-    'projects.challenge': 'التحدّي',
-    'projects.solution': 'الحل و الأثر',
+    'projects.screens': 'الشاشات',
+    'projects.next': 'المشروع التالي',
+    'projects.previous': 'المشروع السابق',
+    'projects.challenge': 'نبذة',
+    'projects.solution': 'أبرز النقاط',
     'projects.filter.all': 'الكل',
     'projects.cat.erp': 'Odoo · ERP',
     'projects.cat.realEstate': 'عقارات',
     'projects.cat.ecommerce': 'تجارة إلكترونية',
-    'projects.cat.superApp': 'سوبر آب',
     'projects.cat.rideHailing': 'خدمات النقل',
     'projects.cat.ar': 'واقع معزز · 3D',
+    'projects.cat.desktop': 'سطح المكتب',
+    'projects.cat.offline': 'أوفلاين',
+    'projects.onRequest':
+        'مشروع عميل من غير لينك عام. ابعتلي وهوريك بيشتغل إزاي.',
     'projects.playStore': 'فتح في Play Store',
     'projects.appStore': 'فتح في App Store',
     'projects.downloadApk': 'تحميل APK',
@@ -604,42 +513,26 @@ class Tr {
     'projects.website': 'زيارة الموقع',
     'projects.empty': 'لا توجد مشاريع في هذا التصنيف بعد',
     'projects.emptyHint': 'اختر تصنيف تاني عشان تشوف باقي أعمالي.',
-    'projects.previousImage': 'الصورة السابقة',
-    'projects.nextImage': 'الصورة التالية',
+    'projects.previousImage':
+        'الصورة السابقة',
+    'projects.nextImage':
+        'الصورة التالية',
 
     // ── Certifications ───────────────────────────────────────────────────
-    'certs.eyebrow': 'إنجازات معتمدة',
-    'certs.title': 'الشهادات',
-    'certs.subtitle':
-        'شهادات بتأكّد على التقنيات و الممارسات اللي بشتغل بيها يومياً.',
-    'certs.viewCertificate': 'عرض الشهادة',
 
     // ── Courses ──────────────────────────────────────────────────────────
-    'courses.eyebrow': 'تعلم مستمر',
-    'courses.title': 'الكورسات',
-    'courses.subtitle':
-        'تدريب ذاتي خلصته لصقل مهاراتي في Flutter و المعمارية و الـ full-stack.',
-    'courses.viewCourse': 'عرض الكورس',
-    'courses.badge.course': 'كورس',
-    'courses.badge.cert': 'شهادة',
+    'courses.title':
+        'التعليم والشهادات',
 
     // ── Education ────────────────────────────────────────────────────────
-    'education.eyebrow': 'المؤهلات الأكاديمية',
-    'education.title': 'التعليم',
-    'education.subtitle': 'التدريب الأكاديمي اللي بيؤسس ممارستي الهندسية.',
-    'education.degree': 'بكالوريوس — كلية الحاسبات و المعلومات',
+    'education.degree': 'بكالوريوس — كلية الحاسبات والمعلومات',
     'education.university': 'جامعة طنطا، طنطا، مصر',
     'education.dates': 'أكتوبر 2023 – أغسطس 2027',
 
     // ── Contact ──────────────────────────────────────────────────────────
-    'contact.eyebrow': 'تواصل معي',
-    'contact.title': 'تواصل',
     'contact.subtitle':
-        'متاح لفرص Flutter و مشاريع freelance و تعاونات. هرد عليك في خلال يوم.',
+        'متاح لفرص عمل Flutter جديدة وتعاونات. هرد عليك في خلال يوم.',
     'contact.heading': 'يلا نبني حاجة مع بعض',
-    'contact.body':
-        'عندك مشروع Flutter في بالك، أو عايز نتكلم عن فرصة عمل؟ أنا على بُعد '
-        'رسالة.',
     'contact.callMe': 'اتصل بي',
     'contact.emailMe': 'إيميل',
     'contact.whatsapp': 'واتساب',
@@ -648,7 +541,8 @@ class Tr {
     'contact.email': 'إيميل',
 
     // ── Contact form ─────────────────────────────────────────────────────
-    'form.prompt': 'أو ابعتلي رسالة مباشرة',
+    'form.prompt':
+        'أرسل لي رسالة',
     'form.name': 'اسمك',
     'form.email': 'الإيميل',
     'form.message': 'الرسالة',
@@ -666,26 +560,26 @@ class Tr {
 
     // ── Pre-footer CTA ───────────────────────────────────────────────────
     'cta.available': 'متاح الآن لمشاريع جديدة',
-    'cta.headline': 'عندك مشروع Flutter في بالك؟',
+    'cta.headline':
+        'أعجبك ما رأيت؟',
     'cta.body':
-        'من تكامل Odoo ERP إلى تطبيقات multi-tenant ثنائية اللغة — يلا نتكلم '
-        'و نشوف ازاي نقدر نشحنه.',
-    'cta.trust': 'الرد في خلال 24 ساعة · بدون التزام',
+        'حدّثني عن فريقك وما تعملون عليه.',
+    'cta.trust':
+        'الرد خلال 24 ساعة',
 
     // ── Footer ───────────────────────────────────────────────────────────
     'footer.tagline':
-        'مطور Flutter متوسط الخبرة — بصنع تطبيقات cross-platform جاهزة '
+        'مطور Flutter — بصنع تطبيقات cross-platform جاهزة '
         'للإنتاج.',
     'footer.copyright': 'مصنوع بـ Flutter',
     'footer.builtWith': 'مبني بـ Flutter',
     'footer.hostedOn': 'مستضاف على Cloudflare',
     'footer.viewSource': 'الكود مفتوح',
-    'footer.lighthouse': 'افتح تقرير Lighthouse على PageSpeed Insights',
     'footer.ownerName': 'مصطفى بدر',
 
     // ── CV modal ─────────────────────────────────────────────────────────
     'cv.title': 'السيرة الذاتية — مصطفى بدر',
-    'cv.subtitle': 'Mid-Level Flutter Developer · Odoo ERP Specialist',
+    'cv.subtitle': 'Flutter Developer · Odoo ERP Specialist',
     'cv.openInNewTab': 'فتح في تاب جديد',
     'cv.previewUnavailable': 'المعاينة محتاجة لحظة',
     'cv.previewUnavailableHint':

@@ -6,10 +6,11 @@ import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
 import 'package:mostafa_badr_portfolio/core/utils/url_launcher_service.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/utils/contact_links.dart';
 
 /// A social profile: brand icon, brand colour, destination.
-typedef _SocialLink = ({IconData icon, Color color, String url, String name});
+typedef _SocialLink = ({FaIconData icon, Color color, String url, String name});
 
 const _socialLinks = <_SocialLink>[
   (
@@ -114,7 +115,6 @@ class FooterSection extends StatelessWidget {
               label: Tr.k(context, 'footer.viewSource'),
               url: AppLinks.repository,
             ),
-            const _LighthouseBadge(),
           ],
         ),
       ],
@@ -123,7 +123,7 @@ class FooterSection extends StatelessWidget {
 }
 
 class _SocialIcon extends StatefulWidget {
-  final IconData icon;
+  final FaIconData icon;
   final Color color;
   final String url;
   final String tooltip;
@@ -183,7 +183,10 @@ class _SocialIconState extends State<_SocialIcon> {
               transform: Matrix4.translationValues(0, _hovering ? -2 : 0, 0),
               child: FaIcon(
                 widget.icon,
-                color: widget.color,
+                // White brand marks (GitHub, TikTok, X) vanish on a light page.
+                color: widget.color == Colors.white
+                    ? AppPalette.of(context).textPrimary
+                    : widget.color,
                 size: widget.size,
               ),
             ),
@@ -195,7 +198,7 @@ class _SocialIconState extends State<_SocialIcon> {
 }
 
 class _FooterChip extends StatelessWidget {
-  final IconData icon;
+  final FaIconData icon;
   final Color iconColor;
   final String label;
   final String url;
@@ -220,14 +223,20 @@ class _FooterChip extends StatelessWidget {
             vertical: 7,
           ),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.03),
+            color: AppPalette.of(context).pillBackground,
             borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+            border: Border.all(color: AppPalette.of(context).pillBorder),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              FaIcon(icon, color: iconColor, size: 12),
+              FaIcon(
+                icon,
+                color: iconColor == Colors.white
+                    ? AppPalette.of(context).textPrimary
+                    : iconColor,
+                size: 12,
+              ),
               const SizedBox(width: 7),
               Flexible(
                 child: Text(
@@ -235,66 +244,13 @@ class _FooterChip extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.grey[400],
+                    color: AppPalette.of(context).textSecondary,
                     fontWeight: FontWeight.w600,
                     fontSize: 11.5,
                   ),
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Lighthouse score badge — opens PageSpeed Insights for the live site.
-class _LighthouseBadge extends StatelessWidget {
-  const _LighthouseBadge();
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: Tr.k(context, 'footer.lighthouse'),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-          onTap: () => openUrl(AppLinks.pageSpeedReport, context: context),
-          child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSizes.md,
-              vertical: 7,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-              gradient: LinearGradient(
-                colors: [
-                  AppColors.success.withValues(alpha: 0.18),
-                  AppColors.success.withValues(alpha: 0.06),
-                ],
-              ),
-              border: Border.all(
-                color: AppColors.success.withValues(alpha: 0.45),
-              ),
-            ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('🚀', style: TextStyle(fontSize: 12)),
-                SizedBox(width: AppSizes.xs + 2),
-                Text(
-                  'Lighthouse 95+',
-                  style: TextStyle(
-                    color: AppColors.success,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 11,
-                    letterSpacing: 0.3,
-                  ),
-                ),
-              ],
-            ),
           ),
         ),
       ),

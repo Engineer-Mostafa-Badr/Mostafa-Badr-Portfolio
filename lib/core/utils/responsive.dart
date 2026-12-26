@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
 
@@ -53,7 +55,10 @@ extension ResponsiveContext on BuildContext {
   double get pageGutter => responsive(
         mobile: AppSizes.gutterMobile,
         tablet: AppSizes.gutterTablet,
-        desktop: AppSizes.gutterDesktop,
+        desktop: math.max(
+          AppSizes.gutterDesktop,
+          (screenWidth - AppSizes.contentMaxWidth) / 2,
+        ),
       );
 
   /// A fraction of the viewport height, clamped so the result is usable on

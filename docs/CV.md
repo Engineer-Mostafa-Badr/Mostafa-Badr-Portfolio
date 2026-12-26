@@ -152,17 +152,6 @@ Bilingual HR self-service companion to Odoo 18. Multi-tenant by design: each com
 
 **Tech Stack:** Flutter 3.35, Bloc / Cubit, get_it (DI), Dio, Odoo 18 (hr_app REST), flutter_localizations, Sentry, Clean Architecture.
 
-### FortyNine — 49-in-1 Super App
-**Live on Apple App Store and Google Play**
-
-A super-app bundling 49+ services in a single platform — social feed, doctor booking, matchmaking, delivery, marketplace, video & Reels, and chat. Contributed to several modules within the FortyNine ecosystem.
-
-- Live super-app combining 49+ services in one platform — shipped on both iOS and Android.
-- Built modules across social feed, chat, video/Reels, and booking flows.
-- Worked within a large modular architecture serving multiple verticals.
-
-**Tech Stack:** Flutter, Firebase.
-
 ### Alawaly — Real Estate Marketplace
 **Live on Apple App Store and Google Play**
 

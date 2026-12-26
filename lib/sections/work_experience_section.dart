@@ -18,10 +18,8 @@ class WorkExperienceSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(
-          eyebrow: Tr.k(context, 'experience.eyebrow'),
           title: Tr.k(context, 'experience.title'),
           subtitle: Tr.k(context, 'experience.subtitle'),
-          icon: Icons.work_outline,
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: isMobile ? 0 : 4),
@@ -113,7 +111,7 @@ L18n _tenureLabel(int totalMonths) {
 
 const _experienceEntries = <_ExperienceEntry>[
   _ExperienceEntry(
-    position: L18n('Mid-Level Flutter Developer', 'مطور Flutter متوسط الخبرة'),
+    position: L18n('Flutter Developer', 'مطور Flutter'),
     company: L18n(
       'Digital Harbor — Golden Odoo Partner',
       'Digital Harbor — Golden Odoo Partner',
@@ -130,12 +128,12 @@ const _experienceEntries = <_ExperienceEntry>[
     isCurrent: true,
     description: L18n(
       'Flutter developer in the Odoo Apps team — building production-grade mobile companions to Odoo 18/19 ERP for enterprise clients. Owning mobile-side delivery across high-profile bilingual apps with Clean Architecture, Bloc/Cubit, and tight backend integration over REST + JSON-RPC.',
-      'مطور Flutter في فريق Odoo Apps — بنبني تطبيقات موبايل بمستوى إنتاجي مكمّلة لأنظمة Odoo 18/19 ERP لعملاء enterprise. مسؤول عن تسليم جانب الموبايل في تطبيقات ثنائية اللغة عالية الأهمية مع Clean Architecture و Bloc/Cubit و تكامل قوي مع الباك إند عبر REST + JSON-RPC.',
+      'مطور Flutter في فريق Odoo Apps — بنبني تطبيقات موبايل بمستوى إنتاجي مكمّلة لأنظمة Odoo 18/19 ERP لعملاء enterprise. مسؤول عن تسليم جانب الموبايل في تطبيقات ثنائية اللغة عالية الأهمية مع Clean Architecture و Bloc/Cubit وتكامل قوي مع الباك إند عبر REST + JSON-RPC.',
     ),
     highlights: [
       L18n(
         'Shipped Al Rajhi Hajj to Apple App Store + Google Play — bilingual Hajj services platform with pilgrim + supervisor roles, integrated with Odoo ERP via REST APIs.',
-        'سلّمت تطبيق الراجحي للحج على Apple App Store + Google Play — منصة حج ثنائية اللغة بدورين للحجاج و المشرفين، متكاملة مع Odoo ERP عبر REST APIs.',
+        'سلّمت تطبيق الراجحي للحج على Apple App Store + Google Play — منصة حج ثنائية اللغة بدورين للحجاج والمشرفين، متكاملة مع Odoo ERP عبر REST APIs.',
       ),
       L18n(
         'Built Saqqar mobile — AI agent that operates Odoo via natural language; voice input, share-intent from WhatsApp/Photos/Files, a credentials vault, Business Pulse cards, and inline approvals that also work from Apple Watch.',
@@ -155,11 +153,11 @@ const _experienceEntries = <_ExperienceEntry>[
       ),
       L18n(
         'Standardized observability across the team — Sentry crash reporting with environmental noise filtering, dart-defined DSN, R8/ProGuard obfuscation, and auto-uploaded debug symbols.',
-        'وحّدت الـ observability عبر الفريق — Sentry لمتابعة الأخطاء مع فلترة الـ noise البيئي، DSN عبر dart-define، obfuscation بـ R8/ProGuard، و رفع تلقائي لـ debug symbols.',
+        'وحّدت الـ observability عبر الفريق — Sentry لمتابعة الأخطاء مع فلترة الـ noise البيئي، DSN عبر dart-define، obfuscation بـ R8/ProGuard، ورفع تلقائي لـ debug symbols.',
       ),
       L18n(
         'Strict bilingual delivery — Arabic-first RTL with Cairo typography, full direction flip, and zero leaked strings between locales across every shipped app.',
-        'تسليم ثنائي اللغة بصرامة كاملة — عربي RTL أساسي بخط Cairo، flip كامل للاتجاه، و صفر تسرّب لنصوص بين اللغتين عبر كل تطبيق مشحون.',
+        'تسليم ثنائي اللغة بصرامة كاملة — عربي RTL أساسي بخط Cairo، flip كامل للاتجاه، وصفر تسرّب لنصوص بين اللغتين عبر كل تطبيق مشحون.',
       ),
     ],
     technologies: [
@@ -188,12 +186,12 @@ const _experienceEntries = <_ExperienceEntry>[
     accent: Color(0xFFFFD700),
     description: L18n(
       'Contributed to a real estate mobile app (buying, selling, and renting properties) built with Flutter — focusing on multi-role onboarding, financing flows, and real-time updates.',
-      'ساهمت في تطبيق عقاري (بيع و شراء و تأجير عقارات) مبني بـ Flutter — مع التركيز على onboarding متعدد الأدوار و رحلات التمويل و التحديثات الحية.',
+      'ساهمت في تطبيق عقاري (بيع وشراء وتأجير عقارات) مبني بـ Flutter — مع التركيز على onboarding متعدد الأدوار ورحلات التمويل والتحديثات الحية.',
     ),
     highlights: [
       L18n(
         'Shipped OTP & multi-role onboarding for clients, owners, and agents.',
-        'سلّمت OTP و onboarding متعدد الأدوار للعملاء و الملاك و الوكلاء.',
+        'سلّمت OTP و onboarding متعدد الأدوار للعملاء والملاك والوكلاء.',
       ),
       L18n(
         'Built financing flow with bank selection and role-based dashboards.',
@@ -201,7 +199,7 @@ const _experienceEntries = <_ExperienceEntry>[
       ),
       L18n(
         'Wired push notifications and property filtering with minimal performance overhead.',
-        'ربطت الإشعارات الفورية و فلترة العقارات بأقل تكلفة على الأداء.',
+        'ربطت الإشعارات الفورية وفلترة العقارات بأقل تكلفة على الأداء.',
       ),
     ],
     technologies: ['Flutter', 'Laravel', 'Firebase'],
@@ -214,11 +212,11 @@ const _experienceEntries = <_ExperienceEntry>[
       'Mar 2024 – May 2025 · Remote',
       'مارس 2024 – مايو 2025 · عن بُعد',
     ),
-    duration: L18n('1 yr 2 mos', 'سنة و شهرين'),
+    duration: L18n('1 yr 2 mos', 'سنة وشهرين'),
     accent: Color(0xFF40C4FF),
     description: L18n(
       'Worked across production apps in a fast-paced team: real estate, car maintenance, and e-commerce. Focused on scalable architecture, clean UI, and reliable backend integration.',
-      'اشتغلت على تطبيقات إنتاجية متعددة في فريق سريع الإيقاع: عقارات و صيانة سيارات و تجارة إلكترونية. ركّزت على معمارية قابلة للتوسع و UI نظيف و تكامل باك إند موثوق.',
+      'اشتغلت على تطبيقات إنتاجية متعددة في فريق سريع الإيقاع: عقارات وصيانة سيارات وتجارة إلكترونية. ركّزت على معمارية قابلة للتوسع و UI نظيف وتكامل باك إند موثوق.',
     ),
     highlights: [
       L18n(
@@ -231,7 +229,7 @@ const _experienceEntries = <_ExperienceEntry>[
       ),
       L18n(
         'Improved UI/UX consistency and backend stability across Laravel + Supabase.',
-        'حسّنت اتساق الـ UI/UX و استقرار الباك إند عبر Laravel + Supabase.',
+        'حسّنت اتساق الـ UI/UX واستقرار الباك إند عبر Laravel + Supabase.',
       ),
     ],
     technologies: ['Flutter', 'Laravel', 'Node.js'],
@@ -255,42 +253,43 @@ class _TimelineEntry extends StatelessWidget {
     final isMobile = deviceTypeFromWidth(width) == DeviceType.mobile;
     final railWidth = isMobile ? 32.0 : 56.0;
 
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Timeline rail (vertical line + node)
-          SizedBox(
-            width: railWidth,
-            child: _TimelineRail(
-              accent: entry.accent,
-              isFirst: isFirst,
-              isLast: isLast,
-              isCurrent: entry.isCurrent,
-            ),
+    // The rail is stretched by the card rather than measured beside it, so the
+    // card always gets exactly the height its content needs.
+    return Stack(
+      children: [
+        // Timeline rail (vertical line + node)
+        PositionedDirectional(
+          start: 0,
+          top: 0,
+          bottom: 0,
+          width: railWidth,
+          child: _TimelineRail(
+            accent: entry.accent,
+            isFirst: isFirst,
+            isLast: isLast,
+            isCurrent: entry.isCurrent,
           ),
-          // Card
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(
-                bottom: isLast ? 0 : (isMobile ? 18 : 24),
-              ),
-              child: ExperienceCard(
-                position: entry.position,
-                company: entry.company,
-                location: entry.location,
-                date: entry.date,
-                duration: entry.tenure,
-                description: entry.description,
-                highlights: entry.highlights,
-                technologies: entry.technologies,
-                accent: entry.accent,
-                isCurrent: entry.isCurrent,
-              ),
-            ),
+        ),
+        // Card
+        Padding(
+          padding: EdgeInsetsDirectional.only(
+            start: railWidth,
+            bottom: isLast ? 0 : (isMobile ? 18 : 24),
           ),
-        ],
-      ),
+          child: ExperienceCard(
+            position: entry.position,
+            company: entry.company,
+            location: entry.location,
+            date: entry.date,
+            duration: entry.tenure,
+            description: entry.description,
+            highlights: entry.highlights,
+            technologies: entry.technologies,
+            accent: entry.accent,
+            isCurrent: entry.isCurrent,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -316,14 +315,23 @@ class _TimelineRail extends StatelessWidget {
         isFirst: isFirst,
         isLast: isLast,
       ),
-      child: Center(
-        child: _TimelineNode(accent: accent, pulse: isCurrent),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: SizedBox(
+          height: _RailPainter.nodeCentre * 2,
+          child: Center(
+            child: _TimelineNode(accent: accent, pulse: isCurrent),
+          ),
+        ),
       ),
     );
   }
 }
 
 class _RailPainter extends CustomPainter {
+  /// Level with the company mark at the top of the card.
+  static const double nodeCentre = 48;
+
   final Color accent;
   final bool isFirst;
   final bool isLast;
@@ -342,9 +350,9 @@ class _RailPainter extends CustomPainter {
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round;
 
-    // Vertical line: skip space at the node (center y).
-    final nodeRadius = 10.0;
-    final centerY = size.height / 2;
+    // The line stops short of the node.
+    const nodeRadius = 10.0;
+    const centerY = nodeCentre;
 
     if (!isFirst) {
       canvas.drawLine(
@@ -467,224 +475,230 @@ class ExperienceCard extends StatelessWidget {
     return GlassCard(
       padding: EdgeInsets.zero,
       hoverable: true,
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Left accent stripe
-            Container(
-              width: 4,
+      child: Stack(
+        children: [
+          Padding(
+            padding: EdgeInsetsDirectional.only(
+              start: isMobile ? 20 : 26,
+              top: isMobile ? 16 : 22,
+              end: isMobile ? 16 : 22,
+              bottom: isMobile ? 16 : 22,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Header: avatar + position + company
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    _CompanyAvatar(
+                      initials: initials,
+                      accent: accent,
+                      size: isMobile ? 44 : 52,
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  position.t(context),
+                                  style: TextStyle(
+                                    fontSize: isMobile ? 16 : 19,
+                                    fontWeight: FontWeight.w800,
+                                    color: Colors.white,
+                                    height: 1.2,
+                                    letterSpacing: -0.2,
+                                  ),
+                                ),
+                              ),
+                              if (isCurrent) ...[
+                                const SizedBox(width: 8),
+                                _CurrentBadge(),
+                              ],
+                            ],
+                          ),
+                          const SizedBox(height: 5),
+                          ShaderMask(
+                            shaderCallback: (rect) => LinearGradient(
+                              colors: [
+                                accent,
+                                accent.withValues(alpha: 0.7),
+                              ],
+                            ).createShader(rect),
+                            child: Text(
+                              companyName,
+                              style: TextStyle(
+                                fontSize: isMobile ? 13 : 14,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                                letterSpacing: 0.2,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                // Meta pills: date + duration + location
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    _MetaPill(
+                      icon: Icons.event_outlined,
+                      label: date.t(context),
+                      accent: accent,
+                      emphasized: true,
+                    ),
+                    if (duration != null)
+                      _MetaPill(
+                        icon: Icons.hourglass_bottom_outlined,
+                        label: duration!.t(context),
+                        accent: accent,
+                      ),
+                    _MetaPill(
+                      icon: Icons.location_on_outlined,
+                      label: location.t(context),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                // Description
+                Text(
+                  description.t(context),
+                  style: TextStyle(
+                    color: Colors.grey[300],
+                    height: 1.6,
+                    fontSize: isMobile ? 13 : 14.5,
+                  ),
+                ),
+                if (highlights.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  for (var i = 0; i < highlights.length; i++)
+                    _HighlightLine(
+                      text: highlights[i].t(context),
+                      accent: accent,
+                      isLast: i == highlights.length - 1,
+                      isMobile: isMobile,
+                    ),
+                ],
+                if (technologies.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 7,
+                    runSpacing: 7,
+                    children: technologies.map((tech) {
+                      return Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: 0.10),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: accent.withValues(alpha: 0.30),
+                          ),
+                        ),
+                        child: Text(
+                          tech,
+                          style: TextStyle(
+                            color: accent,
+                            fontSize: isMobile ? 11 : 12,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.3,
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          // Accent stripe along the leading edge
+          PositionedDirectional(
+            start: 0,
+            top: 0,
+            bottom: 0,
+            width: 4,
+            child: DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [
-                    accent,
-                    accent.withValues(alpha: 0.35),
-                  ],
+                  colors: [accent, accent.withValues(alpha: 0.35)],
                 ),
               ),
             ),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.all(isMobile ? 16 : 22),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Header: avatar + position + company
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        _CompanyAvatar(
-                          initials: initials,
-                          accent: accent,
-                          size: isMobile ? 44 : 52,
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      position.t(context),
-                                      style: TextStyle(
-                                        fontSize: isMobile ? 16 : 19,
-                                        fontWeight: FontWeight.w800,
-                                        color: Colors.white,
-                                        height: 1.2,
-                                        letterSpacing: -0.2,
-                                      ),
-                                    ),
-                                  ),
-                                  if (isCurrent) ...[
-                                    const SizedBox(width: 8),
-                                    _CurrentBadge(),
-                                  ],
-                                ],
-                              ),
-                              const SizedBox(height: 5),
-                              ShaderMask(
-                                shaderCallback: (rect) => LinearGradient(
-                                  colors: [
-                                    accent,
-                                    accent.withValues(alpha: 0.7),
-                                  ],
-                                ).createShader(rect),
-                                child: Text(
-                                  companyName,
-                                  style: TextStyle(
-                                    fontSize: isMobile ? 13 : 14,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white,
-                                    letterSpacing: 0.2,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 14),
-                    // Meta pills: date + duration + location
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: [
-                        _MetaPill(
-                          icon: Icons.event_outlined,
-                          label: date.t(context),
-                          accent: accent,
-                          emphasized: true,
-                        ),
-                        if (duration != null)
-                          _MetaPill(
-                            icon: Icons.hourglass_bottom_outlined,
-                            label: duration!.t(context),
-                            accent: accent,
-                          ),
-                        _MetaPill(
-                          icon: Icons.location_on_outlined,
-                          label: location.t(context),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 14),
-                    // Description
-                    Text(
-                      description.t(context),
-                      style: TextStyle(
-                        color: Colors.grey[300],
-                        height: 1.6,
-                        fontSize: isMobile ? 13 : 14.5,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One achievement. What was done is bold; how it was done follows it.
+class _HighlightLine extends StatelessWidget {
+  final String text;
+  final Color accent;
+  final bool isLast;
+  final bool isMobile;
+
+  const _HighlightLine({
+    required this.text,
+    required this.accent,
+    required this.isLast,
+    required this.isMobile,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final dash = text.indexOf(' — ');
+    final lead = dash < 0 ? null : text.substring(0, dash);
+    final rest = dash < 0 ? text : text.substring(dash);
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: isLast ? 0 : 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            margin: const EdgeInsets.only(top: 9),
+            width: 5,
+            height: 5,
+            decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  if (lead != null)
+                    TextSpan(
+                      text: lead,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    if (highlights.isNotEmpty) ...[
-                      const SizedBox(height: 16),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: accent.withValues(alpha: 0.05),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: accent.withValues(alpha: 0.15),
-                          ),
-                        ),
-                        child: Column(
-                          children: highlights.asMap().entries.map((entry) {
-                            final isLast =
-                                entry.key == highlights.length - 1;
-                            return Padding(
-                              padding: EdgeInsets.only(
-                                bottom: isLast ? 0 : 9,
-                              ),
-                              child: Row(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    margin: const EdgeInsets.only(top: 6),
-                                    width: 5,
-                                    height: 5,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: accent,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: accent.withValues(
-                                            alpha: 0.5,
-                                          ),
-                                          blurRadius: 6,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(width: 11),
-                                  Expanded(
-                                    child: Text(
-                                      entry.value.t(context),
-                                      style: TextStyle(
-                                        color: Colors.grey[200],
-                                        fontSize: isMobile ? 12.5 : 13.5,
-                                        height: 1.55,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )
-                                .animate()
-                                .fadeIn(
-                                  duration: 400.ms,
-                                  delay: Duration(
-                                    milliseconds: 100 * entry.key,
-                                  ),
-                                )
-                                .slideX(begin: -0.05, end: 0);
-                          }).toList(),
-                        ),
-                      ),
-                    ],
-                    if (technologies.isNotEmpty) ...[
-                      const SizedBox(height: 14),
-                      Wrap(
-                        spacing: 7,
-                        runSpacing: 7,
-                        children: technologies.map((tech) {
-                          return Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 5,
-                            ),
-                            decoration: BoxDecoration(
-                              color: accent.withValues(alpha: 0.10),
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: accent.withValues(alpha: 0.30),
-                              ),
-                            ),
-                            child: Text(
-                              tech,
-                              style: TextStyle(
-                                color: accent,
-                                fontSize: isMobile ? 11 : 12,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 0.3,
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                      ),
-                    ],
-                  ],
-                ),
+                  TextSpan(text: rest),
+                ],
+              ),
+              style: TextStyle(
+                color: const Color(0xFFB6C0D0),
+                fontSize: isMobile ? 13 : 14.5,
+                height: 1.65,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

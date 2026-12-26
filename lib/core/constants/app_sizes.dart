@@ -17,7 +17,8 @@ class AppSizes {
   static const double xxxl = 32;
 
   /// Vertical gap between top-level page sections.
-  static const double sectionGap = 56;
+  static const double sectionGap = 88;
+  static const double sectionGapMobile = 56;
 
   /// Gap between a section header and its content.
   static const double headerGap = 18;
@@ -36,12 +37,15 @@ class AppSizes {
   // ── Page gutters per device ────────────────────────────────────────────
   static const double gutterMobile = 16;
   static const double gutterTablet = 60;
-  static const double gutterDesktop = 220;
+
+  /// Smallest desktop gutter. Wider windows get whatever is left over once the
+  /// content reaches [contentMaxWidth].
+  static const double gutterDesktop = 72;
+  static const double contentMaxWidth = 1480;
 
   // ── Reading-width caps ─────────────────────────────────────────────────
-  static const double heroCopyMaxWidth = 620;
   static const double ctaCopyMaxWidth = 580;
-  static const double dialogMaxWidthDesktop = 1100;
+  static const double dialogMaxWidthDesktop = 1180;
   static const double dialogMaxWidthTablet = 760;
   static const double commandPaletteMaxWidth = 620;
   static const double cvModalMaxWidth = 900;

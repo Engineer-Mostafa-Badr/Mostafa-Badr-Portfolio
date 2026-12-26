@@ -4,26 +4,6 @@ import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 import 'package:mostafa_badr_portfolio/widgets/glass_card.dart';
-import 'package:mostafa_badr_portfolio/widgets/section_header.dart';
-
-class EducationSection extends StatelessWidget {
-  const EducationSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SectionHeader(
-          eyebrow: Tr.k(context, 'education.eyebrow'),
-          title: Tr.k(context, 'education.title'),
-          icon: Icons.school_outlined,
-        ),
-        const EducationCard(),
-      ],
-    );
-  }
-}
 
 class EducationCard extends StatelessWidget {
   const EducationCard({super.key});
@@ -34,7 +14,6 @@ class EducationCard extends StatelessWidget {
 
     return GlassCard(
       padding: EdgeInsets.all(isMobile ? AppSizes.lg : 22),
-      hoverable: true,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

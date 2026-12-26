@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
 import 'package:mostafa_badr_portfolio/utils/skill_icons.dart';
@@ -56,6 +57,7 @@ const List<_SkillGroup> _skillGroups = [
     skills: [
       L18n('Bloc', 'Bloc'),
       L18n('Cubit', 'Cubit'),
+      L18n('Riverpod', 'Riverpod'),
       L18n('Provider', 'Provider'),
       L18n('GetX', 'GetX'),
     ],
@@ -73,6 +75,9 @@ const List<_SkillGroup> _skillGroups = [
       L18n('Dio (HTTP Client)', 'Dio (HTTP Client)'),
       L18n('RESTful APIs', 'RESTful APIs'),
       L18n('JSON-RPC', 'JSON-RPC'),
+      L18n('XML-RPC', 'XML-RPC'),
+      L18n('WebSockets', 'WebSockets'),
+      L18n('WebRTC', 'WebRTC'),
       L18n('Bearer + Cookie Auth', 'مصادقة Bearer + Cookie'),
       L18n('Swagger', 'Swagger'),
       L18n('Postman', 'Postman'),
@@ -91,10 +96,12 @@ const List<_SkillGroup> _skillGroups = [
       L18n('OTP Authentication', 'مصادقة OTP'),
       L18n('Voice Input & Speech-to-Text', 'إدخال صوتي وتحويل لنص'),
       L18n('Share Intent (In/Out)', 'Share Intent (دخول/خروج)'),
-      L18n('File Picker & Documents', 'File Picker و المستندات'),
+      L18n('File Picker & Documents', 'File Picker والمستندات'),
       L18n('QR & NFC Scanning', 'مسح QR و NFC'),
-      L18n('Hijri & Gregorian Calendars', 'تقويم هجري و ميلادي'),
-      L18n('Offline Queue & Sync', 'طابور Offline و مزامنة'),
+      L18n('Hijri & Gregorian Calendars', 'تقويم هجري وميلادي'),
+      L18n('SQLite (Drift)', 'SQLite (Drift)'),
+      L18n('Platform Channels', 'Platform Channels'),
+      L18n('Offline Queue & Sync', 'طابور Offline ومزامنة'),
       L18n('Multi-tenant Configuration', 'إعداد متعدد المؤسسات'),
       L18n('Localization & RTL', 'التعريب و RTL'),
       L18n('Secure Storage (Keychain/Keystore)', 'تخزين آمن (Keychain/Keystore)'),
@@ -119,6 +126,15 @@ const List<_SkillGroup> _skillGroups = [
   ),
 ];
 
+/// Below this width the groups stack, and all but the first two start closed.
+const double _twoColumnsFrom = 900;
+
+/// Which groups go in which column, chosen so both end at a similar height.
+const List<List<int>> _columns = [
+  [0, 1, 3],
+  [2, 4, 5],
+];
+
 class SkillsSection extends StatelessWidget {
   const SkillsSection({super.key});
 
@@ -128,19 +144,53 @@ class SkillsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(
-          eyebrow: Tr.k(context, 'skills.eyebrow'),
           title: Tr.k(context, 'skills.title'),
           subtitle: Tr.k(context, 'skills.subtitle'),
-          icon: Icons.build_circle_outlined,
         ),
-        Column(
-          children: _skillGroups.asMap().entries.map((entry) {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: _SkillGroupCard(group: entry.value, index: entry.key),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth < _twoColumnsFrom) {
+              return _SkillColumn(
+                groups: _skillGroups,
+                isOpen: (index) => index < 2,
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final column in _columns) ...[
+                  if (column != _columns.first) const SizedBox(width: 18),
+                  Expanded(
+                    child: _SkillColumn(
+                      groups: [for (final i in column) _skillGroups[i]],
+                      isOpen: (_) => true,
+                    ),
+                  ),
+                ],
+              ],
             );
-          }).toList(),
+          },
         ),
+      ],
+    );
+  }
+}
+
+class _SkillColumn extends StatelessWidget {
+  final List<_SkillGroup> groups;
+  final bool Function(int index) isOpen;
+
+  const _SkillColumn({required this.groups, required this.isOpen});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (var i = 0; i < groups.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: _SkillGroupCard(group: groups[i], startOpen: isOpen(i)),
+          ),
       ],
     );
   }
@@ -148,24 +198,16 @@ class SkillsSection extends StatelessWidget {
 
 class _SkillGroupCard extends StatefulWidget {
   final _SkillGroup group;
-  final int index;
+  final bool startOpen;
 
-  const _SkillGroupCard({required this.group, required this.index});
+  const _SkillGroupCard({required this.group, required this.startOpen});
 
   @override
   State<_SkillGroupCard> createState() => _SkillGroupCardState();
 }
 
 class _SkillGroupCardState extends State<_SkillGroupCard> {
-  late bool _expanded;
-
-  @override
-  void initState() {
-    super.initState();
-    // First two groups expanded by default — keeps initial scroll lightweight
-    // but still surfaces the most important skills.
-    _expanded = widget.index < 2;
-  }
+  late bool _expanded = widget.startOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -198,7 +240,7 @@ class _SkillGroupCardState extends State<_SkillGroupCard> {
                     child: Text(
                       Tr.k(context, group.labelKey),
                       style: TextStyle(
-                        color: group.color,
+                        color: Colors.white,
                         fontWeight: FontWeight.w700,
                         fontSize: isMobile ? 15 : 17,
                         letterSpacing: 0.3,
@@ -314,27 +356,18 @@ class _SkillChipState extends State<_SkillChip> {
         decoration: BoxDecoration(
           color: _hovering
               ? glowColor.withValues(alpha: 0.16)
-              : widget.groupColor.withValues(alpha: 0.06),
+              : Colors.white.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: _hovering
                 ? glowColor.withValues(alpha: 0.60)
-                : widget.groupColor.withValues(alpha: 0.25),
+                : Colors.white.withValues(alpha: 0.11),
           ),
-          boxShadow: _hovering
-              ? [
-                  BoxShadow(
-                    color: glowColor.withValues(alpha: 0.40),
-                    blurRadius: 14,
-                    spreadRadius: 0,
-                  ),
-                ]
-              : null,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
+            FaIcon(
               skillIcon.icon,
               size: widget.isMobile ? 13 : 14,
               color: skillIcon.color,

@@ -30,7 +30,7 @@ const _steps = <_Step>[
       'I sit with stakeholders to map flows, edge cases, and constraints — '
       'then translate them into a one-page spec with the riskiest assumptions '
       'called out first.',
-      'بقعد مع أصحاب القرار عشان أرسم الـ flows و الـ edge cases و القيود — و '
+      'بقعد مع أصحاب القرار عشان أرسم الـ flows والـ edge cases والقيود — و'
       'بحوّلهم لـ spec من صفحة واحدة الأولوية فيها للافتراضات الأخطر.',
     ),
   ),
@@ -43,7 +43,7 @@ const _steps = <_Step>[
       'network errors, and the shared widget library. Designed so a teammate '
       'can onboard in a day.',
       'معمارية Clean Feature-First. States بصيغة sealed، و SafeCubit كـ base، '
-      'و أخطاء شبكة typed، و مكتبة widgets مشتركة. مصمّمة عشان زميل جديد يلحق '
+      'وأخطاء شبكة typed، ومكتبة widgets مشتركة. مصمّمة عشان زميل جديد يلحق '
       'فيها في يوم.',
     ),
   ),
@@ -69,7 +69,7 @@ const _steps = <_Step>[
       'per release, and a small daily triage habit — so regressions get caught '
       'before users report them.',
       'Sentry مع فلترة الـ noise البيئي، رفع تلقائي لـ debug symbols مع كل '
-      'إصدار، و عادة triage يومية صغيرة — عشان الـ regressions تتمسك قبل ما '
+      'إصدار، وعادة triage يومية صغيرة — عشان الـ regressions تتمسك قبل ما '
       'اليوزر يبلّغ.',
     ),
   ),
@@ -84,10 +84,8 @@ class ProcessSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(
-          eyebrow: Tr.k(context, 'process.eyebrow'),
           title: Tr.k(context, 'process.title'),
           subtitle: Tr.k(context, 'process.subtitle'),
-          icon: Icons.timeline_outlined,
         ),
         ResponsiveBuilder(
           builder: (context, constraints, device) {

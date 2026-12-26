@@ -1,19 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
+import 'package:mostafa_badr_portfolio/core/services/page_params.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
 import 'package:mostafa_badr_portfolio/sections/about_section.dart';
-import 'package:mostafa_badr_portfolio/sections/certifications_section.dart';
 import 'package:mostafa_badr_portfolio/sections/contact_section.dart';
 import 'package:mostafa_badr_portfolio/sections/courses_section.dart';
-import 'package:mostafa_badr_portfolio/sections/education_section.dart';
 import 'package:mostafa_badr_portfolio/sections/footer_section.dart';
 import 'package:mostafa_badr_portfolio/sections/hero_section.dart';
 import 'package:mostafa_badr_portfolio/sections/pre_footer_cta.dart';
 import 'package:mostafa_badr_portfolio/sections/process_section.dart';
 import 'package:mostafa_badr_portfolio/sections/projects_section.dart';
 import 'package:mostafa_badr_portfolio/sections/skills_section.dart';
-import 'package:mostafa_badr_portfolio/sections/tools_section.dart';
 import 'package:mostafa_badr_portfolio/sections/work_experience_section.dart';
 import 'package:mostafa_badr_portfolio/data/projects_data.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
@@ -22,14 +20,11 @@ import 'package:mostafa_badr_portfolio/utils/scroll_notifier.dart';
 import 'package:mostafa_badr_portfolio/widgets/animated_background.dart';
 import 'package:mostafa_badr_portfolio/widgets/animated_section.dart';
 import 'package:mostafa_badr_portfolio/widgets/command_palette.dart';
-import 'package:mostafa_badr_portfolio/widgets/section_nav_dots.dart';
+import 'package:mostafa_badr_portfolio/widgets/project_lightbox.dart';
 import 'package:mostafa_badr_portfolio/widgets/top_bar.dart';
 
-/// Scroll offset past which the "back to top" button appears.
-const _scrollToTopThreshold = 600.0;
-
-/// Scroll offset past which the compact stats banner slides in.
-const _stickyStatsThreshold = 320.0;
+/// Scroll offset past which the sticky navigation slides in.
+const _stickyNavThreshold = 160.0;
 
 class PortfolioHome extends StatefulWidget {
   const PortfolioHome({super.key});
@@ -51,20 +46,32 @@ class _PortfolioHomeState extends State<PortfolioHome> {
   late final List<SectionTarget> _sectionTargets = [
     SectionTarget(labelKey: 'nav.home', key: _heroKey),
     SectionTarget(labelKey: 'nav.about', key: _aboutKey),
-    SectionTarget(labelKey: 'nav.skills', key: _skillsKey),
-    SectionTarget(labelKey: 'nav.experience', key: _experienceKey),
     SectionTarget(labelKey: 'nav.projects', key: _projectsKey),
+    SectionTarget(labelKey: 'nav.experience', key: _experienceKey),
+    SectionTarget(labelKey: 'nav.skills', key: _skillsKey),
     SectionTarget(labelKey: 'nav.contact', key: _contactKey),
   ];
 
+  /// Built once: a scroll tick then rebuilds only the chrome around it.
+  late final Widget _page = _PageScrollView(
+    controller: _scrollController,
+    sectionTargets: _sectionTargets,
+    heroKey: _heroKey,
+    aboutKey: _aboutKey,
+    skillsKey: _skillsKey,
+    experienceKey: _experienceKey,
+    projectsKey: _projectsKey,
+    contactKey: _contactKey,
+  );
+
   double _scrollProgress = 0;
-  bool _showScrollToTop = false;
-  bool _showStickyStats = false;
+  bool _showStickyNav = false;
 
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openLinkedProject());
   }
 
   @override
@@ -72,6 +79,18 @@ class _PortfolioHomeState extends State<PortfolioHome> {
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
+  }
+
+  /// Opens the project named in the link, e.g. `?project=saqqar`.
+  void _openLinkedProject() {
+    final slug = PageParams.read(PageParams.project);
+    if (slug == null || !mounted) return;
+    for (final project in projectsData) {
+      if (project.slug == slug) {
+        ProjectLightboxDialog.show(context, project);
+        return;
+      }
+    }
   }
 
   void _onScroll() {
@@ -83,16 +102,13 @@ class _PortfolioHomeState extends State<PortfolioHome> {
     AppScroll.offset.value = current;
 
     final progress = max <= 0 ? 0.0 : (current / max).clamp(0.0, 1.0);
-    final showButton = current > _scrollToTopThreshold;
-    final showSticky = current > _stickyStatsThreshold;
+    final showSticky = current > _stickyNavThreshold;
 
     if (progress != _scrollProgress ||
-        showButton != _showScrollToTop ||
-        showSticky != _showStickyStats) {
+        showSticky != _showStickyNav) {
       setState(() {
         _scrollProgress = progress;
-        _showScrollToTop = showButton;
-        _showStickyStats = showSticky;
+        _showStickyNav = showSticky;
       });
     }
   }
@@ -108,14 +124,7 @@ class _PortfolioHomeState extends State<PortfolioHome> {
       (t) => t.labelKey == labelKey,
       orElse: () => _sectionTargets.first,
     );
-    final ctx = target.key.currentContext;
-    if (ctx == null || !ctx.mounted) return;
-    await Scrollable.ensureVisible(
-      ctx,
-      duration: AppDurations.scrollTo,
-      curve: Curves.easeInOutCubic,
-      alignment: 0.05,
-    );
+    await scrollToTarget(target.key);
   }
 
   @override
@@ -128,15 +137,18 @@ class _PortfolioHomeState extends State<PortfolioHome> {
         child: Stack(
           children: [
             const AnimatedBackground(),
-            _PageScrollView(
-              controller: _scrollController,
-              sectionTargets: _sectionTargets,
-              heroKey: _heroKey,
-              aboutKey: _aboutKey,
-              skillsKey: _skillsKey,
-              experienceKey: _experienceKey,
-              projectsKey: _projectsKey,
-              contactKey: _contactKey,
+            _page,
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 280),
+              curve: Curves.easeOutCubic,
+              top: _showStickyNav ? 0 : -64,
+              left: 0,
+              right: 0,
+              child: StickyNav(
+                targets: _sectionTargets,
+                visible: _showStickyNav,
+                onHome: _scrollToTop,
+              ),
             ),
             Positioned(
               top: 0,
@@ -144,32 +156,6 @@ class _PortfolioHomeState extends State<PortfolioHome> {
               right: 0,
               child: _ReadingProgressBar(progress: _scrollProgress),
             ),
-            AnimatedPositioned(
-              duration: const Duration(milliseconds: 280),
-              curve: Curves.easeOutCubic,
-              top: _showStickyStats ? 6 : -60,
-              left: 0,
-              right: 0,
-              child: _StickyStatsBanner(visible: _showStickyStats),
-            ),
-            Positioned(
-              top: 0,
-              bottom: 0,
-              right: 0,
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: SectionNavDots(
-                  targets: _sectionTargets,
-                  scrollController: _scrollController,
-                ),
-              ),
-            ),
-            if (_showScrollToTop)
-              PositionedDirectional(
-                bottom: AppSizes.xxl,
-                end: AppSizes.xxl,
-                child: _ScrollToTopButton(onTap: _scrollToTop),
-              ),
           ],
         ),
       ),
@@ -178,8 +164,8 @@ class _PortfolioHomeState extends State<PortfolioHome> {
 }
 
 /// The page itself. Split out of [PortfolioHome.build] so a scroll tick
-/// rebuilds only the chrome that depends on offset — the progress bar, the
-/// banner, the FAB — and leaves this subtree alone.
+/// rebuilds only the chrome that depends on offset, the progress bar and the
+/// sticky navigation, and leaves this subtree alone.
 class _PageScrollView extends StatelessWidget {
   final ScrollController controller;
   final List<SectionTarget> sectionTargets;
@@ -217,50 +203,52 @@ class _PageScrollView extends StatelessWidget {
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
           ),
-          padding: EdgeInsets.symmetric(
-            horizontal: context.pageGutter,
-            vertical: AppSizes.xxl,
-          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: AppSizes.sm),
-              TopBar(sectionTargets: sectionTargets),
-              const SizedBox(height: AppSizes.xxl),
-              AnimatedSection(key: heroKey, child: const HeroSection()),
-              const _SectionGap(),
-              AnimatedSection(key: aboutKey, child: const AboutSection()),
-              const _SectionGap(),
-              AnimatedSection(key: skillsKey, child: const SkillsSection()),
-              const _SectionGap(),
-              const AnimatedSection(child: ToolsSection()),
-              const _SectionGap(),
-              const AnimatedSection(child: ProcessSection()),
-              const _SectionGap(),
-              AnimatedSection(
-                key: experienceKey,
-                child: const WorkExperienceSection(),
+              // Edge to edge; everything below it keeps the page gutter.
+              KeyedSubtree(
+                key: heroKey,
+                child: HeroSection(
+                  topBar: TopBar(sectionTargets: sectionTargets),
+                  onViewProjects: () => scrollToTarget(projectsKey),
+                ),
               ),
-              const _SectionGap(),
-              AnimatedSection(
-                key: projectsKey,
-                child: const ProjectsSection(),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: context.pageGutter),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const _SectionGap(),
+                    AnimatedSection(key: aboutKey, child: const AboutSection()),
+                    const _SectionGap(),
+                    AnimatedSection(
+                      key: projectsKey,
+                      child: const ProjectsSection(),
+                    ),
+                    const _SectionGap(),
+                    const AnimatedSection(child: PreFooterCta()),
+                    const _SectionGap(),
+                    AnimatedSection(
+                      key: experienceKey,
+                      child: const WorkExperienceSection(),
+                    ),
+                    const _SectionGap(),
+                    AnimatedSection(key: skillsKey, child: const SkillsSection()),
+                    const _SectionGap(),
+                    const AnimatedSection(child: ProcessSection()),
+                    const _SectionGap(),
+                    const AnimatedSection(child: LearningSection()),
+                    const _SectionGap(),
+                    AnimatedSection(key: contactKey, child: const ContactSection()),
+                    const SizedBox(height: 40),
+                    const AnimatedSection(child: FooterSection()),
+                    const SizedBox(height: 28),
+                    const _Copyright(),
+                    const SizedBox(height: AppSizes.xxl),
+                  ],
+                ),
               ),
-              const _SectionGap(),
-              const AnimatedSection(child: CertificationsSection()),
-              const _SectionGap(),
-              const AnimatedSection(child: CoursesSection()),
-              const _SectionGap(),
-              const AnimatedSection(child: EducationSection()),
-              const _SectionGap(),
-              AnimatedSection(key: contactKey, child: const ContactSection()),
-              const _SectionGap(),
-              const AnimatedSection(child: PreFooterCta()),
-              const SizedBox(height: 40),
-              const AnimatedSection(child: FooterSection()),
-              const SizedBox(height: 28),
-              const _Copyright(),
-              const SizedBox(height: AppSizes.xxl),
             ],
           ),
         ),
@@ -273,8 +261,10 @@ class _SectionGap extends StatelessWidget {
   const _SectionGap();
 
   @override
-  Widget build(BuildContext context) =>
-      const SizedBox(height: AppSizes.sectionGap);
+  Widget build(BuildContext context) => SizedBox(
+        height:
+            context.isMobile ? AppSizes.sectionGapMobile : AppSizes.sectionGap,
+      );
 }
 
 class _Copyright extends StatelessWidget {
@@ -326,167 +316,6 @@ class _ReadingProgressBar extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// A compact KPI strip that follows the visitor past the hero.
-class _StickyStatsBanner extends StatelessWidget {
-  final bool visible;
-  const _StickyStatsBanner({required this.visible});
-
-  @override
-  Widget build(BuildContext context) {
-    final isMobile = context.isMobile;
-    final isCompact = context.isCompact;
-
-    // On the narrowest phones the wordy items are dropped so the strip stays
-    // one line instead of overflowing its rounded container.
-    final items = <({String value, String labelKey, Color color})>[
-      (
-        value: '$liveProjectsCount',
-        labelKey: isCompact ? 'sticky.liveApps' : 'sticky.liveAppsLong',
-        color: AppColors.cyan,
-      ),
-      (value: '$odooProjectsCount', labelKey: 'sticky.odoo', color: AppColors.teal),
-      if (!isCompact)
-        (value: '2+', labelKey: 'sticky.years', color: AppColors.gold),
-      (
-        value: '●',
-        labelKey: isCompact ? 'sticky.available' : 'sticky.availableLong',
-        color: AppColors.success,
-      ),
-    ];
-
-    return AnimatedOpacity(
-      duration: const Duration(milliseconds: 220),
-      opacity: visible ? 1 : 0,
-      child: IgnorePointer(
-        ignoring: !visible,
-        child: Center(
-          child: Container(
-            margin: EdgeInsets.symmetric(
-              horizontal: isMobile ? 14 : AppSizes.xxl,
-            ),
-            padding: EdgeInsets.symmetric(
-              horizontal: isCompact ? AppSizes.md - 2 : 14,
-              vertical: AppSizes.sm,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-              color: AppColors.surfaceDark.withValues(alpha: 0.85),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.35),
-                  blurRadius: 18,
-                ),
-              ],
-            ),
-            // Wraps to a second line rather than overflowing if a translation
-            // turns out longer than the strip can hold.
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: isCompact ? AppSizes.sm : AppSizes.md,
-              runSpacing: AppSizes.xs,
-              children: [
-                for (final item in items)
-                  _StickyStat(
-                    value: item.value,
-                    label: Tr.k(context, item.labelKey),
-                    color: item.color,
-                    isMobile: isMobile,
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _StickyStat extends StatelessWidget {
-  final String value;
-  final String label;
-  final Color color;
-  final bool isMobile;
-
-  const _StickyStat({
-    required this.value,
-    required this.label,
-    required this.color,
-    required this.isMobile,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          value,
-          style: TextStyle(
-            color: color,
-            fontSize: isMobile ? 13 : 14,
-            fontWeight: FontWeight.w900,
-            letterSpacing: 0.2,
-          ),
-        ),
-        const SizedBox(width: AppSizes.xs + 1),
-        Text(
-          label,
-          style: TextStyle(
-            color: Colors.grey[300],
-            fontSize: isMobile ? 11 : 12,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ScrollToTopButton extends StatelessWidget {
-  final VoidCallback onTap;
-  const _ScrollToTopButton({required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: Tr.k(context, 'common.backToTop'),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(22),
-          child: Container(
-            width: AppSizes.iconButtonSize,
-            height: AppSizes.iconButtonSize,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(22),
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: AppColors.brandSweep,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.cyan.withValues(alpha: 0.4),
-                  blurRadius: 16,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: const Icon(
-              Icons.arrow_upward_rounded,
-              color: Colors.black,
-              size: 22,
-            ),
-          ),
         ),
       ),
     );

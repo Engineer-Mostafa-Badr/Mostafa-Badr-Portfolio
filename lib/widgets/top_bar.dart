@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
+import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
 import 'package:mostafa_badr_portfolio/core/utils/url_launcher_service.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/utils/contact_links.dart';
+import 'package:mostafa_badr_portfolio/utils/scroll_notifier.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/app_button.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/gradient_text.dart';
 
@@ -27,17 +29,6 @@ class TopBar extends StatefulWidget {
 
 class _TopBarState extends State<TopBar> {
   String? _hoveredLabel;
-
-  Future<void> _scrollToSection(GlobalKey targetKey) async {
-    final ctx = targetKey.currentContext;
-    if (ctx == null || !ctx.mounted) return;
-    await Scrollable.ensureVisible(
-      ctx,
-      duration: AppDurations.scrollTo,
-      curve: Curves.easeInOutCubic,
-      alignment: 0.05,
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,20 +60,25 @@ class _TopBarState extends State<TopBar> {
           ),
           child: Row(
             children: [
-              Flexible(
-                child: GradientText(
-                  Tr.k(context, 'hero.name'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: isCompact ? 18 : 20,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.5,
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: GradientText(
+                    Tr.k(context, 'hero.name'),
+                    colors: palette.isLight
+                        ? palette.titleGradient
+                        : AppColors.brandSweep,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: isCompact ? 18 : 20,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.5,
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: AppSizes.sm),
-              const Spacer(),
               if (!isCompact) ...[
                 Row(
                   mainAxisSize: MainAxisSize.min,
@@ -95,7 +91,7 @@ class _TopBarState extends State<TopBar> {
                           () => _hoveredLabel =
                               hovering ? target.labelKey : null,
                         ),
-                        onTap: () => _scrollToSection(target.key),
+                        onTap: () => scrollToTarget(target.key),
                       ),
                   ],
                 ),
@@ -198,35 +194,41 @@ class _ThemeToggleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = AppPalette.of(context);
-    final isLight = palette.isLight;
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: AppThemeController.mode,
+      builder: (context, mode, _) {
+        final palette = AppPalette.of(context);
+        // From the setting, not the surroundings: the hero is always dark.
+        final isLight = mode == ThemeMode.light;
 
-    return Tooltip(
-      message: Tr.k(context, isLight ? 'theme.toDark' : 'theme.toLight'),
-      child: InkWell(
-        onTap: AppThemeController.toggle,
-        borderRadius: BorderRadius.circular(AppSizes.radiusMd),
-        child: AnimatedContainer(
-          duration: AppDurations.quick,
-          padding: const EdgeInsets.all(9),
-          decoration: BoxDecoration(
-            color: palette.pillBackground,
+        return Tooltip(
+          message: Tr.k(context, isLight ? 'theme.toDark' : 'theme.toLight'),
+          child: InkWell(
+            onTap: AppThemeController.toggle,
             borderRadius: BorderRadius.circular(AppSizes.radiusMd),
-            border: Border.all(color: palette.pillBorder),
-          ),
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 240),
-            transitionBuilder: (child, anim) =>
-                ScaleTransition(scale: anim, child: child),
-            child: Icon(
-              isLight ? Icons.dark_mode_outlined : Icons.light_mode_outlined,
-              key: ValueKey(isLight),
-              size: 18,
-              color: isLight ? AppColors.purple : AppColors.gold,
+            child: AnimatedContainer(
+              duration: AppDurations.quick,
+              padding: const EdgeInsets.all(9),
+              decoration: BoxDecoration(
+                color: palette.pillBackground,
+                borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+                border: Border.all(color: palette.pillBorder),
+              ),
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 240),
+                transitionBuilder: (child, anim) =>
+                    ScaleTransition(scale: anim, child: child),
+                child: Icon(
+                  isLight ? Icons.dark_mode_outlined : Icons.light_mode_outlined,
+                  key: ValueKey(isLight),
+                  size: 18,
+                  color: isLight ? AppColors.purple : AppColors.gold,
+                ),
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
@@ -286,15 +288,7 @@ class _MobileNavButton extends StatelessWidget {
       builder: (_) => _MobileNavSheet(targets: targets),
     );
     if (selected == null) return;
-
-    final ctx = selected.key.currentContext;
-    if (ctx == null || !ctx.mounted) return;
-    await Scrollable.ensureVisible(
-      ctx,
-      duration: AppDurations.scrollTo,
-      curve: Curves.easeInOutCubic,
-      alignment: 0.05,
-    );
+    await scrollToTarget(selected.key);
   }
 
   @override
@@ -473,4 +467,143 @@ class _MobileNavRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The navigation that follows the visitor down the page, with the section
+/// they are in marked.
+class StickyNav extends StatefulWidget {
+  final List<SectionTarget> targets;
+  final bool visible;
+  final VoidCallback onHome;
+
+  const StickyNav({
+    required this.targets,
+    required this.visible,
+    required this.onHome,
+    super.key,
+  });
+
+  @override
+  State<StickyNav> createState() => _StickyNavState();
+}
+
+class _StickyNavState extends State<StickyNav> {
+  int _active = 0;
+  String? _hovered;
+
+  @override
+  void initState() {
+    super.initState();
+    AppScroll.offset.addListener(_findActive);
+  }
+
+  @override
+  void dispose() {
+    AppScroll.offset.removeListener(_findActive);
+    super.dispose();
+  }
+
+  /// The last section whose top has passed the upper third of the window.
+  void _findActive() {
+    if (!mounted) return;
+    final line = MediaQuery.sizeOf(context).height * 0.35;
+    var active = 0;
+    for (var i = 0; i < widget.targets.length; i++) {
+      final box = widget.targets[i].key.currentContext?.findRenderObject();
+      if (box is! RenderBox || !box.hasSize) continue;
+      if (box.localToGlobal(Offset.zero).dy <= line) active = i;
+    }
+    if (active != _active) setState(() => _active = active);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    final width = MediaQuery.sizeOf(context).width;
+    final full = width >= AppBreakpoints.desktop;
+
+    return IgnorePointer(
+      ignoring: !widget.visible,
+      child: AnimatedOpacity(
+        duration: AppDurations.quick,
+        opacity: widget.visible ? 1 : 0,
+        child: Container(
+          height: 60,
+          padding: EdgeInsets.symmetric(horizontal: context.pageGutter),
+          decoration: BoxDecoration(
+            color: palette.isLight
+                ? const Color(0xF5F8FAFC)
+                : const Color(0xF0080D1E),
+            border: Border(
+              bottom: BorderSide(
+                color: palette.textPrimary.withValues(alpha: 0.08),
+              ),
+            ),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: InkWell(
+                    onTap: widget.onHome,
+                    borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AppSizes.sm,
+                      ),
+                      child: Text(
+                        Tr.k(context, 'hero.name'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: palette.textPrimary,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              if (full) ...[
+                for (var i = 1; i < widget.targets.length; i++)
+                  _NavItem(
+                    labelKey: widget.targets[i].labelKey,
+                    hovering: _active == i ||
+                        _hovered == widget.targets[i].labelKey,
+                    onHoverChanged: (on) => setState(
+                      () => _hovered = on ? widget.targets[i].labelKey : null,
+                    ),
+                    onTap: () => scrollToTarget(widget.targets[i].key),
+                  ),
+                const SizedBox(width: AppSizes.md),
+                AppButton(
+                  label: Tr.k(context, 'nav.hireMe'),
+                  size: AppButtonSize.small,
+                  onPressed: () => openUrl(
+                    hireMeLink(arabic: isArabic(context)),
+                    context: context,
+                  ),
+                ),
+              ] else
+                _MobileNavButton(targets: widget.targets),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Scrolls a section to just under the sticky bar.
+Future<void> scrollToTarget(GlobalKey key) async {
+  final context = key.currentContext;
+  if (context == null || !context.mounted) return;
+  await Scrollable.ensureVisible(
+    context,
+    duration: AppDurations.scrollTo,
+    curve: Curves.easeInOutCubic,
+    alignment: 0.1,
+  );
 }
