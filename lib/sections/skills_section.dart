@@ -367,11 +367,18 @@ class _SkillChipState extends State<_SkillChip> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            FaIcon(
-              skillIcon.icon,
-              size: widget.isMobile ? 13 : 14,
-              color: skillIcon.color,
-            ),
+            if (skillIcon.brand != null)
+              FaIcon(
+                skillIcon.brand,
+                size: widget.isMobile ? 13 : 14,
+                color: skillIcon.color,
+              )
+            else
+              Icon(
+                skillIcon.icon,
+                size: widget.isMobile ? 15 : 16,
+                color: skillIcon.color,
+              ),
             const SizedBox(width: 7),
             Text(
               widget.label,

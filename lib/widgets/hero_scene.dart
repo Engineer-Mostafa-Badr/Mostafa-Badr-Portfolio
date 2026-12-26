@@ -120,7 +120,7 @@ class HeroScene extends StatelessWidget {
                       left: x(leftPhone, phone),
                       top: phoneTop,
                       width: phone,
-                      height: phone * 2.12,
+                      height: phone * ScreenFrame.heightFactor(ScreenStyle.phone),
                       child: _FloatingPhone(
                         path: AppAssets.heroSaqqar,
                         width: phone,
@@ -134,7 +134,7 @@ class HeroScene extends StatelessWidget {
                       left: x(rightPhone, phone),
                       top: phoneTop,
                       width: phone,
-                      height: phone * 2.12,
+                      height: phone * ScreenFrame.heightFactor(ScreenStyle.phone),
                       child: _FloatingPhone(
                         path: AppAssets.heroSprints,
                         width: phone,
@@ -155,17 +155,25 @@ class HeroScene extends StatelessWidget {
                       excludeFromSemantics: true,
                     ),
                   ),
-                  Positioned(
-                    left: x(portraitLeft - phone, portraitSize + phone * 2),
-                    bottom: 0,
-                    width: portraitSize + phone * 2,
-                    height: portraitSize * 0.2,
-                    child: const DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [Color(0x0005070F), Color(0xCC05070F)],
+                  // Settles the portrait and phones into the foot of the
+                  // screen. Clipped to the lid, so no shade shows past it.
+                  Positioned.fill(
+                    child: ClipPath(
+                      clipper: const _ScreenClipper(wholeLid: true),
+                      child: Align(
+                        alignment: Alignment.bottomCenter,
+                        child: SizedBox(
+                          width: width,
+                          height: portraitSize * 0.2,
+                          child: const DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [Color(0x0005070F), Color(0xCC05070F)],
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -377,13 +385,17 @@ class _LidPainter extends CustomPainter {
 }
 
 class _ScreenClipper extends CustomClipper<Path> {
-  const _ScreenClipper();
+  /// Includes the bezel around the screen.
+  final bool wholeLid;
+
+  const _ScreenClipper({this.wholeLid = false});
 
   @override
-  Path getClip(Size size) => _lidPath(size, _bezelFor(size));
+  Path getClip(Size size) => _lidPath(size, wholeLid ? 0 : _bezelFor(size));
 
   @override
-  bool shouldReclip(_ScreenClipper oldClipper) => false;
+  bool shouldReclip(_ScreenClipper oldClipper) =>
+      oldClipper.wholeLid != wholeLid;
 }
 
 // --------------------- Editor ---------------------
