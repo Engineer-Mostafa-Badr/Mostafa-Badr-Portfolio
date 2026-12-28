@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
+import 'package:mostafa_badr_portfolio/widgets/common/load_near_view.dart';
 
 /// Bundled image that degrades gracefully and decodes at display size.
 ///
-/// Two problems this solves:
+/// Three problems this solves:
 ///
 /// * **A missing or corrupt asset shows an explanation**, not a bare grey
 ///   `broken_image` glyph. The visitor learns the artwork failed to load,
@@ -15,13 +16,18 @@ import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 ///   one at native size into memory. Passing the layout width lets the decoder
 ///   downsample first, which is the single largest rendering win available
 ///   here short of re-encoding the files.
+/// * **Nothing downloads before it is needed.** A picture is requested when the
+///   visitor scrolls near it, see [LoadNearView].
 class SafeAssetImage extends StatelessWidget {
   final String path;
   final BoxFit fit;
   final Alignment alignment;
 
   /// Logical width the image will occupy. Multiplied by the device pixel ratio
-  /// and by [_oversample] to pick a decode target. Omit only when the size is genuinely unknown.
+  /// and by [_oversample] to pick a decode target.
+  ///
+  /// Omit only when the size is genuinely unknown. The picture then loads at
+  /// once, because there is no sized space to hold for it.
   final double? displayWidth;
 
   /// Decoding to twice the size on screen shrinks a screenshot in two gentle
@@ -41,8 +47,18 @@ class SafeAssetImage extends StatelessWidget {
     super.key,
   });
 
+  static const Widget _placeholder = ColoredBox(color: Color(0xFF151C36));
+
   @override
   Widget build(BuildContext context) {
+    if (displayWidth == null) return _picture(context);
+    return LoadNearView(
+      placeholder: const SizedBox.expand(child: _placeholder),
+      builder: _picture,
+    );
+  }
+
+  Widget _picture(BuildContext context) {
     final ratio = MediaQuery.devicePixelRatioOf(context);
     final cacheWidth = displayWidth == null
         ? null
@@ -61,9 +77,7 @@ class SafeAssetImage extends StatelessWidget {
           fit: StackFit.passthrough,
           children: [
             if (frame == null)
-              const Positioned.fill(
-                child: ColoredBox(color: Color(0xFF151C36)),
-              ),
+              const Positioned.fill(child: _placeholder),
             AnimatedOpacity(
               opacity: frame == null ? 0 : 1,
               duration: const Duration(milliseconds: 280),
