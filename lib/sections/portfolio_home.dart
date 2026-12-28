@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
 import 'package:mostafa_badr_portfolio/core/services/page_params.dart';
+import 'package:mostafa_badr_portfolio/core/services/page_ready.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
 import 'package:mostafa_badr_portfolio/sections/about_section.dart';
 import 'package:mostafa_badr_portfolio/sections/contact_section.dart';
@@ -71,7 +72,11 @@ class _PortfolioHomeState extends State<PortfolioHome> {
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _openLinkedProject());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      PageReady.announce(context);
+      _openLinkedProject();
+    });
   }
 
   @override
@@ -193,10 +198,10 @@ class _PageScrollView extends StatelessWidget {
       behavior: const ScrollBehavior().copyWith(scrollbars: false),
       child: Scrollbar(
         controller: controller,
-        thumbVisibility: true,
-        trackVisibility: true,
-        interactive: true,
-        thickness: 10,
+        thumbVisibility: !context.isMobile,
+        trackVisibility: !context.isMobile,
+        interactive: !context.isMobile,
+        thickness: context.isMobile ? 3 : 10,
         radius: const Radius.circular(AppSizes.radiusSm),
         child: SingleChildScrollView(
           controller: controller,

@@ -1,11 +1,11 @@
 {
-  "name": "Mostafa Badr — Flutter Developer · Odoo ERP Specialist",
+  "name": "Mostafa Badr — Flutter Developer",
   "short_name": "Mostafa Badr",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#050A1A",
   "theme_color": "#050A1A",
-  "description": "Flutter Developer with 2+ years shipping production-grade Android & iOS apps. Currently at Digital Harbor (Golden Odoo Partner). 8 live apps including Al Rajhi Hajj, Saqqar, HR, Field Visits, DH Sprints, Sijil IT, and Rack Design.",
+  "description": "Flutter Developer with 2.5+ years shipping production-grade Android & iOS apps. Currently at Digital Harbor (Golden Odoo Partner). 8 live apps including Al Rajhi Hajj, Saqqar, HR, Field Visits, DH Sprints, Sijil IT, and Rack Design.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [

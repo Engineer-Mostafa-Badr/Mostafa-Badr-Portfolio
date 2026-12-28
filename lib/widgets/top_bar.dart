@@ -10,6 +10,7 @@ import 'package:mostafa_badr_portfolio/utils/contact_links.dart';
 import 'package:mostafa_badr_portfolio/utils/scroll_notifier.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/app_button.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/gradient_text.dart';
+import 'package:mostafa_badr_portfolio/widgets/common/keyboard_activate.dart';
 
 class SectionTarget {
   final String labelKey;
@@ -101,11 +102,11 @@ class _TopBarState extends State<TopBar> {
                 const _ThemeToggleButton(),
                 const SizedBox(width: AppSizes.md - 2),
                 AppButton(
-                  label: Tr.k(context, 'nav.hireMe'),
+                  label: Tr.k(context, 'nav.contactMe'),
                   icon: Icons.chat_bubble_outline_rounded,
                   size: AppButtonSize.small,
                   onPressed: () => openUrl(
-                    hireMeLink(arabic: isArabic(context)),
+                    whatsappMessageLink(arabic: isArabic(context)),
                     context: context,
                   ),
                 ),
@@ -145,43 +146,47 @@ class _NavItem extends StatelessWidget {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => onHoverChanged(true),
       onExit: (_) => onHoverChanged(false),
-      child: GestureDetector(
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSizes.md - 2,
-            vertical: AppSizes.sm,
-          ),
-          margin: const EdgeInsets.symmetric(horizontal: 1),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-            color: hovering
-                ? AppColors.cyan.withValues(alpha: 0.12)
-                : Colors.transparent,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                Tr.k(context, labelKey),
-                style: TextStyle(
-                  color: hovering ? AppColors.cyan : palette.textSecondary,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 13,
+      child: KeyboardActivate(
+        onActivate: onTap,
+        radius: AppSizes.radiusSm,
+        child: GestureDetector(
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSizes.md - 2,
+              vertical: AppSizes.sm,
+            ),
+            margin: const EdgeInsets.symmetric(horizontal: 1),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+              color: hovering
+                  ? AppColors.cyan.withValues(alpha: 0.12)
+                  : Colors.transparent,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  Tr.k(context, labelKey),
+                  style: TextStyle(
+                    color: hovering ? AppColors.cyan : palette.textSecondary,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 3),
-              AnimatedContainer(
-                duration: AppDurations.quick,
-                height: 2,
-                width: hovering ? 22 : 0,
-                decoration: BoxDecoration(
-                  color: AppColors.cyan,
-                  borderRadius: BorderRadius.circular(2),
+                const SizedBox(height: 3),
+                AnimatedContainer(
+                  duration: AppDurations.quick,
+                  height: 2,
+                  width: hovering ? 22 : 0,
+                  decoration: BoxDecoration(
+                    color: AppColors.cyan,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -384,12 +389,12 @@ class _MobileNavSheet extends StatelessWidget {
                 ),
               const SizedBox(height: 14),
               AppButton(
-                label: Tr.k(context, 'nav.hireMe'),
+                label: Tr.k(context, 'nav.contactMe'),
                 icon: Icons.chat_bubble_outline_rounded,
                 expand: true,
                 onPressed: () {
                   final navigator = Navigator.of(context);
-                  final url = hireMeLink(arabic: isArabic(context));
+                  final url = whatsappMessageLink(arabic: isArabic(context));
                   navigator.pop();
                   openUrl(url, context: context);
                 },
@@ -532,8 +537,8 @@ class _StickyNavState extends State<StickyNav> {
           padding: EdgeInsets.symmetric(horizontal: context.pageGutter),
           decoration: BoxDecoration(
             color: palette.isLight
-                ? const Color(0xF5F8FAFC)
-                : const Color(0xF0080D1E),
+                ? const Color(0xFFF8FAFC)
+                : const Color(0xFF080D1E),
             border: Border(
               bottom: BorderSide(
                 color: palette.textPrimary.withValues(alpha: 0.08),
@@ -579,10 +584,10 @@ class _StickyNavState extends State<StickyNav> {
                   ),
                 const SizedBox(width: AppSizes.md),
                 AppButton(
-                  label: Tr.k(context, 'nav.hireMe'),
+                  label: Tr.k(context, 'nav.contactMe'),
                   size: AppButtonSize.small,
                   onPressed: () => openUrl(
-                    hireMeLink(arabic: isArabic(context)),
+                    whatsappMessageLink(arabic: isArabic(context)),
                     context: context,
                   ),
                 ),

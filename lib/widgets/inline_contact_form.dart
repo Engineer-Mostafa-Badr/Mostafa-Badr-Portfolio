@@ -112,7 +112,7 @@ class _InlineContactFormState extends State<InlineContactForm> {
     final message = _messageController.text.trim();
     final name = _nameController.text.trim();
     final fallback = message.isEmpty
-        ? scheduleCallLink(arabic: isArabic(context))
+        ? whatsappMessageLink(arabic: isArabic(context))
         : _whatsappWithDraft(name: name, body: message);
     openUrl(fallback, context: context);
   }

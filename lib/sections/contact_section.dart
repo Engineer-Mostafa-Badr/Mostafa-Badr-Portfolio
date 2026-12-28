@@ -66,7 +66,7 @@ class _Channels extends StatelessWidget {
         icon: FontAwesomeIcons.whatsapp,
         label: Tr.k(context, 'contact.whatsapp'),
         value: '+${AppLinks.whatsappNumber}',
-        url: scheduleCallLink(arabic: ar),
+        url: whatsappMessageLink(arabic: ar),
       ),
       _Channel(
         icon: FontAwesomeIcons.envelope,

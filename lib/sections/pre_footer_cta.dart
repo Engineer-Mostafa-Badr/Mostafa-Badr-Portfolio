@@ -63,8 +63,6 @@ class PreFooterCta extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const _AvailabilityEyebrow(),
-              const SizedBox(height: AppSizes.xl),
               GradientText.titleSheen(
                 Tr.k(context, 'cta.headline'),
                 textAlign: TextAlign.center,
@@ -98,13 +96,13 @@ class PreFooterCta extends StatelessWidget {
                 runSpacing: AppSizes.md,
                 children: [
                   AppButton(
-                    label: Tr.k(context, 'hero.ctaScheduleCall'),
-                    icon: Icons.event_available_outlined,
+                    label: Tr.k(context, 'cta.whatsapp'),
+                    icon: Icons.chat_bubble_outline_rounded,
                     size: isMobile
                         ? AppButtonSize.medium
                         : AppButtonSize.large,
                     onPressed: () => openUrl(
-                      scheduleCallLink(arabic: ar),
+                      whatsappMessageLink(arabic: ar),
                       context: context,
                     ),
                   ),
@@ -151,49 +149,6 @@ class _GlowOrb extends StatelessWidget {
             colors: [color.withValues(alpha: 0.18), Colors.transparent],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _AvailabilityEyebrow extends StatelessWidget {
-  const _AvailabilityEyebrow();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSizes.md,
-        vertical: AppSizes.xs + 2,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.20)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.flash_on_rounded,
-            size: 14,
-            color: AppColors.gold,
-          ),
-          const SizedBox(width: AppSizes.xs + 2),
-          Flexible(
-            child: Text(
-              Tr.k(context, 'cta.available'),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.3,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

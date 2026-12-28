@@ -7,24 +7,13 @@ import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
 import 'package:mostafa_badr_portfolio/core/utils/url_launcher_service.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
-import 'package:mostafa_badr_portfolio/utils/contact_links.dart';
+import 'package:mostafa_badr_portfolio/widgets/common/keyboard_activate.dart';
 
-/// A social profile: brand icon, brand colour, destination.
+/// A social profile: brand icon, brand colour, destination. LinkedIn, GitHub
+/// and email are in the contact section right above, so they are not repeated.
 typedef _SocialLink = ({FaIconData icon, Color color, String url, String name});
 
 const _socialLinks = <_SocialLink>[
-  (
-    icon: FontAwesomeIcons.linkedin,
-    color: AppColors.linkedIn,
-    url: AppLinks.linkedIn,
-    name: 'LinkedIn',
-  ),
-  (
-    icon: FontAwesomeIcons.github,
-    color: Colors.white,
-    url: AppLinks.github,
-    name: 'GitHub',
-  ),
   (
     icon: FontAwesomeIcons.facebook,
     color: AppColors.facebook,
@@ -64,60 +53,56 @@ class FooterSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final isMobile = context.isMobile;
     final iconSize = isMobile ? 20.0 : 22.0;
-    final ar = isArabic(context);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: AppSizes.headerGap,
-          runSpacing: AppSizes.md - 2,
-          children: [
-            for (final link in _socialLinks)
-              _SocialIcon(
-                icon: link.icon,
-                color: link.color,
-                url: link.url,
-                tooltip: link.name,
-                size: iconSize,
+    // As wide as the page, so its rows centre on the page.
+    return SizedBox(
+      width: double.infinity,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: AppSizes.headerGap,
+            runSpacing: AppSizes.md - 2,
+            children: [
+              for (final link in _socialLinks)
+                _SocialIcon(
+                  icon: link.icon,
+                  color: link.color,
+                  url: link.url,
+                  tooltip: link.name,
+                  size: iconSize,
+                ),
+            ],
+          ),
+          const SizedBox(height: 22),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 14,
+            runSpacing: AppSizes.sm,
+            children: [
+              _FooterChip(
+                icon: FontAwesomeIcons.flutter,
+                iconColor: AppColors.flutterBlue,
+                label: Tr.k(context, 'footer.builtWith'),
+                url: AppLinks.flutterHome,
               ),
-            _SocialIcon(
-              icon: FontAwesomeIcons.solidEnvelope,
-              color: AppColors.emailAmber,
-              url: emailLink(arabic: ar),
-              tooltip: Tr.k(context, 'contact.email'),
-              size: iconSize,
-            ),
-          ],
-        ),
-        const SizedBox(height: 22),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 14,
-          runSpacing: AppSizes.sm,
-          children: [
-            _FooterChip(
-              icon: FontAwesomeIcons.flutter,
-              iconColor: AppColors.flutterBlue,
-              label: Tr.k(context, 'footer.builtWith'),
-              url: AppLinks.flutterHome,
-            ),
-            _FooterChip(
-              icon: FontAwesomeIcons.cloud,
-              iconColor: AppColors.cloudflare,
-              label: Tr.k(context, 'footer.hostedOn'),
-              url: AppLinks.cloudflareHome,
-            ),
-            _FooterChip(
-              icon: FontAwesomeIcons.github,
-              iconColor: Colors.white,
-              label: Tr.k(context, 'footer.viewSource'),
-              url: AppLinks.repository,
-            ),
-          ],
-        ),
-      ],
+              _FooterChip(
+                icon: FontAwesomeIcons.cloud,
+                iconColor: AppColors.cloudflare,
+                label: Tr.k(context, 'footer.hostedOn'),
+                url: AppLinks.cloudflareHome,
+              ),
+              _FooterChip(
+                icon: FontAwesomeIcons.github,
+                iconColor: Colors.white,
+                label: Tr.k(context, 'footer.viewSource'),
+                url: AppLinks.repository,
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -155,39 +140,43 @@ class _SocialIconState extends State<_SocialIcon> {
           cursor: SystemMouseCursors.click,
           onEnter: (_) => setState(() => _hovering = true),
           onExit: (_) => setState(() => _hovering = false),
-          child: GestureDetector(
-            onTap: () => openUrl(widget.url, context: context),
-            child: AnimatedContainer(
-              duration: AppDurations.quick,
-              curve: Curves.easeOut,
-              padding: const EdgeInsets.all(AppSizes.md - 2),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _hovering
-                    ? widget.color.withValues(alpha: 0.12)
-                    : Colors.white.withValues(alpha: 0.04),
-                border: Border.all(
+          child: KeyboardActivate(
+            onActivate: () => openUrl(widget.url, context: context),
+            radius: AppSizes.radiusPill,
+            child: GestureDetector(
+              onTap: () => openUrl(widget.url, context: context),
+              child: AnimatedContainer(
+                duration: AppDurations.quick,
+                curve: Curves.easeOut,
+                padding: const EdgeInsets.all(AppSizes.md - 2),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
                   color: _hovering
-                      ? widget.color.withValues(alpha: 0.45)
-                      : Colors.white.withValues(alpha: 0.08),
+                      ? widget.color.withValues(alpha: 0.12)
+                      : Colors.white.withValues(alpha: 0.04),
+                  border: Border.all(
+                    color: _hovering
+                        ? widget.color.withValues(alpha: 0.45)
+                        : Colors.white.withValues(alpha: 0.08),
+                  ),
+                  boxShadow: _hovering
+                      ? [
+                          BoxShadow(
+                            color: widget.color.withValues(alpha: 0.30),
+                            blurRadius: 14,
+                          ),
+                        ]
+                      : null,
                 ),
-                boxShadow: _hovering
-                    ? [
-                        BoxShadow(
-                          color: widget.color.withValues(alpha: 0.30),
-                          blurRadius: 14,
-                        ),
-                      ]
-                    : null,
-              ),
-              transform: Matrix4.translationValues(0, _hovering ? -2 : 0, 0),
-              child: FaIcon(
-                widget.icon,
-                // White brand marks (GitHub, TikTok, X) vanish on a light page.
-                color: widget.color == Colors.white
-                    ? AppPalette.of(context).textPrimary
-                    : widget.color,
-                size: widget.size,
+                transform: Matrix4.translationValues(0, _hovering ? -2 : 0, 0),
+                child: FaIcon(
+                  widget.icon,
+                  // White brand marks (GitHub, TikTok, X) vanish on a light page.
+                  color: widget.color == Colors.white
+                      ? AppPalette.of(context).textPrimary
+                      : widget.color,
+                  size: widget.size,
+                ),
               ),
             ),
           ),

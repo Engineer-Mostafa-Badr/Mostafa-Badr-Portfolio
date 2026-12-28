@@ -1,7 +1,6 @@
 import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mostafa_badr_portfolio/core/services/visitor_prefs.dart';
@@ -48,7 +47,7 @@ class PortfolioApp extends StatelessWidget {
           valueListenable: AppLocaleController.locale,
           builder: (context, locale, _) {
             return MaterialApp(
-              title: 'Mostafa Badr — Flutter Developer · Odoo ERP Specialist',
+              title: 'Mostafa Badr — Flutter Developer',
               debugShowCheckedModeBanner: false,
               scrollBehavior: const _PortfolioScrollBehavior(),
               themeMode: themeMode,
@@ -76,9 +75,7 @@ class PortfolioApp extends StatelessWidget {
                 cardColor: Colors.black.withValues(alpha: 0.35),
                 textSelectionTheme: _selection,
               ),
-              home: const KonamiEasterEgg(child: PortfolioHome())
-                  .animate()
-                  .fadeIn(duration: 500.ms, curve: Curves.easeOut),
+              home: const KonamiEasterEgg(child: PortfolioHome()),
             );
           },
         );

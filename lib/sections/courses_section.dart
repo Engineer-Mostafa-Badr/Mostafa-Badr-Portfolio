@@ -25,7 +25,7 @@ const List<CourseItem> _courses = [
   CourseItem(
     title: L18n(
       'Flutter & Dart With Clean Architecture [Arabic][2024]',
-      'Flutter و Dart مع Clean Architecture [عربي][2024]',
+      'Flutter وDart مع Clean Architecture (بالعربية، 2024)',
     ),
     issuer: L18n('Udemy', 'Udemy'),
     image: CertificateAssets.cleanArchitecture,
@@ -41,7 +41,7 @@ const List<CourseItem> _courses = [
   CourseItem(
     title: L18n(
       'SOLID Design Principles - in Arabic (بالعربي)',
-      'مبادئ SOLID للتصميم — بالعربي',
+      'مبادئ SOLID للتصميم (بالعربية)',
     ),
     issuer: L18n('Udemy', 'Udemy'),
     image: CertificateAssets.solidPrinciples,
@@ -49,7 +49,7 @@ const List<CourseItem> _courses = [
   CourseItem(
     title: L18n(
       'E-commerce App & Admin Website Using Flutter & Supabase',
-      'تطبيق تجارة إلكترونية + موقع إدارة باستخدام Flutter و Supabase',
+      'تطبيق تجارة إلكترونية وموقع إدارة باستخدام Flutter وSupabase',
     ),
     issuer: L18n('Udemy', 'Udemy'),
     image: CertificateAssets.ecommerceSupabase,
@@ -57,7 +57,7 @@ const List<CourseItem> _courses = [
   CourseItem(
     title: L18n(
       'Flutter Advanced Applications [More than 20 apps]',
-      'تطبيقات Flutter متقدمة [أكثر من 20 تطبيق]',
+      'تطبيقات Flutter متقدمة (أكثر من 20 تطبيقًا)',
     ),
     issuer: L18n('Udemy', 'Udemy'),
     image: CertificateAssets.advancedApps,
@@ -128,7 +128,7 @@ class _CertificateRow extends StatelessWidget {
                     height: 76,
                     child: SafeAssetImage(
                       path: certificate.image,
-                      displayWidth: 104,
+                      displayWidth: 200,
                     ),
                   ),
                 ),

@@ -1,206 +1,95 @@
 # Mostafa Badr
 
-**Mid-Level Flutter Developer | Odoo ERP Integration Specialist**
+**Flutter Developer**
 
-Riyadh, Saudi Arabia · Remote
-Phone: +20 100 465 2998
-Email: engineermostafabadr@gmail.com
-LinkedIn: linkedin.com/in/engineer-mostafa-badr
-GitHub: github.com/Engineer-Mostafa-Badr
-Portfolio: https://mostafa-badr.netlify.app
+Gharbia, Egypt | [+201004652998](https://wa.me/201004652998) | [engineermostafabadr@gmail.com](mailto:engineermostafabadr@gmail.com)
 
----
+[linkedin.com/in/engineer-mostafa-badr](https://www.linkedin.com/in/engineer-mostafa-badr/) | [github.com/Engineer-Mostafa-Badr](https://github.com/Engineer-Mostafa-Badr) | [mostafabadr.com](https://mostafabadr.com)
 
 ## Professional Summary
 
-Mid-Level Flutter Developer with **2.5+ years of professional experience** building and shipping production-grade cross-platform mobile applications for Android and iOS. Currently specializing in **Odoo 18/19 ERP integration** at Digital Harbor (Golden Odoo Partner), where I own mobile-side delivery for enterprise clients including **Al Rajhi Bank**. Shipped **6 live applications** to Google Play and Apple App Store, including the Al Rajhi Hajj services platform.
-
-Expert in **Clean Architecture**, **SOLID principles**, **Bloc/Cubit state management**, and **REST + JSON-RPC API integration**. Proven track record of delivering **bilingual Arabic/English applications with full RTL support**, **production observability via Sentry**, and **multi-tenant architectures**. Adept at translating business requirements into scalable, maintainable mobile solutions in Agile/Scrum environments.
-
----
+Flutter Developer with 2.5+ years of experience building and releasing iOS and Android mobile apps, including seven Digital Harbor projects live on both the App Store and Google Play. Works with Dart, Clean Architecture, SOLID principles, BLoC/Cubit, REST APIs, Firebase and WebSockets. Experienced in offline-first sync, performance optimization, Arabic/English (RTL) apps and remote teamwork.
 
 ## Technical Skills
 
-**Programming Languages:** Dart, C++, Kotlin (Basics), Swift (Basics)
-
-**Mobile Frameworks:** Flutter (3.35+), Material 3, Cupertino, Responsive Design, Cross-Platform Development
-
-**State Management:** Bloc, Cubit, GetX, Provider, Riverpod
-
-**Architecture & Patterns:** Clean Architecture (Data / Domain / Presentation), Feature-First Architecture, MVVM, SOLID Principles, Design Patterns, Repository Pattern, Dependency Injection (DI), SafeCubit Pattern, Sealed States, Repository Pattern
-
-**Routing & DI:** go_router, get_it (Service Locator)
-
-**Backend & API Integration:** RESTful APIs, JSON-RPC, Dio (HTTP Client), Odoo 18/19 ERP (REST + XML-RPC), Firebase, Supabase, Laravel (Integration), Node.js (Integration), Postman, Swagger, Bearer Token + Session Cookie Authentication
-
-**Mobile Features & Integrations:** Push Notifications (FCM), Payment Gateway Integration (Stripe, PayMob), Google Maps, OpenStreetMap (flutter_map), Geolocation & GPS (geolocator), OTP Authentication, Voice Recording & Server-side Transcription (Whisper), Share Intent (Inbound/Outbound), File Picker & Document Handling, QR Code & NFC Scanning, Hijri & Gregorian Calendar Pickers, Offline Queue & Auto-Sync, Multi-tenant Configuration, Real-Time Communications (VideoSDK, Zego Cloud), Localization (i18n) & RTL Support, Secure Storage (Keychain / Keystore), Shared Preferences, Performance Optimization
-
-**Production & Release:** Sentry (Crash Reporting & Observability), R8 / ProGuard Obfuscation, App Bundle Signing, dart-define Environment Variables, Auto-uploaded Debug Symbols, Google Play Console, App Store Connect, Transporter, Flutter Native Splash, Flutter Launcher Icons
-
-**Testing:** Unit Testing, Widget Testing, Integration Testing
-
-**Tools & Workflow:** Git, GitHub, Bitbucket, CI/CD, VS Code, Android Studio, Xcode, Figma, Notion, Slack, Trello, Postman, Sentry Dashboard, Play Console, App Store Connect, PowerShell Scripts
-
-**Methodologies:** Agile / Scrum, Pair Programming, Code Review, Problem Solving, Debugging, Technical Documentation
-
-**Languages:** Arabic (Native), English (Professional Working Proficiency)
-
----
+- **Mobile:** Flutter, Dart, iOS, Android, Platform Channels (Kotlin/Swift), Isolates, Deep Links, Custom Painting, Responsive Phone and Tablet UI, Material 3, Accessibility, Localization, RTL
+- **Architecture:** Clean Architecture, SOLID, MVVM, Feature-First, Repository Pattern, Dependency Injection (get_it), OOP, Design Patterns, Data Structures and Algorithms
+- **State Management:** BLoC, Cubit, Riverpod, Provider, GetX
+- **APIs and Backend:** REST APIs, WebSockets, WebRTC, JSON-RPC, XML-RPC, Dio, Firebase, Firebase Cloud Messaging (FCM), Supabase, Odoo ERP, Postman, Swagger
+- **Storage and Security:** SQLite, Drift, Hive, Secure Storage (Keychain/Keystore), Data Encryption, Biometric Authentication, OTP, Sign in with Apple and Google, R8/ProGuard
+- **Integrations:** Google Maps, OpenStreetMap, GPS, Stripe, PayMob, QR/NFC, ARCore, ARKit, ZEGOCLOUD, VideoSDK, ML Kit, Speech to Text, PDF and CSV Export
+- **Testing and Delivery:** Unit, Widget and Integration Testing, CI/CD, GitHub Actions, Fastlane, TestFlight, Sentry, Git, GitHub, Figma, App Store Connect, Google Play Console, Agile/Scrum, Code Quality, Problem Solving
 
 ## Professional Experience
 
-### Mid-Level Flutter Developer | Digital Harbor — Golden Odoo Partner
-**Apr 2026 – Present** · Riyadh, Saudi Arabia · Remote
+### Flutter Developer | Digital Harbor
+Riyadh, Saudi Arabia (Remote) | Apr 2026 – Present
 
-Flutter developer in the Odoo Apps team, building production-grade mobile companions to Odoo 18/19 ERP for enterprise clients. Own mobile-side delivery across high-profile bilingual apps with Clean Architecture, Bloc/Cubit, and tight backend integration over REST and JSON-RPC.
+- Build and release bilingual (Arabic/English) Flutter apps, most of them connected to Odoo ERP, with seven apps live on the App Store and Google Play.
+- Set up CI/CD pipelines with GitHub Actions and Fastlane to test, build and sign Android and iOS releases, with Sentry crash reporting.
 
-- **Shipped Al Rajhi Hajj** to Apple App Store and Google Play — bilingual (Arabic/English) Hajj services platform supporting pilgrim and supervisor roles, integrated with Odoo ERP via REST APIs, serving thousands of pilgrims.
-- **Built Saqqar Mobile** — native AI agent that operates Odoo ERP via natural language. Implemented voice transcription via server-side Whisper (Arabic + English code-switch), share intent from WhatsApp/Photos/Files, encrypted on-device credential vault, and inline approval workflows.
-- **Delivered Customer Visits** — field-sales GPS tracker with battery-aware live foreground location tracking (30-second ticker + 5-meter distance filter + 2-minute heartbeat), offline queue with auto-sync, and a manager dashboard backed by Odoo 19.
-- **Architected HR Multi-tenant Companion** — single binary supporting unlimited Odoo deployments; each company points the app at their own Odoo 18 server on first launch. Implemented Clean Architecture, SafeCubit base class, and hybrid Bearer + session-cookie authentication.
-- **Standardized observability** across the team — Sentry crash reporting with environmental noise filtering, dart-defined DSN (no secrets in source), R8/ProGuard obfuscation, and auto-uploaded debug symbols per release.
-- **Delivered strict bilingual support** — Arabic-first RTL with Cairo typography, full direction flip, and zero leaked strings between locales across every shipped app.
+**Saqqar (AI Copilot for Odoo)** | [Google Play](https://play.google.com/store/apps/details?id=sa.com.digitalharbor.saqqar) | [App Store](https://apps.apple.com/eg/app/saqqar-odoo-copilot/id6784956650)
 
-**Tech Stack:** Flutter 3.35, Dart 3.9, Bloc / Cubit, Clean Architecture, Odoo 18/19, Dio + REST + JSON-RPC, go_router, get_it, Sentry, flutter_localizations, Material 3.
+- Built an AI chat app that runs Odoo tasks from text or voice (Arabic and English), with in-app approval before sensitive changes, using BLoC/Cubit, go_router and Dio.
+- Added push notifications, biometric lock, an encrypted credentials vault, file sharing from WhatsApp and Photos, and an Apple Watch companion app.
 
-### Mobile App Developer | New Touch for Business Solutions
-**Jun 2025 – Jan 2026** · Riyadh, Saudi Arabia · Remote
+**Field Visits (GPS Visit Management)** | [Google Play](https://play.google.com/store/apps/details?id=net.digitalharbor.visits) | [App Store](https://apps.apple.com/us/app/dhvisitsksa/id6793164809)
 
-Contributed to a production real estate mobile application (buying, selling, and renting properties) built with Flutter, focusing on multi-role onboarding, financing flows, and real-time updates.
+- Built GPS check-in, battery-aware live tracking with a native Android foreground service, and an offline queue that syncs when the connection returns.
+- Delivered a manager dashboard with KPIs, a live map and approvals through FCM, covered by 1,300+ automated tests.
 
-- **Engineered scalable cross-platform mobile architecture** using Clean Architecture and SOLID principles, reducing technical debt by 15%.
-- **Shipped OTP-based authentication** and role-based onboarding for 3 user types (Clients, Owners, Agents), ensuring 100% data authorization accuracy.
-- **Built financing flow** with dynamic bank selection and role-based dashboards, supporting real-time loan eligibility checks.
-- **Designed seller dashboards** with real-time synchronization, improving listing management efficiency for vendors by 25%.
-- **Implemented advanced property filtering** with dynamic search criteria, leading to a 20% improvement in search relevance and user navigation.
-- **Integrated Firebase Push Notifications** and real-time updates, boosting daily user engagement (DAU) by 10%.
-- **Collaborated in Scrum-based Agile environment** — daily stand-ups, sprint planning, and code reviews to ensure high-quality deliverables.
+**Al Rajhi Hajj (Pilgrimage Services)** | [Google Play](https://play.google.com/store/apps/details?id=sa.alrajhi.hajj) | [App Store](https://apps.apple.com/sa/app/alrajhi-hajj/id6758082821)
 
-**Tech Stack:** Flutter, Dart, Bloc, Laravel (Integration), Firebase, Google Maps, OTP Authentication, Push Notifications, REST APIs.
+- Worked on a single app for pilgrims and supervisors with QR/NFC and Firebase, connected to Odoo through REST APIs, and set up its automated Google Play and TestFlight releases; 1,000+ downloads on Google Play.
 
-### Mobile App Developer | Green Line Company
-**Mar 2024 – May 2025** · Cairo, Egypt · Remote
+**Sijil IT (IT Asset Management)** | [Google Play](https://play.google.com/store/apps/details?id=net.digitalharbor.sijilit) | [App Store](https://apps.apple.com/us/app/sijil-it/id6805446716)
 
-Worked across multiple production applications in a fast-paced team covering real estate, car maintenance, and e-commerce verticals. Focused on scalable architecture, clean UI, and reliable backend integration.
+- Built asset scanning, handover with on-screen signature, offline sync and PDF/CSV export using Clean Architecture, Cubit and Hive.
 
-- **Delivered three customer-facing apps** within tight release cycles, shipping to Google Play.
-- **Engineered a full real estate property management system** with OTP authentication, supporting a seamless experience for high-traffic real estate listings.
-- **Developed a Car Maintenance App** with real-time booking and service tracking modules, reducing manual booking errors by 30% through backend integration.
-- **Built a high-performance e-commerce engine** including shopping flows and integrated payment gateways (Stripe, PayMob), optimizing checkout speed for large-scale production use.
-- **Crafted reusable onboarding and OTP stacks** so new flows could ship in days instead of weeks.
-- **Improved UI/UX consistency** and backend stability across Laravel and Supabase integrations.
-- **Achieved 90+ app performance scores** on internal metrics through UI/UX optimization and performance tuning.
+**HRMS (HR Self-Service)** | [Google Play](https://play.google.com/store/apps/details?id=net.digitalharbor.hr) | [App Store](https://apps.apple.com/us/app/hrms-dh/id6800236795)
 
-**Tech Stack:** Flutter, Dart, Bloc, GetX, Laravel, Node.js, Firebase, Supabase, Stripe, PayMob, Google Maps, REST APIs.
+- Built location-based attendance, leave, payslip and approval flows in a multi-tenant app, where each company connects to its own Odoo 18 server.
 
----
+**Rack Design (Augmented Reality)** | [Google Play](https://play.google.com/store/apps/details?id=com.Digitalharbor.Design) | [App Store](https://apps.apple.com/us/app/rack-design-ai/id6796253857)
 
-## Featured Projects
+- Built an ARCore/ARKit app that scans a QR code and places a datacenter rack on the floor at real size, with a 3D viewer for phones without AR.
 
-### Al Rajhi Hajj — Pilgrimage Services Platform
-**Live on Apple App Store and Google Play** · Bilingual (Arabic / English)
+**DH Sprints (Projects and Tasks)** | [Google Play](https://play.google.com/store/apps/details?id=net.digitalharbor.odoo_tasks) | [App Store](https://apps.apple.com/us/app/dh-sprints/id6795838837)
 
-A unified Flutter app for Al Rajhi pilgrims and supervisors covering the full Hajj journey from application to completion. Integrated with an Odoo ERP backend over REST APIs. Bilingual with Hijri and Gregorian calendars.
+- Built a drag-and-drop Kanban board, timesheets, reports and offline caching, connected directly to Odoo.
 
-- Shipped to both Apple App Store and Google Play.
-- Two roles in one app — pilgrims (application, services, worship corner) and supervisors (QR/NFC scanning, placement, attendance).
-- Integrated with Odoo ERP backend over REST APIs — handling applications, pilgrim records, and supervisor workflows.
-- Multi-step application form with auto-save, skeleton loading, staggered animations, and seamless RTL/LTR experience.
-- Full Arabic/English support with both Hijri and Gregorian calendar pickers.
+**Mandoob (Field Sales) and Odoo Calling App**
 
-**Tech Stack:** Flutter, GetX, Odoo (ERP Backend), Firebase, Dio.
+- Developed an offline-first sales app for a Saudi concrete company, with encrypted SQLite storage, quotations and delivery booking; reduced startup work by restoring data in parallel.
+- Developed one-to-one voice calls using WebRTC, FCM, and WebSockets with automatic reconnection.
 
-### Saqqar Mobile — AI Copilot for Odoo ERP
-**In Google Play Review** · Bilingual (Arabic / English)
+### Flutter Developer | New Touch for Business Solutions
+Riyadh, Saudi Arabia (Remote) | Jun 2025 – Jan 2026
 
-Native mobile companion to saqqaar.com — an AI agent that operates Odoo ERP via natural language. Live tools include Odoo XML-RPC, PostgreSQL, server shell, and GitHub, with every risky change gated behind explicit user approval.
+- **Alawaly (Real Estate):** Built property listings with dynamic filtering, map-based search and seller dashboards; 100+ downloads on Google Play. [Google Play](https://play.google.com/store/apps/details?id=com.bim.alawaly) | [App Store](https://apps.apple.com/us/app/alawaly-%D8%A7%D9%84%D8%B9%D9%88%D8%A7%D9%84%D9%8A/id6741167067)
+- Developed OTP authentication and role-based access for clients, owners and agents.
+- Integrated Firebase push notifications and real-time updates, applying Clean Architecture and SOLID in Agile sprints.
 
-- AI agent operating Odoo ERP via natural language.
-- Voice dictation via server-side Whisper (Arabic + English + automatic code-switch) with on-device recording and 2-minute cap.
-- Share intent from WhatsApp, Photos, Files (ACTION_SEND / ACTION_SEND_MULTIPLE) with full-screen picker overlay.
-- Schema-driven credentials vault with Test Connection — secret labels and helpers flip dynamically from the server schema.
-- Inline approval cards in chat — every risky change gated behind explicit user approval, with per-conversation pulse indicator.
-- Dark and Light themes, English and Arabic with full RTL mirroring, Sentry crash reporting with noise filtering.
+### Flutter Developer | Green Line
+Cairo, Egypt (Remote) | Mar 2024 – May 2025
 
-**Tech Stack:** Flutter, Bloc / Cubit, go_router, Dio, Odoo (ERP Backend), Sentry.
+- Built a real estate management app with OTP authentication and property listings.
+- Developed real-time booking and service tracking for a car maintenance app.
+- Integrated Stripe and PayMob payments into an e-commerce checkout and improved app performance across releases.
 
-### Customer Visits — Field Sales GPS Tracker
-**In Google Play Review** · Bilingual (Arabic / English)
+## Projects
 
-Field sales companion — sales representatives check-in and check-out at customer locations with live foreground GPS tracking, while managers monitor the team on a live map.
-
-- Production field-sales app with GPS verification against the customer site location.
-- Live foreground tracking — 30-second ticker + 5-meter distance filter + 2-minute heartbeat; auto-stops when app backgrounds to honor privacy declaration.
-- Manager Dashboard with KPIs and a live map of active employees, plus Nearby Employees view (within 10m of a customer, refreshed every 10 seconds).
-- Offline queue — check-in/out actions persist locally if the network drops and auto-sync once it returns.
-- Role-aware navigation — User shell for representatives (own visits only), Manager shell with tabs (all customers + employees + dashboard).
-- Bilingual with Material 3 Light/Dark/System theme support.
-
-**Tech Stack:** Flutter, Bloc / Cubit, go_router, Dio, Odoo 19 (ERP Backend), OpenStreetMap, geolocator, get_it.
-
-### HR — Multi-tenant Odoo HR Companion
-**In Google Play Review** · Bilingual (Arabic-first, RTL)
-
-Bilingual HR self-service companion to Odoo 18. Multi-tenant by design: each company points the same app at their own Odoo server on first launch.
-
-- Multi-tenant by design — one binary on the store; each company types its own Odoo server URL on first launch and the app rebuilds against it.
-- Bilingual with strict locale purity — Arabic (RTL default) and English with full direction flip, Cairo typography.
-- Six employee self-service flows — Dashboard, Geo-verified Attendance, Time-off requests + balances, Payslips with PDF share, Approvals, and a searchable Company Directory.
-- Hybrid authentication — Bearer token for REST endpoints + session cookie captured at login.
-- Clean Architecture (data / domain / presentation) with SafeCubit base class to prevent emit-after-close memory leaks, NetworkResult sealed family, and shared widget library.
-- Production hardening — Sentry crash reporting, R8 obfuscation, and auto-uploaded debug symbols.
-
-**Tech Stack:** Flutter 3.35, Bloc / Cubit, get_it (DI), Dio, Odoo 18 (hr_app REST), flutter_localizations, Sentry, Clean Architecture.
-
-### Alawaly — Real Estate Marketplace
-**Live on Apple App Store and Google Play**
-
-Real estate sales and rental platform with OTP authentication, multi-role accounts, admin dashboard, and bank financing integration.
-
-- Shipped to both Apple App Store and Google Play with multi-role onboarding (clients, owners, agents).
-- Financing flow with bank selection and role-based dashboards.
-- Multi-language search paired with map-based property filtering.
-
-**Tech Stack:** Flutter, Laravel.
-
-### Captain Drive — Ride-Hailing Platform
-**Completed**
-
-A dual-app system (Passenger / Captain) for real-time trip booking and tracking with live GPS, route rendering, and Firebase Messaging.
-
-- Multi-role ride-hailing flows for captains and passengers.
-- OTP login, payment split, and push notifications shipped.
-
-**Tech Stack:** Flutter, Laravel.
-
----
-
-## Certifications
-
-**Flutter Diploma — Route Academy** · Nasr City, Cairo · May 2024 – Sep 2024
-Comprehensive diploma covering Flutter, Dart, Clean Architecture, state management (Bloc/Cubit/GetX), Firebase, Supabase, and production app deployment to Google Play.
-
----
+- **Shubbak (Cinema Box Office System):** Built and sold a Windows desktop system using Flutter, Riverpod and SQLite for seat booking, ticket printing and reports; developed an online edition that receives bookings over WebSockets.
+- **Offline Pharmacy App:** Developed an Android app for medicine stock, sales, purchases, shortages and customer accounts using Flutter, BLoC and Drift, with barcode scanning and local backup; load-tested with 5,000 medicines and 50,000 invoices.
 
 ## Education
 
-**Bachelor of Science in Computer Science**
-Faculty of Computers and Information, Tanta University, Tanta, Egypt
-**Expected Graduation: 2027**
-Focus areas: Software Engineering, Data Structures and Algorithms, Mobile Computing, Database Systems.
+**Bachelor of Science in Computer Science** | Faculty of Computers and Information, Tanta University, Egypt | Expected 2027
 
----
+## Certifications
 
-## Continuous Learning (Selected Courses)
+**Flutter Diploma** | Route Academy, Cairo | May 2024 – Sep 2024 | [Certificate](https://drive.google.com/file/d/1J7MAiIBzGmyq46L5FRzsGgD0MIAsuBJH/view)
 
-- Flutter and Dart with Clean Architecture (Arabic 2024) — Udemy
-- The Complete Flutter Development Guide — Udemy
-- SOLID Design Principles — Udemy
-- E-Commerce App and Admin Website Using Flutter and Supabase — Udemy
-- Flutter Advanced Applications (20+ apps) — Udemy
+## Languages
 
----
-
-## Soft Skills
-
-Analytical Thinking · Technical Communication · Team Collaboration · Continuous Learning · Mentoring · Code Review · Cross-functional Collaboration · Problem-Solving · Attention to Detail · Self-Management
+Arabic: Native | English: Professional Working Proficiency (B2–C1)

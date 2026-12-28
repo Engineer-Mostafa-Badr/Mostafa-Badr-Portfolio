@@ -1,62 +1,51 @@
-# Mostafa Badr Portfolio
+# Mostafa Badr — Portfolio
 
-## نظرة عامة
+The source of [mostafabadr.com](https://mostafabadr.com), my portfolio as a Flutter Developer. The whole site is one Flutter web app.
 
-تطبيق Flutter واحد الصفحة يُعيد تقديم سيرة Mostafa Badr المهنية بشكل مرئي وعملي. يعتمد على تخطيط يتفاعل مع عرض الشاشة، كما يجمع بين الخلفية المتحركة والعناصر المتحركة لتعزيز إحساس الحديثة أثناء استعراض البيانات الشخصية والمشاريع والخبرات.
+![Mostafa Badr, Flutter Developer](web/og-image.png)
 
-## المميزات الرئيسية
+## What is in it
 
-- **خلفية متحركة** مع طبقة ضبابية لتحسين التركيز على المحتوى الأمامي.
-- **بطاقة تعريف مصغّرة في المقدمة** تظهر التحية، المسمى الوظيفي، جملة التعريف، وسنة الخبرة مع شُعَل تتغير.
-- **تنقل في الأعلى** يربط بين الأقسام الأساسية (Home، Projects، Contact) مع تحريك ناعم عند الضغط.
-- **أزرار اتصال وتنزيل** تفتح مباشرة واتساب أو رابط ملف السيرة الذاتية.
-- **تصميم مرن حساس** (Responsive) يدعم الموبايل والتابلت والسطح المكتب مع ضبط الفراغات والحجم تلقائيًا.
-- **شهادات، كورسات، ومهارات** مصنفة في أقسام متتابعة مع تأثيرات حركة خفيفة عند الظهور.
+- **Arabic and English**, with the layout fully mirrored for Arabic, and light and dark themes. Both choices are remembered.
+- **Links that open the right thing:** `?lang=ar` opens the Arabic site and `?project=saqqar` opens one project.
+- **A case window for every project**, with its screens, stack and store links.
+- **A backdrop drawn by a fragment shader** (`shaders/backdrop.frag`). It respects the system's "reduce motion" setting.
+- **A contact form that explains its errors** and can hand the message over to WhatsApp.
+- **A plain HTML copy of the content** in `web/index.html`, for search engines and visitors without JavaScript.
 
-## أقسام الشاشة
+## Built with
 
-- `TopBar`: شريط تنقل دائم مع روابط للأقسام الرئيسية.
-- `HeroSection`: البطل مع الاسم، التخصص، الملخص، وبطاقة الخبرة والتقنيات.
-- `AboutSection`: نبذة شخصية ونقاط القوة الأساسية (اقرأ الملف للتفاصيل).
-- `EducationSection`: سرد لمسار التعليم الرسمي.
-- `WorkExperienceSection`: خبرات العمل مع تواريخ وأدوار.
-- `CoursesSection`: الكورسات التكميلية التي أكملها.
-- `CertificationsSection`: عرض للشهادات مع صور مصغرة.
-- `ProjectsSection`: مشاريع حقيقية مع عرض للصور والتقنيات المستخدمة.
-- `SkillsSection`: عرض لشرائح المهارات الرئيسية (Android، iOS، Web، Desktop).
-- `ContactSection`: بطاقة دعوة للتواصل مع أزرار واتساب وروابط البريد و LinkedIn و GitHub.
-- `FooterSection`: قسم ختامي مع حقوق النشر والروابط الثانوية.
+Flutter and Dart · `flutter_animate` · `google_fonts` · `font_awesome_flutter` · `http` · `url_launcher` · `web`
 
-## التقنيات والمكتبات
+## Layout
 
-- Flutter (المسار `lib/`)
-- `google_fonts` لاستيراد خطوط Inter.
-- `animated_text_kit` لإنشاء النص المتحرك في المقدمة.
-- `flutter_animate` لتسهيل الحركات عند ظهور العناصر.
-- بنية `StatefulWidget` + `ScrollController` لوظائف التمرير الناعم داخل `PortfolioHome`.
-- Assets منظمة (`assets/images/...`) تشمل لوغو، صور مشاريع، جوائز، وصورة شخصية.
+| Path | Holds |
+|---|---|
+| `lib/sections/` | One file for each section of the page |
+| `lib/widgets/` | Shared pieces: the laptop scene, project panels, dialogs |
+| `lib/data/projects_data.dart` | Every project: text, screens and links |
+| `lib/utils/app_locale.dart` | All interface text in both languages |
+| `lib/core/` | Constants, services and utilities |
+| `web/` | HTML shell, CV, icons and response headers |
 
-## خطوات التشغيل
+## Run it
 
-1. تثبيت الحزم:
-   ```bash
-   flutter pub get
-   ```
-2. تشغيل على المتصفح أو جهاز محمول:
-   ```bash
-   flutter run -d chrome
-   ```
-   أو استبدال `chrome` بـ `windows`, `macos`, `linux`, `android`, `ios` حسب الهدف.
-3. أو بناء نسخة إنتاجية:
-   ```bash
-   flutter build web
-   ```
+```bash
+flutter pub get
+flutter run -d chrome
+```
 
-## ملاحظات إضافية
+## Deploy
 
-- المسافات الأفقية تتغير عبر `deviceTypeFromWidth` لتوفير تجربة مريحة على كل حجم شاشة.
-- روابط الاتصال مخزنة في `utils/url_utils.dart` ويتم استدعاؤها من الأزرار والشارات.
+Cloudflare serves the committed `build/web` folder and does not build Flutter itself, so build before every push:
 
-## رابط الموقع
+```bash
+flutter build web --release
+git add -A
+git commit -m "Describe the change"
+git push origin main
+```
 
-- [https://engineer-mostafa-badr-portfolio.netlify.app/](https://engineer-mostafa-badr-portfolio.netlify.app/)
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/engineer-mostafa-badr/) · [engineermostafabadr@gmail.com](mailto:engineermostafabadr@gmail.com) · [CV (PDF)](web/cv/Mostafa-Badr-CV.pdf)

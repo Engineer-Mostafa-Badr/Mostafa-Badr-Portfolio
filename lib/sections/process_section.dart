@@ -25,13 +25,12 @@ const _steps = <_Step>[
   _Step(
     icon: Icons.explore_outlined,
     color: AppColors.gold,
-    title: L18n('Discover', 'استكشاف'),
+    title: L18n('Discover', 'الاستكشاف'),
     body: L18n(
       'I sit with stakeholders to map flows, edge cases, and constraints — '
       'then translate them into a one-page spec with the riskiest assumptions '
       'called out first.',
-      'بقعد مع أصحاب القرار عشان أرسم الـ flows والـ edge cases والقيود — و'
-      'بحوّلهم لـ spec من صفحة واحدة الأولوية فيها للافتراضات الأخطر.',
+      'أجتمع مع أصحاب القرار لرسم المسارات والحالات الخاصة والقيود، ثم أحوّلها إلى مواصفات من صفحة واحدة تبدأ بالافتراضات الأكثر خطورة.',
     ),
   ),
   _Step(
@@ -42,35 +41,29 @@ const _steps = <_Step>[
       'Feature-first Clean Architecture. Sealed states, SafeCubit base, typed '
       'network errors, and the shared widget library. Designed so a teammate '
       'can onboard in a day.',
-      'معمارية Clean Feature-First. States بصيغة sealed، و SafeCubit كـ base، '
-      'وأخطاء شبكة typed، ومكتبة widgets مشتركة. مصمّمة عشان زميل جديد يلحق '
-      'فيها في يوم.',
+      'معمارية نظيفة مقسّمة حسب المزايا، وحالات واضحة، وأخطاء شبكة محددة الأنواع، ومكتبة مكونات مشتركة. مصمّمة ليبدأ زميل جديد العمل عليها خلال يوم.',
     ),
   ),
   _Step(
     icon: Icons.rocket_launch_outlined,
     color: AppColors.teal,
-    title: L18n('Ship', 'الشحن'),
+    title: L18n('Ship', 'الإطلاق'),
     body: L18n(
       'Small PRs, fast review cycles, and signed release builds (R8/ProGuard '
       'obfuscation, dart-defined env). Both stores in one script — staged '
       'rollouts by default.',
-      'PRs صغيرة، دورات مراجعة سريعة، و release builds موقّعة (تشفير '
-      'R8/ProGuard، متغيرات عبر dart-define). كل المتاجر بسكربت واحد — '
-      'rollout تدريجي افتراضياً.',
+      'تغييرات صغيرة ومراجعات سريعة وإصدارات موقّعة ومحمية بـ R8/ProGuard. النشر على المتجرين بسكربت واحد، وبإطلاق تدريجي افتراضيًا.',
     ),
   ),
   _Step(
     icon: Icons.insights_outlined,
     color: AppColors.purple,
-    title: L18n('Observe', 'متابعة'),
+    title: L18n('Observe', 'المتابعة'),
     body: L18n(
       'Sentry with environmental noise filtering, auto-uploaded debug symbols '
       'per release, and a small daily triage habit — so regressions get caught '
       'before users report them.',
-      'Sentry مع فلترة الـ noise البيئي، رفع تلقائي لـ debug symbols مع كل '
-      'إصدار، وعادة triage يومية صغيرة — عشان الـ regressions تتمسك قبل ما '
-      'اليوزر يبلّغ.',
+      'Sentry مع استبعاد التنبيهات غير المهمة، ورفع تلقائي لرموز التصحيح مع كل إصدار، ومراجعة يومية قصيرة، لتُكتشف الأعطال قبل أن يبلّغ عنها المستخدمون.',
     ),
   ),
 ];
@@ -150,19 +143,40 @@ class ProcessSection extends StatelessWidget {
     required bool isMobile,
   }) {
     final padding = isMobile ? AppSizes.lg : AppSizes.xl;
-    final bodyWidth = cellWidth - padding * 2;
-    // Icon row + gaps + title, measured from the card's own layout.
-    const chrome = 36.0 + AppSizes.md + 26.0 + AppSizes.sm;
-    final bodyStyle = TextStyle(
-      fontSize: isMobile ? 13 : 13.5,
-      height: 1.55,
+    final bodyWidth = cellWidth - padding * 2 - 2; // less the card's border
+    // Measured with the style and text size the card inherits: another font,
+    // or a visitor's larger text setting, needs a taller card.
+    final inherited = DefaultTextStyle.of(context).style;
+    final scaler = MediaQuery.textScalerOf(context);
+    final bodyStyle = inherited.merge(
+      TextStyle(fontSize: isMobile ? 13 : 13.5, height: 1.55),
     );
+    final titlePainter = TextPainter(
+      text: TextSpan(
+        text: _steps.first.title.t(context),
+        style: inherited.merge(
+          TextStyle(
+            fontSize: isMobile ? 17 : 18,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: scaler,
+      maxLines: 1,
+    )..layout();
+    // Icon with its padding and border, the gaps, the title, the card's own
+    // border, and a few pixels to spare.
+    final chrome =
+        38.0 + AppSizes.md + titlePainter.height + AppSizes.sm + 2 + 4;
+    titlePainter.dispose();
 
     var tallest = 0.0;
     for (final step in _steps) {
       final painter = TextPainter(
         text: TextSpan(text: step.body.t(context), style: bodyStyle),
         textDirection: Directionality.of(context),
+        textScaler: scaler,
         maxLines: 8,
       )..layout(maxWidth: bodyWidth > 0 ? bodyWidth : 1);
       tallest = tallest > painter.height ? tallest : painter.height;

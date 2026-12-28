@@ -142,35 +142,85 @@ const List<BoxShadow> _deviceShadow = [
   BoxShadow(color: Color(0x99000000), blurRadius: 32, offset: Offset(0, 18)),
 ];
 
+/// An iPhone: metal edge, side buttons, black bezel, rounded screen.
+///
+/// The camera cut-out belongs to the screenshot, since most of them were taken
+/// with one.
 class _PhoneFrame extends StatelessWidget {
   final String path;
   final double width;
 
   const _PhoneFrame({required this.path, required this.width});
 
+  static const Color _button = Color(0xFF6B7280);
+
   @override
   Widget build(BuildContext context) {
-    final radius = width * 0.13;
-    final bezel = width < 140 ? 3.0 : 5.0;
+    final radius = width * 0.155;
+    final edge = width < 140 ? 1.2 : 2.0;
+    final bezel = width < 140 ? 2.4 : 4.0;
+    final reach = width < 140 ? 1.0 : 1.8;
 
-    return Container(
-      padding: EdgeInsets.all(bezel),
-      decoration: BoxDecoration(
-        color: const Color(0xFF05070F),
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.24)),
-        boxShadow: _deviceShadow,
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(radius - bezel),
-        child: SizedBox.expand(
-          child: SafeAssetImage(
-            path: path,
-            alignment: Alignment.topCenter,
-            displayWidth: width,
+    // Physical buttons, so they stay on the same side in Arabic.
+    Widget button({required bool left, required double top, required double h}) =>
+        Positioned(
+          left: left ? -reach : null,
+          right: left ? null : -reach,
+          top: width * top,
+          width: reach + 2,
+          height: width * h,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: _button,
+              borderRadius: BorderRadius.circular(reach),
+            ),
+          ),
+        );
+
+    return Stack(
+      fit: StackFit.passthrough,
+      clipBehavior: Clip.none,
+      children: [
+        button(left: true, top: 0.42, h: 0.08),
+        button(left: true, top: 0.57, h: 0.15),
+        button(left: true, top: 0.76, h: 0.15),
+        button(left: false, top: 0.62, h: 0.24),
+        Container(
+          padding: EdgeInsets.all(edge),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(radius),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color(0xFFB4BAC6),
+                Color(0xFF4B5160),
+                Color(0xFF868D9B),
+                Color(0xFF343947),
+              ],
+              stops: [0, 0.35, 0.7, 1],
+            ),
+            boxShadow: _deviceShadow,
+          ),
+          child: Container(
+            padding: EdgeInsets.all(bezel),
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(radius - edge),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(radius - edge - bezel),
+              child: SizedBox.expand(
+                child: SafeAssetImage(
+                  path: path,
+                  alignment: Alignment.topCenter,
+                  displayWidth: width,
+                ),
+              ),
+            ),
           ),
         ),
-      ),
+      ],
     );
   }
 }

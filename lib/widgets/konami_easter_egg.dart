@@ -161,7 +161,7 @@ class _KonamiOverlay extends StatelessWidget {
                         colors: [Color(0xFFFFD700), Color(0xFF40C4FF)],
                       ).createShader(rect),
                       child: Text(
-                        ar ? 'لقيت السرّ! 🚀' : 'You found the secret! 🚀',
+                        ar ? 'وجدت السر! 🚀' : 'You found the secret! 🚀',
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           color: Colors.white,
@@ -174,7 +174,7 @@ class _KonamiOverlay extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(
                       ar
-                          ? 'لو وصلت لـ Konami code، أنت مطور حقيقي. خلاص محتاج اعمل معاك call. 😄'
+                          ? 'من يعرف شفرة Konami فهو مطور من طرازي. لنتحدث. 😄'
                           : 'If you knew the Konami code, you’re my kind of dev. Let’s talk. 😄',
                       textAlign: TextAlign.center,
                       style: TextStyle(

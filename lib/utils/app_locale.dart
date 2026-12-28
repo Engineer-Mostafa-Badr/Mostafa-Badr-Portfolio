@@ -146,7 +146,7 @@ class Tr {
     'nav.experience': 'Experience',
     'nav.projects': 'Projects',
     'nav.contact': 'Contact',
-    'nav.hireMe': 'Hire me',
+    'nav.contactMe': "Let's talk",
     'nav.jumpTo': 'Jump to',
 
     // ── Hero ─────────────────────────────────────────────────────────────
@@ -167,7 +167,6 @@ class Tr {
     'hero.ctaProjects':
         'View my work',
     'hero.ctaCV': 'Download CV',
-    'hero.ctaScheduleCall': 'Schedule a Call',
     'hero.ctaTalk':
         "Let's talk",
     'hero.stat.liveApps':
@@ -176,8 +175,9 @@ class Tr {
         'apps built on Odoo',
     'hero.stat.years':
         'years of experience',
-    'hero.openToWork':
-        'Open to work · Remote from Egypt',
+    'hero.stat.downloads': 'Al Rajhi Hajj downloads',
+    'hero.stat.tests': 'automated tests in Field Visits',
+    'hero.location': 'Working remotely from Egypt',
 
     // ── Sticky stats banner ──────────────────────────────────────────────
 
@@ -193,8 +193,7 @@ class Tr {
     'skills.title': 'Skills',
     'skills.subtitle':
         'The tech stack I use to ship reliable, fast, and maintainable apps.',
-    'skills.group.core': 'Core',
-    'skills.group.architecture': 'Architecture & DI',
+    'skills.group.core': 'Core & Architecture',
     'skills.group.state': 'State Management',
     'skills.group.backend': 'Backend & APIs',
     'skills.group.mobile': 'Mobile Features',
@@ -212,6 +211,7 @@ class Tr {
     'experience.subtitle':
         'Companies and teams I shipped production Flutter apps with.',
     'experience.current': 'CURRENT',
+    'experience.showMore': 'Show {n} more',
 
     // ── Projects ─────────────────────────────────────────────────────────
     'projects.title': 'Projects',
@@ -266,12 +266,12 @@ class Tr {
     // ── Education ────────────────────────────────────────────────────────
     'education.degree': 'Bachelor — Faculty of Computers and Information',
     'education.university': 'Tanta University, Tanta, Egypt',
-    'education.dates': 'Oct 2023 – Aug 2027',
+    'education.dates': 'Oct 2023 – Aug 2027 (expected)',
 
     // ── Contact ──────────────────────────────────────────────────────────
     'contact.subtitle':
-        "Open to new Flutter roles and collaborations. I'll get back within a "
-        'day.',
+        "Questions about my work, or an app you are building? I'll get back "
+        'within a day.',
     'contact.heading': "Let's build something together",
     'contact.callMe': 'Call me',
     'contact.emailMe': 'Email me',
@@ -299,7 +299,7 @@ class Tr {
     'form.fallbackWhatsapp': 'Send it on WhatsApp instead',
 
     // ── Pre-footer CTA ───────────────────────────────────────────────────
-    'cta.available': 'Available now',
+    'cta.whatsapp': 'Message on WhatsApp',
     'cta.headline':
         'Like what you see?',
     'cta.body':
@@ -319,7 +319,7 @@ class Tr {
 
     // ── CV modal ─────────────────────────────────────────────────────────
     'cv.title': 'Resume — Mostafa Badr',
-    'cv.subtitle': 'Flutter Developer · Odoo ERP Specialist',
+    'cv.subtitle': 'Flutter Developer',
     'cv.openInNewTab': 'Open in a new tab',
     'cv.previewUnavailable': 'Preview needs a moment',
     'cv.previewUnavailableHint':
@@ -366,40 +366,34 @@ class Tr {
     'common.download': 'تحميل',
 
     // ── Errors ───────────────────────────────────────────────────────────
-    'error.offline.title': 'يبدو إنك غير متصل بالإنترنت',
+    'error.offline.title': 'يبدو أنك غير متصل بالإنترنت',
     'error.offline.action':
-        'اطمّن على اتصالك بالإنترنت وجرّب تاني — أو كلّمني على واتساب، '
-        'بيشتغل حتى لو الشبكة ضعيفة.',
-    'error.timeout.title': 'السيرفر أخد وقت طويل في الرد',
+        'تحقق من اتصالك بالإنترنت وحاول مرة أخرى، أو راسلني على واتساب، فهو يعمل حتى مع الشبكة الضعيفة.',
+    'error.timeout.title': 'استغرق الخادم وقتًا طويلًا في الرد',
     'error.timeout.action':
-        'يمكن الاتصال بطيء. جرّب تاني بعد شوية، أو تواصل معايا مباشرة على '
-        'واتساب.',
-    'error.invalidInput.title': 'في بيانات ما اتقبلتش',
+        'قد يكون الاتصال بطيئًا. حاول بعد قليل، أو تواصل معي مباشرة على واتساب.',
+    'error.invalidInput.title': 'لم تُقبل بعض البيانات',
     'error.invalidInput.action':
-        'راجع الاسم والإيميل والرسالة، وابعت تاني.',
-    'error.rateLimited.title': 'رسائل كتير في وقت قصير',
+        'راجع الاسم والبريد الإلكتروني والرسالة، ثم أرسل مرة أخرى.',
+    'error.rateLimited.title': 'رسائل كثيرة في وقت قصير',
     'error.rateLimited.action':
-        'استنى دقيقة قبل ما تبعت تاني، أو تواصل معايا على واتساب فوراً.',
-    'error.endpointUnavailable.title': 'فورم التواصل مش متاح حالياً',
+        'انتظر دقيقة قبل الإرسال مرة أخرى، أو تواصل معي الآن على واتساب.',
+    'error.endpointUnavailable.title': 'نموذج التواصل غير متاح حاليًا',
     'error.endpointUnavailable.action':
-        'دي مشكلة عندي مش عندك. تواصل معايا على واتساب أو الإيميل — الاتنين '
-        'بيوصلوني على طول.',
-    'error.serverError.title': 'حصلت مشكلة في سيرفر الرسائل',
+        'المشكلة من جهتي وليست من جهتك. تواصل معي على واتساب أو البريد الإلكتروني، فكلاهما يصلني مباشرة.',
+    'error.serverError.title': 'حدثت مشكلة في خادم الرسائل',
     'error.serverError.action':
-        'مفيش حاجة ضاعت من عندك. جرّب تاني بعد شوية، أو ابعت نفس الرسالة على '
-        'واتساب.',
+        'لم يضع شيء من جهتك. حاول بعد قليل، أو أرسل الرسالة نفسها على واتساب.',
     'error.unexpectedResponse.title': 'وصلني رد غير متوقع',
     'error.unexpectedResponse.action':
-        'مش قادر أأكد إن رسالتك وصلت. للأمان، ابعتها تاني على واتساب أو '
-        'الإيميل.',
-    'error.cannotOpenLink.title': 'مش قادر أفتح اللينك ده',
+        'لا أستطيع تأكيد وصول رسالتك. أرسلها مرة أخرى على واتساب أو البريد الإلكتروني للاطمئنان.',
+    'error.cannotOpenLink.title': 'تعذّر فتح هذا الرابط',
     'error.cannotOpenLink.action':
-        'المتصفح يمكن يكون منع النافذة المنبثقة. اسمح بالـ pop-ups للموقع ده، '
-        'أو انسخ اللينك وافتحه في تاب جديد.',
-    'error.unknown.title': 'حصلت مشكلة',
+        'ربما منع المتصفح النافذة المنبثقة. اسمح بها لهذا الموقع، أو انسخ الرابط وافتحه في تبويب جديد.',
+    'error.unknown.title': 'حدثت مشكلة',
     'error.unknown.action':
-        'الرسالة ما اتبعتتش. جرّب تاني، أو تواصل معايا على واتساب.',
-    'error.imageUnavailable': 'الصورة مش متاحة',
+        'لم تُرسل الرسالة. حاول مرة أخرى، أو تواصل معي على واتساب.',
+    'error.imageUnavailable': 'الصورة غير متاحة',
 
     // ── Nav ──────────────────────────────────────────────────────────────
     'nav.home': 'الرئيسية',
@@ -408,7 +402,7 @@ class Tr {
     'nav.experience': 'الخبرات',
     'nav.projects': 'المشاريع',
     'nav.contact': 'تواصل',
-    'nav.hireMe': 'تواصل معي',
+    'nav.contactMe': 'تواصل معي',
     'nav.jumpTo': 'الانتقال إلى',
 
     // ── Hero ─────────────────────────────────────────────────────────────
@@ -429,7 +423,6 @@ class Tr {
     'hero.ctaProjects':
         'شاهد أعمالي',
     'hero.ctaCV': 'تحميل السيرة الذاتية',
-    'hero.ctaScheduleCall': 'احجز مكالمة',
     'hero.ctaTalk':
         'تواصل معي',
     'hero.stat.liveApps':
@@ -438,8 +431,9 @@ class Tr {
         'تطبيقات مبنية على Odoo',
     'hero.stat.years':
         'سنوات خبرة',
-    'hero.openToWork':
-        'متاح للعمل · عن بُعد من مصر',
+    'hero.stat.downloads': 'تحميل لتطبيق الراجحي للحج',
+    'hero.stat.tests': 'اختبار آلي في الزيارات الميدانية',
+    'hero.location': 'أعمل عن بُعد من مصر',
 
     // ── Sticky stats banner ──────────────────────────────────────────────
 
@@ -454,40 +448,37 @@ class Tr {
     // ── Skills ───────────────────────────────────────────────────────────
     'skills.title': 'المهارات',
     'skills.subtitle':
-        'الـ tech stack اللي بستخدمه لشحن تطبيقات موثوقة وسريعة وقابلة '
-        'للصيانة.',
-    'skills.group.core': 'الأساسيات',
-    'skills.group.architecture': 'المعمارية والـ DI',
+        'التقنيات التي أستخدمها لبناء تطبيقات سريعة وموثوقة وسهلة الصيانة.',
+    'skills.group.core': 'الأساسيات والمعمارية',
     'skills.group.state': 'إدارة الحالة',
-    'skills.group.backend': 'الباك إند والـ APIs',
+    'skills.group.backend': 'الخوادم وواجهات API',
     'skills.group.mobile': 'مزايا الموبايل',
     'skills.group.tooling': 'أدوات العمل',
 
     // ── Tools ────────────────────────────────────────────────────────────
 
     // ── Process ──────────────────────────────────────────────────────────
-    'process.title': 'من الفكرة للإنتاج',
-    'process.subtitle':
-        'الخطوات الأربعة اللي ببنيها لما أبدأ feature جديدة أو منتج كامل.',
+    'process.title': 'من الفكرة إلى الإطلاق',
+    'process.subtitle': 'أربع خطوات أتبعها في كل ميزة وكل منتج.',
 
     // ── Experience ───────────────────────────────────────────────────────
     'experience.title': 'الخبرات العملية',
     'experience.subtitle':
-        'الشركات والفرق اللي شحنت معاها تطبيقات Flutter في الإنتاج.',
-    'experience.current': 'حالياً',
+        'الشركات والفرق التي أطلقت معها تطبيقات Flutter.',
+    'experience.current': 'حاليًا',
 
     // ── Projects ─────────────────────────────────────────────────────────
     'projects.title': 'المشاريع',
     'projects.subtitle':
-        'تطبيقات إنتاجية ومشاريع متنوعة — Odoo ERP وعقارات وواقع معزز '
-        'وتجارة إلكترونية و ride-hailing. اضغط على أي مشروع للتفاصيل.',
+        'تطبيقات منشورة ومشاريع متنوعة: Odoo ERP والعقارات والواقع المعزز والتجارة الإلكترونية وخدمات النقل. اضغط على أي مشروع لعرض التفاصيل.',
     'projects.view': 'عرض',
-    'projects.open': 'شوف المشروع',
-    'projects.more': 'مشاريع تانية',
-    'projects.showAll': 'عرض {n} كمان',
+    'projects.open': 'عرض المشروع',
+    'projects.more': 'مشاريع أخرى',
+    'projects.showAll': 'عرض {n} مشاريع أخرى',
     'projects.showLess': 'عرض أقل',
+    'experience.showMore': 'عرض {n} نقاط أخرى',
     'projects.copyLink': 'نسخ الرابط',
-    'projects.linkCopied': 'اتنسخ الرابط',
+    'projects.linkCopied': 'نُسخ الرابط',
     'projects.featured': 'مميّز',
     'projects.highlights': 'أبرز النقاط',
     'projects.techStack': 'التقنيات',
@@ -503,16 +494,16 @@ class Tr {
     'projects.cat.rideHailing': 'خدمات النقل',
     'projects.cat.ar': 'واقع معزز · 3D',
     'projects.cat.desktop': 'سطح المكتب',
-    'projects.cat.offline': 'أوفلاين',
+    'projects.cat.offline': 'دون إنترنت',
     'projects.onRequest':
-        'مشروع عميل من غير لينك عام. ابعتلي وهوريك بيشتغل إزاي.',
+        'مشروع لعميل دون رابط عام. راسلني لأعرض لك طريقة عمله.',
     'projects.playStore': 'فتح في Play Store',
     'projects.appStore': 'فتح في App Store',
     'projects.downloadApk': 'تحميل APK',
     'projects.viewRepo': 'عرض المستودع',
     'projects.website': 'زيارة الموقع',
     'projects.empty': 'لا توجد مشاريع في هذا التصنيف بعد',
-    'projects.emptyHint': 'اختر تصنيف تاني عشان تشوف باقي أعمالي.',
+    'projects.emptyHint': 'اختر تصنيفًا آخر لعرض باقي أعمالي.',
     'projects.previousImage':
         'الصورة السابقة',
     'projects.nextImage':
@@ -527,39 +518,39 @@ class Tr {
     // ── Education ────────────────────────────────────────────────────────
     'education.degree': 'بكالوريوس — كلية الحاسبات والمعلومات',
     'education.university': 'جامعة طنطا، طنطا، مصر',
-    'education.dates': 'أكتوبر 2023 – أغسطس 2027',
+    'education.dates': 'أكتوبر 2023 – أغسطس 2027 (متوقع)',
 
     // ── Contact ──────────────────────────────────────────────────────────
     'contact.subtitle':
-        'متاح لفرص عمل Flutter جديدة وتعاونات. هرد عليك في خلال يوم.',
-    'contact.heading': 'يلا نبني حاجة مع بعض',
+        'لديك سؤال عن أعمالي أو عن تطبيق تبنيه؟ أرد خلال يوم واحد.',
+    'contact.heading': 'لنبنِ شيئًا معًا',
     'contact.callMe': 'اتصل بي',
-    'contact.emailMe': 'إيميل',
+    'contact.emailMe': 'راسلني',
     'contact.whatsapp': 'واتساب',
     'contact.linkedin': 'لينكدإن',
     'contact.github': 'جيت هاب',
-    'contact.email': 'إيميل',
+    'contact.email': 'البريد الإلكتروني',
 
     // ── Contact form ─────────────────────────────────────────────────────
     'form.prompt':
         'أرسل لي رسالة',
     'form.name': 'اسمك',
-    'form.email': 'الإيميل',
-    'form.message': 'الرسالة',
+    'form.email': 'بريدك الإلكتروني',
+    'form.message': 'رسالتك',
     'form.nameField': 'الاسم',
-    'form.emailField': 'الإيميل',
+    'form.emailField': 'البريد الإلكتروني',
     'form.messageField': 'الرسالة',
     'form.required': '{field} مطلوب',
     'form.invalidEmail':
-        'الإيميل ده مش مكتمل — راجع الكتابة (مثال: name@example.com).',
+        'يبدو أن البريد الإلكتروني غير مكتمل. راجع الكتابة (مثال: name@example.com).',
     'form.send': 'إرسال الرسالة',
-    'form.sending': 'جاري الإرسال…',
-    'form.successTitle': 'تمام، وصلتني رسالتك!',
-    'form.successBody': 'هرد عليك في أقل من 24 ساعة.',
-    'form.fallbackWhatsapp': 'ابعتها على واتساب بدل كده',
+    'form.sending': 'جارٍ الإرسال…',
+    'form.successTitle': 'شكرًا لك، وصلتني رسالتك!',
+    'form.successBody': 'سأرد عليك خلال 24 ساعة.',
+    'form.fallbackWhatsapp': 'أرسلها على واتساب بدلًا من ذلك',
 
     // ── Pre-footer CTA ───────────────────────────────────────────────────
-    'cta.available': 'متاح الآن لمشاريع جديدة',
+    'cta.whatsapp': 'راسلني على واتساب',
     'cta.headline':
         'أعجبك ما رأيت؟',
     'cta.body':
@@ -569,8 +560,7 @@ class Tr {
 
     // ── Footer ───────────────────────────────────────────────────────────
     'footer.tagline':
-        'مطور Flutter — بصنع تطبيقات cross-platform جاهزة '
-        'للإنتاج.',
+        'مطور Flutter يبني تطبيقات جاهزة للإطلاق على كل المنصات.',
     'footer.copyright': 'مصنوع بـ Flutter',
     'footer.builtWith': 'مبني بـ Flutter',
     'footer.hostedOn': 'مستضاف على Cloudflare',
@@ -579,12 +569,11 @@ class Tr {
 
     // ── CV modal ─────────────────────────────────────────────────────────
     'cv.title': 'السيرة الذاتية — مصطفى بدر',
-    'cv.subtitle': 'Flutter Developer · Odoo ERP Specialist',
-    'cv.openInNewTab': 'فتح في تاب جديد',
-    'cv.previewUnavailable': 'المعاينة محتاجة لحظة',
+    'cv.subtitle': 'مطور Flutter',
+    'cv.openInNewTab': 'فتح في تبويب جديد',
+    'cv.previewUnavailable': 'المعاينة تحتاج إلى لحظات',
     'cv.previewUnavailableHint':
-        'لو السيرة الذاتية ما ظهرتش، يمكن المتصفح بيمنع عرض ملفات PDF مدمجة — '
-        'استخدم زر التحميل عشان تفتحها مباشرة.',
+        'إذا لم تظهر السيرة الذاتية، فقد يكون المتصفح يمنع عرض ملفات PDF داخل الصفحة. استخدم زر التحميل لفتحها مباشرة.',
 
     // ── Command palette ──────────────────────────────────────────────────
     'palette.title': 'لوحة الأوامر',
@@ -599,16 +588,15 @@ class Tr {
     'palette.section': 'قسم',
     'palette.project': 'مشروع',
     'palette.toggleLocale': 'تبديل اللغة',
-    'palette.toggleTheme': 'تبديل الثيم',
-    'palette.openWhatsapp': 'تواصل واتساب',
-    'palette.sendEmail': 'إرسال إيميل',
+    'palette.toggleTheme': 'تبديل المظهر',
+    'palette.openWhatsapp': 'فتح واتساب',
+    'palette.sendEmail': 'إرسال بريد إلكتروني',
     'palette.localeHint': 'AR ⇄ EN',
     'palette.themeHint': 'Light ⇄ Dark',
 
     // ── Easter egg ───────────────────────────────────────────────────────
-    'konami.title': 'لقيت السرّ! 🚀',
-    'konami.body':
-        'لو وصلت لـ Konami code، أنت مطور حقيقي. خلاص محتاج اعمل معاك call. 😄',
+    'konami.title': 'وجدت السر! 🚀',
+    'konami.body': 'من يعرف شفرة Konami فهو مطور من طرازي. لنتحدث. 😄',
     'konami.dismiss': '(اضغط في أي مكان للإغلاق)',
 
     // ── Toggle tooltips ──────────────────────────────────────────────────

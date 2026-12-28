@@ -20,6 +20,8 @@ class _SkillGroup {
   });
 }
 
+/// Only what sets the work apart. Things every Flutter
+/// developer uses daily are left out on purpose.
 const List<_SkillGroup> _skillGroups = [
   _SkillGroup(
     labelKey: 'skills.group.core',
@@ -28,26 +30,10 @@ const List<_SkillGroup> _skillGroups = [
     skills: [
       L18n('Flutter', 'Flutter'),
       L18n('Dart', 'Dart'),
-      L18n('OOP', 'البرمجة الكائنية'),
-      L18n('SOLID Principles', 'مبادئ SOLID'),
       L18n('Clean Architecture', 'المعمارية النظيفة'),
-      L18n('Design Patterns', 'أنماط التصميم'),
-      L18n('Clean Code', 'كود نظيف'),
-      L18n('MVVM', 'MVVM'),
-      L18n('Responsive Design', 'تصميم متجاوب'),
-      L18n('Cross-Platform Development', 'تطوير متعدد المنصات'),
-    ],
-  ),
-  _SkillGroup(
-    labelKey: 'skills.group.architecture',
-    icon: Icons.account_tree_outlined,
-    color: Color(0xFF22D3EE),
-    skills: [
+      L18n('SOLID Principles', 'مبادئ SOLID'),
       L18n('Feature-First Architecture', 'معمارية Feature-First'),
-      L18n('Repository Pattern', 'نمط Repository'),
-      L18n('go_router (Routing)', 'go_router (التنقّل)'),
-      L18n('get_it (Service Locator)', 'get_it (DI)'),
-      L18n('Dependency Injection', 'حقن الاعتماديات (DI)'),
+      L18n('Dependency Injection (get_it)', 'حقن الاعتماديات (get_it)'),
     ],
   ),
   _SkillGroup(
@@ -55,11 +41,9 @@ const List<_SkillGroup> _skillGroups = [
     icon: Icons.hub_outlined,
     color: Color(0xFFFFD700),
     skills: [
-      L18n('Bloc', 'Bloc'),
-      L18n('Cubit', 'Cubit'),
+      L18n('Bloc / Cubit', 'Bloc / Cubit'),
       L18n('Riverpod', 'Riverpod'),
-      L18n('Provider', 'Provider'),
-      L18n('GetX', 'GetX'),
+      L18n('Provider / GetX', 'Provider / GetX'),
     ],
   ),
   _SkillGroup(
@@ -67,20 +51,12 @@ const List<_SkillGroup> _skillGroups = [
     icon: Icons.cloud_outlined,
     color: Color(0xFF9C7BFF),
     skills: [
-      L18n('Firebase', 'Firebase'),
-      L18n('Supabase', 'Supabase'),
       L18n('Odoo 18/19 (ERP Integration)', 'Odoo 18/19 (تكامل ERP)'),
-      L18n('Laravel (Integration)', 'Laravel (تكامل)'),
-      L18n('Node.js (Integration)', 'Node.js (تكامل)'),
-      L18n('Dio (HTTP Client)', 'Dio (HTTP Client)'),
-      L18n('RESTful APIs', 'RESTful APIs'),
-      L18n('JSON-RPC', 'JSON-RPC'),
-      L18n('XML-RPC', 'XML-RPC'),
+      L18n('REST APIs', 'REST APIs'),
+      L18n('JSON-RPC / XML-RPC', 'JSON-RPC / XML-RPC'),
       L18n('WebSockets', 'WebSockets'),
       L18n('WebRTC', 'WebRTC'),
-      L18n('Bearer + Cookie Auth', 'مصادقة Bearer + Cookie'),
-      L18n('Swagger', 'Swagger'),
-      L18n('Postman', 'Postman'),
+      L18n('Firebase / Supabase', 'Firebase / Supabase'),
     ],
   ),
   _SkillGroup(
@@ -88,25 +64,16 @@ const List<_SkillGroup> _skillGroups = [
     icon: Icons.smartphone_outlined,
     color: Color(0xFF69F0AE),
     skills: [
-      L18n('Push Notifications', 'الإشعارات الفورية'),
-      L18n('Payment Gateway Integration', 'تكامل بوابات الدفع'),
-      L18n('Google Maps Integration', 'تكامل خرائط جوجل'),
-      L18n('OpenStreetMap (flutter_map)', 'OpenStreetMap (flutter_map)'),
-      L18n('Geolocation & GPS', 'Geolocation و GPS'),
-      L18n('OTP Authentication', 'مصادقة OTP'),
-      L18n('Voice Input & Speech-to-Text', 'إدخال صوتي وتحويل لنص'),
-      L18n('Share Intent (In/Out)', 'Share Intent (دخول/خروج)'),
-      L18n('File Picker & Documents', 'File Picker والمستندات'),
-      L18n('QR & NFC Scanning', 'مسح QR و NFC'),
-      L18n('Hijri & Gregorian Calendars', 'تقويم هجري وميلادي'),
+      L18n('Offline Queue & Sync', 'عمل دون إنترنت ومزامنة'),
       L18n('SQLite (Drift)', 'SQLite (Drift)'),
       L18n('Platform Channels', 'Platform Channels'),
-      L18n('Offline Queue & Sync', 'طابور Offline ومزامنة'),
-      L18n('Multi-tenant Configuration', 'إعداد متعدد المؤسسات'),
-      L18n('Localization & RTL', 'التعريب و RTL'),
-      L18n('Secure Storage (Keychain/Keystore)', 'تخزين آمن (Keychain/Keystore)'),
-      L18n('Shared Preferences', 'Shared Preferences'),
-      L18n('Performance Optimization', 'تحسين الأداء'),
+      L18n('Push Notifications', 'الإشعارات الفورية'),
+      L18n('Maps & GPS Tracking', 'الخرائط وتتبّع GPS'),
+      L18n('QR & NFC Scanning', 'مسح QR وNFC'),
+      L18n('Augmented Reality (ARCore / ARKit)', 'الواقع المعزز (ARCore / ARKit)'),
+      L18n('Payment Gateways', 'بوابات الدفع'),
+      L18n('Secure Storage & Biometrics', 'تخزين آمن وبصمة'),
+      L18n('Arabic RTL & Localization', 'العربية RTL والتعريب'),
     ],
   ),
   _SkillGroup(
@@ -114,14 +81,10 @@ const List<_SkillGroup> _skillGroups = [
     icon: Icons.build_outlined,
     color: Color(0xFFFF8A65),
     skills: [
-      L18n('Git', 'Git'),
-      L18n('GitHub', 'GitHub'),
-      L18n('CI/CD', 'CI/CD'),
+      L18n('CI/CD (GitHub Actions, Fastlane)', 'CI/CD (GitHub Actions وFastlane)'),
+      L18n('Automated Testing', 'الاختبارات الآلية'),
       L18n('Sentry (Crash Reporting)', 'Sentry (متابعة الأخطاء)'),
-      L18n('App Icons / Splash', 'أيقونات و Splash'),
-      L18n('Code Obfuscation (R8/ProGuard)', 'تشفير الكود (R8/ProGuard)'),
-      L18n('Play Console / App Store Connect', 'Play Console / App Store Connect'),
-      L18n('Figma (UI handoff)', 'Figma (تسليم UI)'),
+      L18n('Play Console / App Store Connect', 'النشر على Google Play وApp Store'),
     ],
   ),
 ];
@@ -131,8 +94,8 @@ const double _twoColumnsFrom = 900;
 
 /// Which groups go in which column, chosen so both end at a similar height.
 const List<List<int>> _columns = [
-  [0, 1, 3],
-  [2, 4, 5],
+  [0, 2, 4],
+  [1, 3],
 ];
 
 class SkillsSection extends StatelessWidget {

@@ -63,7 +63,7 @@ $g.DrawString('Flutter Developer', $roleFont, $roleBrush, 80, 250)
 # --- Tagline ---
 $tagFont = New-Object System.Drawing.Font('Segoe UI', 26)
 $tagBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 200, 200, 220))
-$g.DrawString('Odoo ERP Specialist · Clean Architecture · Bilingual RTL', $tagFont, $tagBrush, 80, 320)
+$g.DrawString('Odoo ERP Integration · Clean Architecture · Bilingual RTL', $tagFont, $tagBrush, 80, 320)
 
 # --- Stats row ---
 function Draw-Stat ($x, $value, $label, $r, $gc, $b) {
@@ -77,15 +77,7 @@ function Draw-Stat ($x, $value, $label, $r, $gc, $b) {
 }
 Draw-Stat 80  '8'    'LIVE APPS'        64 196 255
 Draw-Stat 320 '7'    'ODOO APPS'        34 211 238
-Draw-Stat 600 '2+' 'YEARS'            255 215 0
-
-# --- "Available" pill (top-right) ---
-$pillFont = New-Object System.Drawing.Font('Segoe UI', 18, [System.Drawing.FontStyle]::Bold)
-$pillBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 52, 211, 153))
-$pillBgBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(40, 52, 211, 153))
-$pillRect = New-Object System.Drawing.RectangleF 860, 80, 280, 50
-$g.FillRectangle($pillBgBrush, $pillRect)
-$g.DrawString('● Available for hire', $pillFont, $pillBrush, 875, 87)
+Draw-Stat 600 '2.5+' 'YEARS'            255 215 0
 
 # --- Save ---
 $bitmap.Save($outPath, [System.Drawing.Imaging.ImageFormat]::Png)

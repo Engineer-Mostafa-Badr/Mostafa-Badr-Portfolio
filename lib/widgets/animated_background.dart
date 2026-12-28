@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
+import 'package:mostafa_badr_portfolio/core/utils/motion_budget.dart';
 import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 
 /// The looks the page backdrop can take. The order matches `uStyle` in
@@ -19,6 +20,7 @@ enum BackdropStyle {
 ///
 /// It moves slowly at one constant pace and ignores the mouse and the scroll
 /// on purpose: nothing here should pull the eye away from the text in front.
+/// On a device too slow to keep it smooth it stops and stays as a picture.
 class AnimatedBackground extends StatefulWidget {
   /// Change this one word to switch the look of the whole site.
   static const BackdropStyle style = BackdropStyle.beams;
@@ -44,7 +46,13 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
   @override
   void initState() {
     super.initState();
+    _time.addListener(MotionBudget.onFrame);
+    MotionBudget.light.addListener(_rest);
     _loadShader();
+  }
+
+  void _rest() {
+    if (MotionBudget.light.value) _time.stop();
   }
 
   Future<void> _loadShader() async {
@@ -64,7 +72,7 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Honour the system's "reduce motion" setting with a still backdrop.
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (MediaQuery.disableAnimationsOf(context) || MotionBudget.light.value) {
       _time.stop();
     } else if (!_time.isAnimating) {
       _time.repeat();
@@ -73,6 +81,7 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
 
   @override
   void dispose() {
+    MotionBudget.light.removeListener(_rest);
     _time.dispose();
     _shader?.dispose();
     super.dispose();

@@ -72,11 +72,18 @@ class _ScrollRevealState extends State<ScrollReveal>
     final box = context.findRenderObject();
     if (_revealed || box is! RenderBox || !box.hasSize) return;
 
-    // Starts just before the block enters the window, so a fast scroll never
-    // lands on an empty area.
-    if (box.localToGlobal(Offset.zero).dy > _viewportHeight + 40) return;
+    // Starts before the block enters the window.
+    final top = box.localToGlobal(Offset.zero).dy;
+    if (top > _viewportHeight + 160) return;
     _revealed = true;
-    _controller.forward();
+
+    // A fast scroll can land deep inside a block. Show it at once then, rather
+    // than an empty area that fills in late.
+    if (top < _viewportHeight * 0.6) {
+      _controller.value = 1;
+    } else {
+      _controller.forward();
+    }
   }
 
   @override

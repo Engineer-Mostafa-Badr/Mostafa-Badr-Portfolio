@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
+import 'package:mostafa_badr_portfolio/widgets/common/resting_motion.dart';
 import 'package:mostafa_badr_portfolio/widgets/glass_card.dart';
 import 'package:mostafa_badr_portfolio/widgets/section_header.dart';
 
@@ -75,7 +76,8 @@ class _ExperienceEntry {
     final month = startMonth;
     if (year == null || month == null) return duration;
     final now = DateTime.now();
-    return _tenureLabel((now.year - year) * 12 + (now.month - month));
+    // Counts the first and the current month, the way LinkedIn does.
+    return _tenureLabel((now.year - year) * 12 + (now.month - month) + 1);
   }
 }
 
@@ -87,14 +89,14 @@ L18n _tenureLabel(int totalMonths) {
 
   String arMonths(int n) {
     if (n == 1) return 'شهر';
-    if (n == 2) return 'شهرين';
-    return n <= 10 ? '$n شهور' : '$n شهر';
+    if (n == 2) return 'شهران';
+    return n <= 10 ? '$n أشهر' : '$n شهرًا';
   }
 
   String arYears(int n) {
     if (n == 1) return 'سنة';
-    if (n == 2) return 'سنتين';
-    return n <= 10 ? '$n سنين' : '$n سنة';
+    if (n == 2) return 'سنتان';
+    return n <= 10 ? '$n سنوات' : '$n سنة';
   }
 
   if (years == 0) {
@@ -105,7 +107,7 @@ L18n _tenureLabel(int totalMonths) {
   }
   return L18n(
     '${years == 1 ? '1 yr' : '$years yrs'} ${rem == 1 ? '1 mo' : '$rem mos'}',
-    '${arYears(years)} و ${arMonths(rem)}',
+    '${arYears(years)} و${arMonths(rem)}',
   );
 }
 
@@ -114,50 +116,50 @@ const _experienceEntries = <_ExperienceEntry>[
     position: L18n('Flutter Developer', 'مطور Flutter'),
     company: L18n(
       'Digital Harbor — Golden Odoo Partner',
-      'Digital Harbor — Golden Odoo Partner',
+      'Digital Harbor — الشريك الذهبي لـ Odoo',
     ),
     location: L18n('Riyadh, Saudi Arabia', 'الرياض، السعودية'),
     date: L18n(
       'Apr 2026 – Present · Remote',
       'أبريل 2026 – حتى الآن · عن بُعد',
     ),
-    duration: L18n('6 mos', '6 شهور'),
+    duration: L18n('6 mos', '6 أشهر'),
     startYear: 2026,
     startMonth: 4,
     accent: Color(0xFF22D3EE),
     isCurrent: true,
     description: L18n(
       'Flutter developer in the Odoo Apps team — building production-grade mobile companions to Odoo 18/19 ERP for enterprise clients. Owning mobile-side delivery across high-profile bilingual apps with Clean Architecture, Bloc/Cubit, and tight backend integration over REST + JSON-RPC.',
-      'مطور Flutter في فريق Odoo Apps — بنبني تطبيقات موبايل بمستوى إنتاجي مكمّلة لأنظمة Odoo 18/19 ERP لعملاء enterprise. مسؤول عن تسليم جانب الموبايل في تطبيقات ثنائية اللغة عالية الأهمية مع Clean Architecture و Bloc/Cubit وتكامل قوي مع الباك إند عبر REST + JSON-RPC.',
+      'مطور Flutter في فريق تطبيقات Odoo، أبني تطبيقات موبايل مكمّلة لأنظمة Odoo 18/19 لعملاء من الشركات الكبرى. مسؤول عن تسليم جانب الموبايل في تطبيقات بالعربية والإنجليزية، باستخدام Clean Architecture وBloc/Cubit وتكامل مع الخوادم عبر REST وJSON-RPC.',
     ),
     highlights: [
       L18n(
         'Shipped Al Rajhi Hajj to Apple App Store + Google Play — bilingual Hajj services platform with pilgrim + supervisor roles, integrated with Odoo ERP via REST APIs.',
-        'سلّمت تطبيق الراجحي للحج على Apple App Store + Google Play — منصة حج ثنائية اللغة بدورين للحجاج والمشرفين، متكاملة مع Odoo ERP عبر REST APIs.',
+        'أطلقت تطبيق الراجحي للحج على App Store وGoogle Play — منصة حج بالعربية والإنجليزية بدورين للحجاج والمشرفين، متكاملة مع Odoo ERP عبر REST APIs.',
       ),
       L18n(
         'Built Saqqar mobile — AI agent that operates Odoo via natural language; voice input, share-intent from WhatsApp/Photos/Files, a credentials vault, Business Pulse cards, and inline approvals that also work from Apple Watch.',
-        'بنيت Saqqar Mobile — وكيل AI بيشغّل Odoo بلغة طبيعية؛ إدخال صوتي، و share-intent من واتساب/الصور/الملفات، وخزنة اعتماد، وكروت Business Pulse، وموافقات inline بتشتغل كمان من Apple Watch.',
+        'بنيت تطبيق صقّار — وكيل ذكاء اصطناعي يشغّل Odoo باللغة الطبيعية، مع إدخال صوتي، واستقبال الملفات من واتساب والصور، وخزنة بيانات اعتماد، وبطاقات Business Pulse، وموافقات تعمل أيضًا من Apple Watch.',
       ),
       L18n(
         'Delivered Field Visits — GPS-verified visit management with route capture, an approval workflow with push notifications, an offline action queue, and a manager dashboard.',
-        'سلّمت Field Visits — إدارة زيارات ميدانية موثّقة بالـ GPS مع تسجيل المسار، ودورة اعتماد بإشعارات فورية، وطابور إجراءات أوفلاين، ولوحة للمدير.',
+        'سلّمت تطبيق الزيارات الميدانية — زيارات موثّقة بالموقع مع تسجيل المسار، ودورة اعتماد بإشعارات فورية، وإجراءات تعمل دون إنترنت، ولوحة للمدير.',
       ),
       L18n(
         'Architected the HR employee self-service app — dashboard, location-aware attendance, leave balances and requests, payroll and approvals on Odoo 18 over JSON-RPC; Clean Architecture with Bloc/Cubit.',
-        'صمّمت تطبيق HR للخدمة الذاتية للموظفين — لوحة رئيسية، وحضور بالموقع، وأرصدة وطلبات الإجازات، والرواتب والموافقات على Odoo 18 عبر JSON-RPC؛ Clean Architecture مع Bloc/Cubit.',
+        'صمّمت معمارية تطبيق HR للخدمة الذاتية للموظفين — لوحة رئيسية، وحضور بالموقع، وأرصدة الإجازات وطلباتها، والرواتب والموافقات على Odoo 18 عبر JSON-RPC، باستخدام Clean Architecture وBloc/Cubit.',
       ),
       L18n(
         'Shipped DH Sprints and Sijil IT — Odoo clients that talk straight to the customer server (JSON-RPC / XML-RPC) with no middleware: tasks and timesheets in one, IT asset scanning, handover and audit in the other.',
-        'سلّمت DH Sprints و Sijil IT — تطبيقات بتتصل مباشرة بسيرفر Odoo الخاص بالعميل (JSON-RPC / XML-RPC) من غير middleware: المهام وسجلات الوقت في الأول، ومسح الأصول التقنية وتسليمها وجردها في التاني.',
+        'أطلقت DH Sprints وSijil IT — تطبيقان يتصلان مباشرة بخادم Odoo الخاص بالعميل دون وسيط: الأول للمهام وسجلات الوقت، والثاني لمسح الأصول التقنية وتسليمها وجردها.',
       ),
       L18n(
         'Standardized observability across the team — Sentry crash reporting with environmental noise filtering, dart-defined DSN, R8/ProGuard obfuscation, and auto-uploaded debug symbols.',
-        'وحّدت الـ observability عبر الفريق — Sentry لمتابعة الأخطاء مع فلترة الـ noise البيئي، DSN عبر dart-define، obfuscation بـ R8/ProGuard، ورفع تلقائي لـ debug symbols.',
+        'وحّدت متابعة الأخطاء في الفريق — Sentry مع استبعاد التنبيهات غير المهمة، وحماية الكود بـ R8/ProGuard، ورفع تلقائي لرموز التصحيح مع كل إصدار.',
       ),
       L18n(
         'Strict bilingual delivery — Arabic-first RTL with Cairo typography, full direction flip, and zero leaked strings between locales across every shipped app.',
-        'تسليم ثنائي اللغة بصرامة كاملة — عربي RTL أساسي بخط Cairo، flip كامل للاتجاه، وصفر تسرّب لنصوص بين اللغتين عبر كل تطبيق مشحون.',
+        'جودة كاملة باللغتين — العربية أولًا بخط Cairo وانعكاس كامل للاتجاه، دون اختلاط النصوص بين اللغتين في أي تطبيق أطلقته.',
       ),
     ],
     technologies: [
@@ -172,7 +174,7 @@ const _experienceEntries = <_ExperienceEntry>[
     ],
   ),
   _ExperienceEntry(
-    position: L18n('Mobile App Developer', 'مطور تطبيقات موبايل'),
+    position: L18n('Flutter Developer', 'مطور Flutter'),
     company: L18n(
       'New Touch for Business Solutions',
       'نيو تاتش لحلول الأعمال',
@@ -182,54 +184,54 @@ const _experienceEntries = <_ExperienceEntry>[
       'Jun 2025 – Jan 2026 · Remote',
       'يونيو 2025 – يناير 2026 · عن بُعد',
     ),
-    duration: L18n('8 mos', '8 شهور'),
+    duration: L18n('8 mos', '8 أشهر'),
     accent: Color(0xFFFFD700),
     description: L18n(
       'Contributed to a real estate mobile app (buying, selling, and renting properties) built with Flutter — focusing on multi-role onboarding, financing flows, and real-time updates.',
-      'ساهمت في تطبيق عقاري (بيع وشراء وتأجير عقارات) مبني بـ Flutter — مع التركيز على onboarding متعدد الأدوار ورحلات التمويل والتحديثات الحية.',
+      'ساهمت في تطبيق عقاري (بيع وشراء وتأجير) مبني بـ Flutter، مع التركيز على التسجيل متعدد الأدوار ورحلات التمويل والتحديثات الفورية.',
     ),
     highlights: [
       L18n(
         'Shipped OTP & multi-role onboarding for clients, owners, and agents.',
-        'سلّمت OTP و onboarding متعدد الأدوار للعملاء والملاك والوكلاء.',
+        'سلّمت الدخول برمز OTP والتسجيل متعدد الأدوار للعملاء والملاك والوكلاء.',
       ),
       L18n(
         'Built financing flow with bank selection and role-based dashboards.',
-        'بنيت رحلة تمويل مع اختيار البنك و dashboards حسب الدور.',
+        'بنيت رحلة تمويل مع اختيار البنك ولوحات حسب الدور.',
       ),
       L18n(
         'Wired push notifications and property filtering with minimal performance overhead.',
-        'ربطت الإشعارات الفورية وفلترة العقارات بأقل تكلفة على الأداء.',
+        'أضفت الإشعارات الفورية وتصفية العقارات بأقل تأثير على الأداء.',
       ),
     ],
     technologies: ['Flutter', 'Laravel', 'Firebase'],
   ),
   _ExperienceEntry(
-    position: L18n('Mobile App Developer', 'مطور تطبيقات موبايل'),
+    position: L18n('Flutter Developer', 'مطور Flutter'),
     company: L18n('Green Line Company', 'شركة جرين لاين'),
     location: L18n('Cairo, Egypt', 'القاهرة، مصر'),
     date: L18n(
       'Mar 2024 – May 2025 · Remote',
       'مارس 2024 – مايو 2025 · عن بُعد',
     ),
-    duration: L18n('1 yr 2 mos', 'سنة وشهرين'),
+    duration: L18n('1 yr 3 mos', 'سنة و3 أشهر'),
     accent: Color(0xFF40C4FF),
     description: L18n(
       'Worked across production apps in a fast-paced team: real estate, car maintenance, and e-commerce. Focused on scalable architecture, clean UI, and reliable backend integration.',
-      'اشتغلت على تطبيقات إنتاجية متعددة في فريق سريع الإيقاع: عقارات وصيانة سيارات وتجارة إلكترونية. ركّزت على معمارية قابلة للتوسع و UI نظيف وتكامل باك إند موثوق.',
+      'عملت على عدة تطبيقات في فريق سريع الإيقاع: عقارات وصيانة سيارات وتجارة إلكترونية. ركّزت على معمارية قابلة للتوسع وواجهات نظيفة وتكامل موثوق مع الخوادم.',
     ),
     highlights: [
       L18n(
         'Delivered three customer-facing apps within tight release cycles.',
-        'سلّمت ثلاثة تطبيقات للعملاء ضمن دورات إصدار ضيقة.',
+        'سلّمت ثلاثة تطبيقات للعملاء ضمن مواعيد إصدار ضيقة.',
       ),
       L18n(
         'Crafted reusable onboarding + OTP stacks so new flows could ship in days.',
-        'بنيت مكونات onboarding و OTP قابلة لإعادة الاستخدام عشان الـ flows الجديدة تشحن في أيام.',
+        'بنيت مكونات تسجيل ودخول برمز OTP قابلة لإعادة الاستخدام، لتُطلق المسارات الجديدة في أيام.',
       ),
       L18n(
-        'Improved UI/UX consistency and backend stability across Laravel + Supabase.',
-        'حسّنت اتساق الـ UI/UX واستقرار الباك إند عبر Laravel + Supabase.',
+        'Integrated Stripe and PayMob payments into an e-commerce checkout.',
+        'أضفت الدفع عبر Stripe وPayMob إلى تطبيق تجارة إلكترونية.',
       ),
     ],
     technologies: ['Flutter', 'Laravel', 'Node.js'],
@@ -403,6 +405,10 @@ class _TimelineNode extends StatelessWidget {
     );
 
     if (!pulse) return node;
+    return RestingMotion(still: node, moving: _pulsing(node));
+  }
+
+  Widget _pulsing(Widget node) {
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -580,13 +586,11 @@ class ExperienceCard extends StatelessWidget {
                 ),
                 if (highlights.isNotEmpty) ...[
                   const SizedBox(height: 16),
-                  for (var i = 0; i < highlights.length; i++)
-                    _HighlightLine(
-                      text: highlights[i].t(context),
-                      accent: accent,
-                      isLast: i == highlights.length - 1,
-                      isMobile: isMobile,
-                    ),
+                  _Highlights(
+                    items: highlights,
+                    accent: accent,
+                    isMobile: isMobile,
+                  ),
                 ],
                 if (technologies.isNotEmpty) ...[
                   const SizedBox(height: 14),
@@ -640,6 +644,64 @@ class ExperienceCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The achievements of one role. A phone starts with the first few, since the
+/// full list there runs longer than the screen.
+class _Highlights extends StatefulWidget {
+  final List<L18n> items;
+  final Color accent;
+  final bool isMobile;
+
+  const _Highlights({
+    required this.items,
+    required this.accent,
+    required this.isMobile,
+  });
+
+  @override
+  State<_Highlights> createState() => _HighlightsState();
+}
+
+class _HighlightsState extends State<_Highlights> {
+  static const int _firstFew = 4;
+
+  bool _showAll = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final total = widget.items.length;
+    final folds = widget.isMobile && total > _firstFew;
+    final count = folds && !_showAll ? _firstFew : total;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var i = 0; i < count; i++)
+          _HighlightLine(
+            text: widget.items[i].t(context),
+            accent: widget.accent,
+            isLast: i == count - 1,
+            isMobile: widget.isMobile,
+          ),
+        if (folds)
+          TextButton.icon(
+            onPressed: () => setState(() => _showAll = !_showAll),
+            style: TextButton.styleFrom(foregroundColor: widget.accent),
+            icon: Icon(
+              _showAll ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+              size: 18,
+            ),
+            label: Text(
+              _showAll
+                  ? Tr.k(context, 'projects.showLess')
+                  : Tr.k(context, 'experience.showMore')
+                      .replaceAll('{n}', '${total - _firstFew}'),
+            ),
+          ),
+      ],
     );
   }
 }
@@ -764,6 +826,17 @@ class _CurrentBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const accent = Color(0xFF34D399);
+    final dot = Container(
+      width: 6,
+      height: 6,
+      decoration: const BoxDecoration(
+        color: accent,
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(color: accent, blurRadius: 6),
+        ],
+      ),
+    );
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
@@ -774,19 +847,12 @@ class _CurrentBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 6,
-            height: 6,
-            decoration: const BoxDecoration(
-              color: accent,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(color: accent, blurRadius: 6),
-              ],
-            ),
-          )
-              .animate(onPlay: (c) => c.repeat(reverse: true))
-              .fade(begin: 0.4, end: 1, duration: 900.ms),
+          RestingMotion(
+            still: dot,
+            moving: dot
+                .animate(onPlay: (c) => c.repeat(reverse: true))
+                .fade(begin: 0.4, end: 1, duration: 900.ms),
+          ),
           const SizedBox(width: 5),
           Text(
             isArabic(context) ? 'حالياً' : 'CURRENT',

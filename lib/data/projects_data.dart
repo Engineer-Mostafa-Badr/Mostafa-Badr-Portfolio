@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mostafa_badr_portfolio/models/project_item.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 
-const _live = L18n('Live · iOS & Android', 'منشور · iOS و Android');
+const _live = L18n('Live · iOS & Android', 'منشور · iOS وAndroid');
 
 /// All portfolio projects in display order (top → bottom).
 /// Featured items get a "FEATURED" badge on their cover.
@@ -11,7 +11,7 @@ const List<ProjectItem> projectsData = [
     slug: 'al-rajhi-hajj',
     showcase: [
       'assets/images/haj/2.webp',
-      'assets/images/haj/8.webp',
+      'assets/images/haj/5.webp',
       'assets/images/haj/3.webp',
     ],
     featured: true,
@@ -22,7 +22,7 @@ const List<ProjectItem> projectsData = [
     ),
     shortDescription: L18n(
       'A unified Flutter app for Al Rajhi pilgrims and supervisors — covers the full Hajj journey from application to completion. Integrated with an Odoo ERP backend over REST APIs. Bilingual (Arabic / English) with Hijri & Gregorian calendars. Live on the App Store and Google Play.',
-      'تطبيق Flutter موحّد لحجاج ومشرفي الراجحي — يغطي رحلة الحج كاملةً من التقديم للانتهاء. متكامل مع باك إند Odoo ERP عبر REST APIs. ثنائي اللغة (عربي / إنجليزي) مع تقويم هجري وميلادي. منشور على App Store و Google Play.',
+      'تطبيق Flutter موحّد لحجاج الراجحي ومشرفيه، يغطي رحلة الحج كاملةً من التقديم حتى الانتهاء. متكامل مع نظام Odoo ERP عبر REST APIs. يدعم العربية والإنجليزية والتقويمين الهجري والميلادي. منشور على App Store وGoogle Play.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'RH',
@@ -80,23 +80,23 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'Shipped to both Apple App Store and Google Play.',
-        'منشور على Apple App Store و Google Play.',
+        'منشور على Apple App Store وGoogle Play.',
       ),
       L18n(
         'Two roles in one app — pilgrims (application, services, worship corner) and supervisors (QR/NFC, placement, attendance).',
-        'دورين في تطبيق واحد — الحجاج (التقديم والخدمات وركن العبادات) والمشرفين (QR/NFC والتوزيع والحضور).',
+        'دوران في تطبيق واحد — الحجاج (التقديم والخدمات وركن العبادات) والمشرفون (QR/NFC والتوزيع والحضور).',
       ),
       L18n(
         'Integrated with an Odoo ERP backend over REST APIs — handling applications, pilgrim records, and supervisor workflows.',
-        'متكامل مع باك إند Odoo ERP عبر REST APIs — يتعامل مع طلبات التقديم وسجلات الحجاج ورحلات المشرفين.',
+        'تكامل مع Odoo ERP عبر REST APIs — يتعامل مع طلبات التقديم وسجلات الحجاج ومهام المشرفين.',
       ),
       L18n(
         'Multi-step application with auto-save, skeleton loading, staggered animations, and seamless RTL/LTR experience.',
-        'تقديم متعدد الخطوات مع حفظ تلقائي و skeleton loading وحركات متدرجة ودعم سلس لـ RTL/LTR.',
+        'نموذج تقديم متعدد الخطوات مع حفظ تلقائي، وحركات متدرجة، ودعم سلس للاتجاهين العربي والإنجليزي.',
       ),
       L18n(
         'Full Arabic/English support with both Hijri and Gregorian calendar pickers.',
-        'دعم كامل للعربية والإنجليزية مع تقويم هجري وميلادي.',
+        'دعم كامل للعربية والإنجليزية مع التقويمين الهجري والميلادي.',
       ),
     ],
   ),
@@ -115,7 +115,7 @@ const List<ProjectItem> projectsData = [
     ),
     shortDescription: L18n(
       'The mobile companion to saqqaar.com — an AI agent that operates Odoo ERP systems. Connect your Odoo environments, then ask in plain language, by typing or voice, for reports, diagnostics or changes. The agent works against the live system and every risky change waits for your explicit approval — in the chat or from Apple Watch. Bilingual with full RTL. Live on the App Store and Google Play.',
-      'التطبيق المحمول لـ saqqaar.com — وكيل ذكاء اصطناعي بيشغّل أنظمة Odoo ERP. اربط بيئات Odoo بتاعتك وبعدين اطلب بلغتك العادية، كتابةً أو صوتًا، تقارير أو تشخيصًا أو تعديلات. الوكيل بيشتغل على النظام الحي وأي تغيير حساس بيستنى موافقتك الصريحة — في الشات أو من Apple Watch. ثنائي اللغة مع RTL كامل. منشور على App Store و Google Play.',
+      'التطبيق المحمول لـ saqqaar.com، وهو وكيل ذكاء اصطناعي يشغّل أنظمة Odoo ERP. اربط بيئات Odoo الخاصة بك، ثم اطلب بلغتك العادية، كتابةً أو صوتًا، تقارير أو تشخيصًا أو تعديلات. يعمل الوكيل على النظام الفعلي، وكل تغيير حساس ينتظر موافقتك الصريحة، من المحادثة أو من Apple Watch. يدعم العربية والإنجليزية بالكامل. منشور على App Store وGoogle Play.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'SQ',
@@ -127,7 +127,7 @@ const List<ProjectItem> projectsData = [
       features: [
         ProjectFeature(
           icon: Icons.smart_toy_outlined,
-          label: L18n('AI Agent', 'وكيل AI'),
+          label: L18n('AI Agent', 'وكيل ذكي'),
         ),
         ProjectFeature(
           icon: Icons.verified_user_outlined,
@@ -190,23 +190,23 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'AI agent on a live ERP — plain-language requests (text or voice) run against the real Odoo system, and every risky change goes through an approval gate, inline in chat or from Apple Watch.',
-        'وكيل AI على ERP حي — طلبات بلغة عادية (نص أو صوت) بتتنفذ على نظام Odoo الحقيقي، وكل تغيير حساس بيعدّي على بوابة موافقة، داخل الشات أو من Apple Watch.',
+        'وكيل ذكاء اصطناعي على نظام ERP فعلي — تُنفَّذ الطلبات المكتوبة أو الصوتية على نظام Odoo الحقيقي، وكل تغيير حساس يمر بموافقة من المحادثة أو من Apple Watch.',
       ),
       L18n(
         'Business Pulse dashboard cards for seven domains — accounting, finance, HR, inventory, purchasing, manufacturing and quality — each with one-tap requests to the agent.',
-        'كروت Business Pulse لسبعة مجالات — محاسبة، مالية، موارد بشرية، مخزون، مشتريات، تصنيع وجودة — وفي كل كارت أزرار بتبعت طلب للوكيل بضغطة.',
+        'بطاقات Business Pulse لسبعة مجالات — المحاسبة والمالية والموارد البشرية والمخزون والمشتريات والتصنيع والجودة، وفي كل بطاقة أزرار ترسل الطلب إلى الوكيل بضغطة واحدة.',
       ),
       L18n(
         'Deep native integration — Share Extension and share-to-app from WhatsApp and Photos, an Apple Watch app with Complication, Universal / App Links, and FCM notifications with separate channels.',
-        'تكامل native عميق — Share Extension واستقبال الملفات من واتساب والصور، تطبيق Apple Watch مع Complication، Universal / App Links، وإشعارات FCM بقنوات منفصلة.',
+        'تكامل عميق مع نظام الهاتف — استقبال الملفات من واتساب والصور، وتطبيق لساعة Apple Watch، وروابط تفتح التطبيق مباشرة، وإشعارات FCM بقنوات منفصلة.',
       ),
       L18n(
         'Schema-driven credentials vault for projects and Odoo environments with Test Connection, plus biometric lock and tokens kept in Keychain / Keystore.',
-        'خزنة اعتماد schema-driven للمشاريع وبيئات Odoo مع Test Connection، وقفل بيومتري و tokens محفوظة في Keychain / Keystore.',
+        'خزنة بيانات اعتماد للمشاريع وبيئات Odoo — مع اختبار الاتصال، وقفل بالبصمة، ورموز دخول محفوظة في Keychain وKeystore.',
       ),
       L18n(
         'Fully bilingual (Arabic RTL / English) with dark and light themes, voice-to-text in both languages, and Sentry crash reporting without personal data.',
-        'ثنائي اللغة بالكامل (عربي RTL / إنجليزي) مع ثيم داكن وفاتح، وتحويل صوت لنص بالاتنين، ومتابعة أخطاء Sentry بدون بيانات شخصية.',
+        'العربية والإنجليزية بالكامل — مع مظهر داكن وفاتح، وتحويل الصوت إلى نص باللغتين، ومتابعة الأخطاء عبر Sentry دون بيانات شخصية.',
       ),
     ],
   ),
@@ -225,7 +225,7 @@ const List<ProjectItem> projectsData = [
     ),
     shortDescription: L18n(
       'A Windows box-office system for cinemas, delivered to a real client. The cashier picks a show, taps seats on a live hall map and prints the ticket in seconds, all without internet. An online edition receives website bookings live over WebSockets.',
-      'نظام ويندوز لشباك تذاكر السينما، متسلّم لعميل حقيقي. الموظف بيختار العرض، ويحدد الكراسي على خريطة القاعة، ويطبع التذكرة في ثواني، وكل ده من غير إنترنت. والنسخة الأونلاين بتستقبل حجوزات الموقع لحظيًا عبر WebSockets.',
+      'نظام ويندوز لشباك تذاكر السينما، سُلّم لعميل حقيقي. يختار الموظف العرض، ويحدد المقاعد على خريطة القاعة، ويطبع التذكرة في ثوانٍ، وكل ذلك دون إنترنت. أما النسخة المتصلة فتستقبل حجوزات الموقع لحظيًا عبر WebSockets.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'SH',
@@ -234,7 +234,7 @@ const List<ProjectItem> projectsData = [
       features: [
         ProjectFeature(
           icon: Icons.event_seat_outlined,
-          label: L18n('Seat Map', 'خريطة الكراسي'),
+          label: L18n('Seat Map', 'خريطة المقاعد'),
         ),
         ProjectFeature(
           icon: Icons.print_outlined,
@@ -266,24 +266,24 @@ const List<ProjectItem> projectsData = [
       'Win32 / FFI',
       'PDF & Excel',
     ],
-    statusLabel: L18n('Delivered to client · Windows', 'متسلّم لعميل · Windows'),
+    statusLabel: L18n('Delivered to client · Windows', 'سُلّم لعميل · Windows'),
     statusColor: Color(0xFFFBBF24),
     impactHighlights: [
       L18n(
         'Complete box-office flow — live seat map, temporary holds, cash or card, ticket printing, cancellation and reprint.',
-        'دورة شباك كاملة — خريطة كراسي حية، وحجز مؤقت، وكاش أو بطاقة، وطباعة التذكرة، وإلغاء وإعادة طباعة.',
+        'دورة شباك كاملة — خريطة مقاعد حية، وحجز مؤقت، ودفع نقدي أو بالبطاقة، وطباعة التذكرة وإلغاؤها وإعادة طباعتها.',
       ),
       L18n(
         'Runs on Windows 7 and later, on the computers the cinema already owns.',
-        'شغال على Windows 7 والأحدث، على الأجهزة الموجودة عند السينما أصلًا.',
+        'يعمل على Windows 7 والأحدث، وعلى الأجهزة الموجودة لدى السينما أصلًا.',
       ),
       L18n(
         'Shift closing with cash count, tax breakdown and reports by hall and film, exported to Excel and PDF.',
-        'إقفال وردية بجرد النقدية، وتفصيل الضرائب، وتقارير بالقاعة والفيلم، مع تصدير Excel و PDF.',
+        'إقفال الوردية بجرد النقدية وتفصيل الضرائب، وتقارير حسب القاعة والفيلم، مع تصدير Excel وPDF.',
       ),
       L18n(
         'Online edition with a self-healing WebSocket connection, so a dropped network never loses a booking.',
-        'نسخة أونلاين باتصال WebSocket بيرجع لوحده، فانقطاع الشبكة ما بيضيّعش أي حجز.',
+        'نسخة متصلة عبر WebSocket تعيد الاتصال تلقائيًا، فلا يضيع أي حجز عند انقطاع الشبكة.',
       ),
     ],
   ),
@@ -296,7 +296,7 @@ const List<ProjectItem> projectsData = [
     ),
     shortDescription: L18n(
       'A bilingual (Arabic-first, RTL) employee self-service app for companies running Odoo. Employees see their day at a glance, check in and out with location, review attendance and weekly hours, check leave balances and submit requests, handle approvals, and reach payroll, calendar, public holidays, colleagues, directory, documents and expenses from one place. Managers and HR still review requests inside Odoo. Live on the App Store and Google Play.',
-      'تطبيق خدمة ذاتية للموظفين ثنائي اللغة (عربي أولًا، RTL) للشركات اللي بتستخدم Odoo. الموظف بيشوف يومه من الشاشة الرئيسية، ويسجّل حضوره وانصرافه بالموقع، ويراجع الحضور وساعات الأسبوع، ويشوف أرصدة إجازاته ويقدّم طلباته، ويتعامل مع الموافقات، ويوصل للرواتب والتقويم والإجازات الرسمية والزملاء والدليل والمستندات والمصروفات من مكان واحد. المديرون والموارد البشرية بيراجعوا الطلبات من داخل Odoo. منشور على App Store و Google Play.',
+      'تطبيق خدمة ذاتية للموظفين في الشركات التي تستخدم Odoo، بالعربية أولًا ثم الإنجليزية. يرى الموظف يومه من الشاشة الرئيسية، ويسجّل حضوره وانصرافه بالموقع، ويراجع ساعات الأسبوع وأرصدة الإجازات، ويقدّم طلباته ويتابع الموافقات، ويصل إلى الرواتب والتقويم والعطلات الرسمية ودليل الزملاء والمستندات والمصروفات من مكان واحد. ويراجع المديرون والموارد البشرية الطلبات من داخل Odoo. منشور على App Store وGoogle Play.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'HR',
@@ -359,23 +359,23 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'Real Odoo 18 integration — one JSON-RPC layer over Dio with a session-cookie interceptor and error mapping; the employee identity is decided by the server from the session.',
-        'تكامل حقيقي مع Odoo 18 — طبقة JSON-RPC موحّدة فوق Dio مع session-cookie interceptor و error mapping؛ وهوية الموظف بيحددها السيرفر من الجلسة.',
+        'تكامل فعلي مع Odoo 18 — طبقة JSON-RPC موحّدة فوق Dio تدير الجلسة وتترجم الأخطاء، ويحدد الخادم هوية الموظف من الجلسة نفسها.',
       ),
       L18n(
         'Employee self-service in one app — Dashboard, location-aware Attendance with weekly hours, Leave balances and requests, Payroll, Approvals, Calendar, Public holidays, Colleagues, Directory, Documents and Expenses.',
-        'خدمة ذاتية للموظف في تطبيق واحد — الرئيسية، حضور بالموقع مع ساعات الأسبوع، أرصدة وطلبات الإجازات، الرواتب، الموافقات، التقويم، الإجازات الرسمية، الزملاء، الدليل، المستندات، والمصروفات.',
+        'خدمة ذاتية كاملة في تطبيق واحد — الحضور بالموقع وساعات الأسبوع، وأرصدة الإجازات وطلباتها، والرواتب والموافقات والتقويم والعطلات الرسمية ودليل الزملاء والمستندات والمصروفات.',
       ),
       L18n(
         'Dynamic approval forms — fields (amount, dates, location, quantity, reference) are driven by flags on each Odoo category, validated locally and again before submit.',
-        'نماذج موافقات ديناميكية — الحقول (مبلغ، تواريخ، موقع، كمية، مرجع) بتتحدد من أعلام كل فئة في Odoo، مع تحقق محلي وإعادة تحقق قبل الإرسال.',
+        'نماذج موافقات ديناميكية — تتحدد الحقول (المبلغ والتواريخ والموقع والكمية والمرجع) من إعدادات كل فئة في Odoo، مع تحقق محلي وآخر قبل الإرسال.',
       ),
       L18n(
         'Bilingual with full RTL / LTR flip, Cairo typography and complete light and dark Material 3 themes.',
-        'ثنائي اللغة مع flip كامل لـ RTL / LTR، خط Cairo، وثيمين فاتح وداكن بـ Material 3 كاملين.',
+        'العربية والإنجليزية مع انعكاس كامل للاتجاه، وخط Cairo، ومظهران فاتح وداكن وفق Material 3.',
       ),
       L18n(
         'Secure by design — session stored in secure storage, HTTPS-only origin, and Sentry crash reporting enabled only when a DSN is supplied at build time.',
-        'آمن من التصميم — الجلسة في secure storage، origin بـ HTTPS فقط، ومتابعة أخطاء Sentry بتشتغل بس لو الـ DSN اتحدد وقت البناء.',
+        'آمن من التصميم — الجلسة في تخزين آمن، واتصال عبر HTTPS فقط، ولا تعمل متابعة الأخطاء عبر Sentry إلا إذا فُعّلت وقت البناء.',
       ),
     ],
   ),
@@ -394,7 +394,7 @@ const List<ProjectItem> projectsData = [
     ),
     shortDescription: L18n(
       'A work tool for sales reps and technicians who visit customers, and for the managers who review those visits. Each visit starts and ends with a GPS-stamped check-in measured against the customer location, and the route is recorded on the map. Visits go through an approval workflow with push notifications, and offline actions are queued and sent when the connection returns. Connects to the company own Odoo server. Bilingual with full RTL.',
-      'أداة عمل للمندوبين والفنيين اللي بيزوروا العملاء، وللمديرين اللي بيراجعوا الزيارات دي. كل زيارة بتبدأ وتنتهي بتسجيل موقع GPS بيتقارن بموقع العميل، ومسار الزيارة بيتسجّل ويتعرض على الخريطة. الزيارات بتعدي على دورة اعتماد مع إشعارات فورية، والإجراءات اللي بتحصل بدون إنترنت بتتخزن وتتبعت تلقائيًا لما الاتصال يرجع. بيتصل بسيرفر Odoo الخاص بالشركة. ثنائي اللغة مع RTL كامل.',
+      'أداة عمل للمندوبين والفنيين الذين يزورون العملاء، وللمديرين الذين يراجعون تلك الزيارات. تبدأ كل زيارة وتنتهي بتسجيل موقع GPS يُقارَن بموقع العميل، ويُسجَّل مسارها ويُعرض على الخريطة. تمر الزيارات بدورة اعتماد مع إشعارات فورية، وتُحفظ الإجراءات التي تتم دون إنترنت وتُرسل تلقائيًا عند عودة الاتصال. يتصل بخادم Odoo الخاص بالشركة، ويدعم العربية والإنجليزية بالكامل.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'FV',
@@ -418,7 +418,7 @@ const List<ProjectItem> projectsData = [
         ),
         ProjectFeature(
           icon: Icons.cloud_off_outlined,
-          label: L18n('Offline Queue', 'طابور Offline'),
+          label: L18n('Offline Queue', 'عمل دون اتصال'),
         ),
         ProjectFeature(
           icon: Icons.insights_outlined,
@@ -459,23 +459,23 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'GPS verification and route capture — each visit is checked against the customer location, and the route is recorded only during an active visit with explicit user consent, using a native Android foreground service and iOS background location.',
-        'توثيق بالـ GPS وتسجيل المسار — كل زيارة بتتقارن بموقع العميل، والمسار بيتسجّل أثناء الزيارة بس وبموافقة المستخدم الصريحة، عبر foreground service على Android و background location على iOS.',
+        'توثيق بالموقع وتسجيل للمسار — تُقارَن كل زيارة بموقع العميل، ولا يُسجَّل المسار إلا أثناء الزيارة وبموافقة المستخدم الصريحة، على Android وiOS.',
       ),
       L18n(
         'Visit approval workflow — submit, approve, reject, reschedule or cancel, with participant approvals and FCM push notifications that deep-link straight to the visit.',
-        'دورة اعتماد للزيارات — تقديم واعتماد ورفض وإعادة جدولة وإلغاء، مع موافقات المشاركين وإشعارات FCM بتفتح الزيارة مباشرة.',
+        'دورة اعتماد للزيارات — تقديم واعتماد ورفض وإعادة جدولة وإلغاء، مع موافقات المشاركين وإشعارات تفتح الزيارة مباشرة.',
       ),
       L18n(
         'Offline-first actions — start and end actions taken without a connection are stored on the device and replayed automatically; GPS points are uploaded in batches.',
-        'إجراءات تشتغل أوفلاين — إجراءات البدء والإنهاء بدون إنترنت بتتخزن على الجهاز وتتبعت تلقائيًا، ونقاط الـ GPS بتترفع على دفعات.',
+        'إجراءات تعمل دون إنترنت — يُحفظ بدء الزيارة وإنهاؤها على الجهاز ويُرسلان تلقائيًا، وتُرفع نقاط الموقع على دفعات.',
       ),
       L18n(
         'Manager tools — dashboard with KPIs and a live map of running visits, weekly chart, on-time leaderboard, a review queue and customer map with one-tap call, email and directions.',
-        'أدوات المدير — لوحة بمؤشرات أداء وخريطة للزيارات الجارية، رسم أسبوعي، ترتيب بالالتزام، طابور مراجعة، وخريطة عملاء باتصال وإيميل واتجاهات بضغطة.',
+        'أدوات المدير — لوحة مؤشرات أداء، وخريطة للزيارات الجارية، ورسم أسبوعي، وترتيب حسب الالتزام، وقائمة مراجعة، وخريطة عملاء للاتصال والمراسلة والاتجاهات بضغطة واحدة.',
       ),
       L18n(
         'Per-company Odoo server set at runtime on a setup screen, role-aware UI for employees and managers, and bilingual RTL / LTR with Light, Dark and System themes.',
-        'سيرفر Odoo لكل شركة بيتحدد وقت التشغيل من شاشة إعداد، وواجهة حسب الدور (موظف / مدير)، وثنائي اللغة RTL / LTR مع ثيم فاتح وداكن وتلقائي.',
+        'خادم Odoo مستقل لكل شركة — يُحدَّد من شاشة إعداد، مع واجهة حسب الدور (موظف أو مدير)، ودعم العربية والإنجليزية، ومظهر فاتح وداكن وتلقائي.',
       ),
     ],
   ),
@@ -488,7 +488,7 @@ const List<ProjectItem> projectsData = [
     ),
     shortDescription: L18n(
       'A bilingual (Arabic / English) mobile companion for teams that run their work on Odoo. It connects directly to your own Odoo server over JSON-RPC — no intermediate backend. Manage projects, tasks, timesheets and discussions from your phone, with a Kanban board, calendar, timeline, reports and global search. Live on the App Store and Google Play.',
-      'تطبيق موبايل ثنائي اللغة (عربي / إنجليزي) للفرق اللي بتدير شغلها على أودو. بيتصل مباشرة بسيرفر أودو الخاص بالشركة عبر JSON-RPC من غير باك إند وسيط. إدارة المشاريع والمهام وسجلات الوقت والنقاشات من الموبايل، مع لوحة Kanban وتقويم وجدول زمني وتقارير وبحث شامل. منشور على App Store و Google Play.',
+      'تطبيق موبايل بالعربية والإنجليزية للفرق التي تدير عملها على Odoo. يتصل مباشرة بخادم Odoo الخاص بالشركة عبر JSON-RPC دون خادم وسيط. يتيح إدارة المشاريع والمهام وسجلات الوقت والنقاشات من الهاتف، مع لوحة كانبان وتقويم وجدول زمني وتقارير وبحث شامل. منشور على App Store وGoogle Play.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'DH',
@@ -551,19 +551,19 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'Direct Odoo integration with no intermediate backend — works with any Odoo server by entering its URL, with automatic database discovery and nothing hard-coded.',
-        'تكامل مباشر مع Odoo بدون باك إند وسيط — بيشتغل مع أي سيرفر بإدخال الـ URL، مع اكتشاف تلقائي للـ database ومن غير قيم مكتوبة في الكود.',
+        'تكامل مباشر مع Odoo دون خادم وسيط — يعمل مع أي خادم بإدخال عنوانه، ويكتشف قاعدة البيانات تلقائيًا دون قيم مكتوبة في الكود.',
       ),
       L18n(
         'Full task workflow — Kanban with drag-and-drop between stages, My Tasks with swipe actions, task workspace (details, time, discussion), subtasks and attachments.',
-        'دورة عمل كاملة للمهام — Kanban بسحب المهام بين المراحل، مهامي مع swipe actions، تفاصيل المهمة (التفاصيل والوقت والنقاش)، مهام فرعية ومرفقات.',
+        'دورة عمل كاملة للمهام — لوحة كانبان بسحب المهام بين المراحل، وقائمة مهامي بإجراءات سريعة، وتفاصيل المهمة ووقتها ونقاشها، ومهام فرعية ومرفقات.',
       ),
       L18n(
         'Fully bilingual (Arabic RTL / English) with light and dark themes, plus calendar, timeline, reports powered by Odoo read_group, and global search.',
-        'ثنائي اللغة بالكامل (عربي RTL / إنجليزي) مع وضع فاتح وداكن، بالإضافة للتقويم والجدول الزمني وتقارير بـ read_group من Odoo وبحث شامل.',
+        'العربية والإنجليزية بالكامل مع وضع فاتح وداكن، إضافة إلى التقويم والجدول الزمني والتقارير المجمّعة من Odoo والبحث الشامل.',
       ),
       L18n(
         'Security & reliability — biometric lock, session in secure storage, read cache with a connectivity banner, and privacy-first Sentry error monitoring.',
-        'أمان واعتمادية — قفل بالبصمة، الجلسة في secure storage، كاش للقراءة مع شريط حالة الاتصال، ومتابعة أخطاء Sentry بدون إرسال بيانات تعريفية.',
+        'أمان واعتمادية — قفل بالبصمة، وجلسة في تخزين آمن، ونسخة محلية للقراءة مع شريط لحالة الاتصال، ومتابعة أخطاء عبر Sentry دون بيانات تعريفية.',
       ),
     ],
   ),
@@ -576,14 +576,14 @@ const List<ProjectItem> projectsData = [
     ),
     shortDescription: L18n(
       'A bilingual (Arabic / English) mobile app for managing company IT assets — laptops, monitors, phones and more. It talks directly to the company Odoo instance over XML-RPC, so the team works on the records they already use, with no extra server or second database. Scan, assign, hand over, audit and track devices, and follow maintenance requests. Live on the App Store and Google Play.',
-      'تطبيق موبايل ثنائي اللغة (عربي / إنجليزي) لإدارة الأصول التقنية في الشركات — لابتوبات وشاشات وموبايلات وغيرها. بيتوصّل مباشرة بنظام Odoo الخاص بالشركة عبر XML-RPC، فالفريق بيشتغل على نفس السجلات اللي بيستخدمها من غير سيرفر إضافي أو قاعدة بيانات تانية. مسح الأجهزة وتسليمها واستلامها وجردها ومتابعة طلبات الصيانة. منشور على App Store و Google Play.',
+      'تطبيق موبايل بالعربية والإنجليزية لإدارة الأصول التقنية في الشركات، من حواسيب وشاشات وهواتف وغيرها. يتصل مباشرة بنظام Odoo الخاص بالشركة عبر XML-RPC، فيعمل الفريق على السجلات نفسها دون خادم إضافي أو قاعدة بيانات ثانية. يتيح مسح الأجهزة وتسليمها واستلامها وجردها ومتابعة طلبات الصيانة. منشور على App Store وGoogle Play.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'SJ',
       appName: L18n('Sijil IT', 'سِجل IT'),
       subtitle: L18n(
         'IT assets in your pocket, live from Odoo.',
-        'أصول الـ IT في جيبك، مباشرة من Odoo.',
+        'أصولك التقنية في جيبك، مباشرة من Odoo.',
       ),
       features: [
         ProjectFeature(
@@ -639,29 +639,28 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'Direct Odoo integration with no addon or middleware — standard models over XML-RPC, adapting at runtime to Odoo 17, 18 and 19 and hiding features whose Odoo apps are not installed.',
-        'تكامل مباشر مع Odoo بدون addon أو middleware — models قياسية عبر XML-RPC، ويتكيّف وقت التشغيل مع Odoo 17 و18 و19 ويخفي الميزات اللي تطبيقاتها غير مثبتة.',
+        'تكامل مباشر مع Odoo دون إضافات أو وسيط — نماذج قياسية عبر XML-RPC، ويتكيّف مع Odoo 17 و18 و19 ويخفي المزايا التي لم تُثبَّت تطبيقاتها.',
       ),
       L18n(
         'Complete asset lifecycle — QR / barcode scanning, create and search (including voice), handover and return with an on-screen signature, field audits, maintenance requests with photos, and PDF / CSV export.',
-        'دورة حياة كاملة للأصل — مسح QR / باركود، إنشاء وبحث (بما فيه البحث الصوتي)، تسليم واستلام بتوقيع إلكتروني، جرد ميداني، طلبات صيانة بالصور، وتصدير PDF / CSV.',
+        'دورة حياة كاملة للأصل — مسح QR والباركود، وإنشاء وبحث (ومنه البحث الصوتي)، وتسليم واستلام بتوقيع إلكتروني، وجرد ميداني، وطلبات صيانة بالصور، وتصدير PDF وCSV.',
       ),
       L18n(
         'Offline-first handover — local cache plus an ordered write queue for assign, return and status changes, syncing automatically when the connection returns.',
-        'تسليم يشتغل أوفلاين — كاش محلي وطابور كتابة مرتّب لعمليات التسليم والاستلام وتغيير الحالة، ويتزامن تلقائيًا لما الاتصال يرجع.',
+        'تسليم يعمل دون إنترنت — نسخة محلية وقائمة انتظار مرتّبة لعمليات التسليم والاستلام وتغيير الحالة، تتزامن تلقائيًا عند عودة الاتصال.',
       ),
       L18n(
         'Fully bilingual (Arabic RTL / English) with light and dark themes and phone and tablet layouts, plus Clean Architecture with Cubit view-models.',
-        'ثنائي اللغة بالكامل (عربي RTL / إنجليزي) مع وضع فاتح وداكن وتخطيطات للموبايل والتابلت، مع Clean Architecture و Cubit كـ view-models.',
+        'العربية والإنجليزية بالكامل مع وضع فاتح وداكن وتصميم للهاتف والجهاز اللوحي، وبنية Clean Architecture مع Cubit.',
       ),
       L18n(
         'Security first — credentials in Keychain / encrypted storage, biometric or device-PIN lock, sanitized logs, and HTTPS by default.',
-        'الأمان أولًا — الاعتمادات في Keychain / تخزين مشفّر، قفل بالبصمة أو PIN الجهاز، تنقية الـ logs، و HTTPS افتراضيًا.',
+        'الأمان أولًا — بيانات الاعتماد في Keychain أو تخزين مشفّر، وقفل بالبصمة أو رمز الجهاز، وسجلات منقّاة من البيانات الحساسة، واتصال HTTPS افتراضيًا.',
       ),
     ],
   ),
   ProjectItem(
     slug: 'rack-design',
-    screenStyle: ScreenStyle.poster,
     categories: [ProjectCategory.ar],
     title: L18n(
       'Rack Design — AR Preview for Datacenter Designs',
@@ -669,14 +668,14 @@ const List<ProjectItem> projectsData = [
     ),
     shortDescription: L18n(
       'A companion app for RD (Rack Designer), Digital Harbor datacenter design tool. Open a layout in RD, choose Preview in AR, and scan the QR code — the 3D model (GLB) is downloaded and placed on the real floor at true 1:1 size, so engineers and clients can walk around a rack or container before it is built. Short on floor space? Show it at a reduced preview scale. Phones without AR get an interactive 3D viewer. No account needed. Bilingual with full RTL. Live on the App Store and Google Play.',
-      'تطبيق مرافق لأداة RD (Rack Designer) من Digital Harbor لتصميم مراكز البيانات. افتح تصميمك في RD واختار المعاينة بالواقع المعزز وامسح رمز QR — الموديل ثلاثي الأبعاد (GLB) بيتنزّل ويتحط على أرض الغرفة الحقيقية بحجمه الفعلي 1:1، فالمهندس أو العميل يقدر يلف حوالين الراك أو الحاوية قبل تنفيذها. المساحة صغيرة؟ اعرضه بمقياس معاينة مصغّر. والهواتف اللي مش بتدعم AR بتفتح التصميم في عارض 3D تفاعلي. من غير حساب. ثنائي اللغة مع RTL كامل. منشور على App Store و Google Play.',
+      'تطبيق مرافق لأداة RD (Rack Designer) من Digital Harbor لتصميم مراكز البيانات. افتح تصميمك في RD واختر المعاينة بالواقع المعزز وامسح رمز QR، فيظهر النموذج ثلاثي الأبعاد على أرض الغرفة الحقيقية بحجمه الفعلي 1:1، ويستطيع المهندس أو العميل أن يدور حول الخزانة أو الحاوية قبل تنفيذها. وللمساحات الصغيرة مقاييس معاينة مصغّرة، وللهواتف التي لا تدعم AR عارض ثلاثي الأبعاد تفاعلي. دون حساب، وبالعربية والإنجليزية. منشور على App Store وGoogle Play.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'RD',
       appName: L18n('Rack Design', 'Rack Design'),
       subtitle: L18n(
         'Your datacenter design, standing on the floor in AR.',
-        'تصميم مركز البيانات واقفًا أمامك بالواقع المعزز.',
+        'تصميم مركز البيانات أمامك بالواقع المعزز.',
       ),
       features: [
         ProjectFeature(
@@ -709,11 +708,11 @@ const List<ProjectItem> projectsData = [
       coverImage: 'assets/images/rack/cover.webp',
     ),
     images: [
-      'assets/images/rack/image.webp',
-      'assets/images/rack/rack.webp',
-      'assets/images/rack/rack2.webp',
-      'assets/images/rack/unnamed.webp',
-      'assets/images/rack/04_scale.webp',
+      'assets/images/rack/true_size.webp',
+      'assets/images/rack/scan.webp',
+      'assets/images/rack/place.webp',
+      'assets/images/rack/size.webp',
+      'assets/images/rack/scales.webp',
     ],
     apkUrl:
         'https://play.google.com/store/apps/details?id=com.Digitalharbor.Design',
@@ -732,23 +731,23 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'True-scale AR — the rack or container is placed on a detected floor plane at 1:1 size, with six preview scales for tight rooms. The scale is applied to the GLB geometry itself, because the AR plugin applies it inconsistently across platforms.',
-        'AR بالحجم الحقيقي — الراك أو الحاوية بتتحط على الأرض المكتشفة بحجم 1:1، مع ست مقاييس معاينة للغرف الضيقة. المقياس بيتطبّق على هندسة ملف GLB نفسها، لأن الـ plugin بيطبّقه بشكل غير متسق بين المنصتين.',
+        'واقع معزز بالحجم الحقيقي — توضع الخزانة أو الحاوية على الأرض المكتشفة بحجم 1:1، مع ستة مقاييس معاينة للغرف الضيقة. يُطبَّق المقياس على هندسة ملف GLB نفسه، لأن الإضافة البرمجية تطبّقه بشكل غير متسق بين المنصتين.',
       ),
       L18n(
         'Graceful degradation — when a device does not support ARCore, or it cannot be installed, the app switches to an interactive 3D viewer with drag and pinch instead of an error screen.',
-        'تراجع سلس — لو الجهاز مش بيدعم ARCore أو تعذّر تثبيته، التطبيق بيتحول لعارض 3D تفاعلي بالسحب والتكبير بدل شاشة خطأ.',
+        'بديل سلس — إذا كان الجهاز لا يدعم ARCore أو تعذّر تثبيته، ينتقل التطبيق إلى عارض ثلاثي الأبعاد بالسحب والتكبير بدل شاشة خطأ.',
       ),
       L18n(
         'Frictionless entry — scan the QR code or paste a link, with App Links / Universal Links, no account and no sign-up; the model is validated as a complete GLB before it is shown.',
-        'دخول من غير تعقيد — مسح QR أو لصق الرابط، مع App Links / Universal Links، ومن غير حساب أو تسجيل؛ وبيتم التحقق إن ملف GLB كامل قبل عرضه.',
+        'دخول بلا تعقيد — مسح QR أو لصق الرابط، دون حساب أو تسجيل، مع التحقق من اكتمال ملف GLB قبل عرضه.',
       ),
       L18n(
         'Structured error handling — around 17 translated failure types, each with a title, a cause, a fix step and a support code tied to Sentry events.',
-        'معالجة أخطاء منظّمة — حوالي 17 نوع خطأ مترجم، لكل نوع عنوان وسبب وخطوة حل وكود دعم مربوط بأحداث Sentry.',
+        'معالجة منظّمة للأخطاء — نحو 17 نوعًا من الأخطاء المترجمة، لكل منها عنوان وسبب وخطوة حل ورمز دعم مرتبط بأحداث Sentry.',
       ),
       L18n(
         'Fully bilingual (Arabic RTL / English) with light and dark themes, and widget tests that render every screen at four sizes in both languages.',
-        'ثنائي اللغة بالكامل (عربي RTL / إنجليزي) مع وضع فاتح وداكن، واختبارات widgets بتعرض كل الشاشات بأربعة أحجام وباللغتين.',
+        'العربية والإنجليزية بالكامل مع وضع فاتح وداكن، واختبارات تعرض كل الشاشات بأربعة أحجام وباللغتين.',
       ),
     ],
   ),
@@ -761,7 +760,7 @@ const List<ProjectItem> projectsData = [
     ),
     shortDescription: L18n(
       'The field-sales app of a Saudi concrete company. A sales rep manages customers, follows the pipeline, sends quotations and books concrete deliveries from the phone. It keeps working offline and syncs with Odoo when the connection returns.',
-      'تطبيق المبيعات الميدانية لشركة خرسانة سعودية. المندوب بيدير العملاء، ويتابع الفرص، ويبعت عروض الأسعار، ويحجز صبّات الخرسانة من الموبايل. بيشتغل أوفلاين وبيتزامن مع Odoo أول ما الاتصال يرجع.',
+      'تطبيق المبيعات الميدانية لشركة خرسانة سعودية. يدير المندوب عملاءه، ويتابع الفرص، ويرسل عروض الأسعار، ويحجز صبّات الخرسانة من هاتفه. يعمل دون إنترنت ويتزامن مع Odoo فور عودة الاتصال.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'MN',
@@ -802,24 +801,24 @@ const List<ProjectItem> projectsData = [
       'flutter_map',
       'Sentry',
     ],
-    statusLabel: L18n('Client project · iOS & Android', 'مشروع عميل · iOS و Android'),
+    statusLabel: L18n('Client project · iOS & Android', 'مشروع عميل · iOS وAndroid'),
     statusColor: Color(0xFFFBBF24),
     impactHighlights: [
       L18n(
         'Offline-first — every screen reads from an encrypted local database, and changes sync with Odoo in the background.',
-        'أوفلاين أولًا — كل الشاشات بتقرا من قاعدة بيانات محلية مشفّرة، والتعديلات بتتزامن مع Odoo في الخلفية.',
+        'يعمل دون إنترنت أولًا — تقرأ كل الشاشات من قاعدة بيانات محلية مشفّرة، وتتزامن التعديلات مع Odoo في الخلفية.',
       ),
       L18n(
         'The whole sales day in one place — overdue activities, open opportunities, quotations with PDF, and upcoming pours.',
-        'يوم المبيعات كله في مكان واحد — الأنشطة المتأخرة، والفرص المفتوحة، وعروض أسعار PDF، والصبّات القادمة.',
+        'يوم المبيعات كله في مكان واحد — الأنشطة المتأخرة، والفرص المفتوحة، وعروض الأسعار بصيغة PDF، والصبّات القادمة.',
       ),
       L18n(
         'More than 2,500 automated tests run on every change before a release is built.',
-        'أكتر من 2,500 اختبار آلي بيشتغلوا مع كل تعديل قبل بناء أي إصدار.',
+        'أكثر من 2,500 اختبار آلي تعمل مع كل تعديل قبل بناء أي إصدار.',
       ),
       L18n(
         'Arabic and English with full RTL, biometric lock and dark mode.',
-        'عربي وإنجليزي مع RTL كامل، وقفل بالبصمة، ووضع داكن.',
+        'العربية والإنجليزية بالكامل، مع قفل بالبصمة ووضع داكن.',
       ),
     ],
   ),
@@ -828,11 +827,11 @@ const List<ProjectItem> projectsData = [
     categories: [ProjectCategory.offline],
     title: L18n(
       'Pharmacy Manager — Fully Offline',
-      'إدارة الصيدلية — أوفلاين بالكامل',
+      'إدارة الصيدلية — تعمل دون إنترنت بالكامل',
     ),
     shortDescription: L18n(
       'An Android app that runs a pharmacy from one phone: medicines and expiry dates, sales by barcode, purchases, a shortages notebook, and customer and supplier accounts. No server and no internet.',
-      'تطبيق Android بيدير الصيدلية من موبايل واحد: الأدوية وتواريخ الصلاحية، والبيع بالباركود، والمشتريات، وكشكول النواقص، وحسابات العملاء والموردين. من غير سيرفر ولا إنترنت.',
+      'تطبيق Android يدير الصيدلية من هاتف واحد: الأدوية وتواريخ الصلاحية، والبيع بالباركود، والمشتريات، وسجل النواقص، وحسابات العملاء والموردين. دون خادم ولا إنترنت.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'PH',
@@ -876,15 +875,15 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'Load-tested with 5,000 medicines and 50,000 invoices, about two years of a busy pharmacy.',
-        'متجرّب على 5,000 دوا و 50,000 فاتورة، يعني حوالي سنتين من شغل صيدلية زحمة.',
+        'اختُبر على 5,000 دواء و50,000 فاتورة، أي نحو سنتين من عمل صيدلية مزدحمة.',
       ),
       L18n(
         'Shortages fill themselves in when stock runs low, and expiry alerts arrive before the loss does.',
-        'النواقص بتتسجل لوحدها لما المخزون يقل، وتنبيهات الصلاحية بتوصل قبل الخسارة.',
+        'تُسجَّل النواقص تلقائيًا عند انخفاض المخزون، وتصل تنبيهات الصلاحية قبل وقوع الخسارة.',
       ),
       L18n(
         'Adding a medicine is quick — scan the barcode or photograph the box and the name is read from it.',
-        'إضافة الدوا سريعة — امسح الباركود أو صوّر العلبة والاسم بيتقرا منها.',
+        'إضافة الدواء سريعة — امسح الباركود أو صوّر العلبة ليُقرأ الاسم منها.',
       ),
     ],
   ),
@@ -894,7 +893,7 @@ const List<ProjectItem> projectsData = [
     title: L18n('Alawaly – Real Estate', 'العوالي — تطبيق عقاري'),
     shortDescription: L18n(
       'Real estate sales & rental platform with OTP authentication, multi-role accounts, admin dashboard, and bank financing integration. Live on the App Store and Google Play.',
-      'منصة بيع وتأجير عقارية مع تسجيل OTP وحسابات متعددة الأدوار ولوحة إدارة وتكامل مع التمويل البنكي. منشور على App Store و Google Play.',
+      'منصة لبيع العقارات وتأجيرها، بتسجيل دخول برمز OTP وحسابات متعددة الأدوار ولوحة إدارة وتكامل مع التمويل البنكي. منشورة على App Store وGoogle Play.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'AL',
@@ -942,15 +941,15 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'Shipped to both Apple App Store and Google Play with multi-role onboarding (clients, owners, agents).',
-        'منشور على Apple App Store و Google Play مع onboarding متعدد الأدوار (عملاء، ملاك، وكلاء).',
+        'منشور على Apple App Store وGoogle Play مع تسجيل متعدد الأدوار (عملاء وملاك ووكلاء).',
       ),
       L18n(
         'Financing flow with bank selection and role-based dashboards.',
-        'رحلة تمويل مع اختيار البنك و dashboards حسب الدور.',
+        'رحلة تمويل مع اختيار البنك ولوحات حسب الدور.',
       ),
       L18n(
         'Multi-language search paired with map-based property filtering.',
-        'بحث متعدد اللغات مع فلترة العقارات على الخريطة.',
+        'بحث متعدد اللغات مع تصفية العقارات على الخريطة.',
       ),
     ],
   ),
@@ -960,14 +959,14 @@ const List<ProjectItem> projectsData = [
     title: L18n('E-Commerce App', 'تطبيق تجارة إلكترونية'),
     shortDescription: L18n(
       'E-commerce app: products, reviews, cart and real-time syncing via Supabase.',
-      'تطبيق تجارة إلكترونية: منتجات ومراجعات وسلة شراء ومزامنة فورية عبر Supabase.',
+      'تطبيق تجارة إلكترونية يضم المنتجات والمراجعات وسلة الشراء مع مزامنة فورية عبر Supabase.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'EC',
       appName: L18n('E-Commerce', 'تجارة إلكترونية'),
       subtitle: L18n(
         'Shop products, browse reviews & checkout in real time.',
-        'تسوق منتجات وراجع التقييمات وادفع فورياً.',
+        'تسوّق وراجع التقييمات وادفع بسهولة.',
       ),
       features: [
         ProjectFeature(
@@ -1003,16 +1002,16 @@ const List<ProjectItem> projectsData = [
         'https://drive.google.com/file/d/1yba65wJUIX7U2GLL6KZBKq-VDvyL71lK/view?usp=sharing',
     repoUrl: 'https://github.com/Engineer-Mostafa-Badr/E-commerce-App',
     techs: ['Flutter', 'Supabase'],
-    statusLabel: L18n('Internal Demo', 'ديمو داخلي'),
+    statusLabel: L18n('Internal Demo', 'نسخة تجريبية'),
     statusColor: Colors.purple,
     impactHighlights: [
       L18n(
         'Realtime cart & inventory powered by Supabase.',
-        'سلة شراء ومخزون فوري مدعومين بـ Supabase.',
+        'سلة شراء ومخزون فوريان مدعومان بـ Supabase.',
       ),
       L18n(
         'Reviews, filters, and checkout ready for QA.',
-        'تقييمات وفلاتر و checkout جاهزين للاختبار.',
+        'تقييمات وتصفية وصفحة دفع جاهزة للاختبار.',
       ),
     ],
   ),
@@ -1025,14 +1024,14 @@ const List<ProjectItem> projectsData = [
     ),
     shortDescription: L18n(
       'Captain Drive connects customers and owners (captains) on a single platform dedicated to passenger trips.',
-      'كابتن درايف بيوصّل العملاء بالكباتن في منصة واحدة مخصصة لرحلات الركاب.',
+      'منصة واحدة تصل العملاء بالكباتن، مخصصة لرحلات الركاب.',
     ),
     cover: ProjectCoverSpec(
       logoText: 'CD',
       appName: L18n('Captain Drive', 'كابتن درايف'),
       subtitle: L18n(
         'Ride-hailing connecting captains & passengers in real time.',
-        'طلب رحلات بيوصّل الكباتن بالركاب فورياً.',
+        'طلب رحلات يصل الكباتن بالركاب فورًا.',
       ),
       features: [
         ProjectFeature(
@@ -1073,11 +1072,11 @@ const List<ProjectItem> projectsData = [
     impactHighlights: [
       L18n(
         'Multi-role ride-hailing flows for captains and passengers.',
-        'رحلات ride-hailing متعددة الأدوار للكباتن والركاب.',
+        'رحلات متعددة الأدوار للكباتن والركاب.',
       ),
       L18n(
         'OTP login, payment split, and push notifications shipped.',
-        'تسجيل OTP وتقسيم المدفوعات والإشعارات الفورية شُحنوا.',
+        'تسجيل دخول برمز OTP وتقسيم المدفوعات والإشعارات الفورية.',
       ),
     ],
   ),

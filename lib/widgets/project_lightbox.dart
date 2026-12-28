@@ -10,6 +10,7 @@ import 'package:mostafa_badr_portfolio/data/projects_data.dart';
 import 'package:mostafa_badr_portfolio/models/project_item.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/app_button.dart';
+import 'package:mostafa_badr_portfolio/widgets/common/keyboard_activate.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/square_icon_button.dart';
 import 'package:mostafa_badr_portfolio/widgets/project_stage.dart';
 import 'package:mostafa_badr_portfolio/widgets/screen_viewer.dart';
@@ -750,16 +751,20 @@ class _GalleryState extends State<_Gallery> {
                 separatorBuilder: (_, _) => const SizedBox(width: _spacing),
                 itemBuilder: (context, index) => MouseRegion(
                   cursor: SystemMouseCursors.zoomIn,
-                  child: GestureDetector(
-                    onTap: () => ScreenViewer.show(context, screens, index),
-                    child: SizedBox(
-                      width: width,
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        child: ScreenFrame(
-                          path: screens[index],
-                          width: width,
-                          style: style,
+                  child: KeyboardActivate(
+                    onActivate: () => ScreenViewer.show(context, screens, index),
+                    radius: width * 0.13,
+                    child: GestureDetector(
+                      onTap: () => ScreenViewer.show(context, screens, index),
+                      child: SizedBox(
+                        width: width,
+                        child: Align(
+                          alignment: Alignment.topCenter,
+                          child: ScreenFrame(
+                            path: screens[index],
+                            width: width,
+                            style: style,
+                          ),
                         ),
                       ),
                     ),

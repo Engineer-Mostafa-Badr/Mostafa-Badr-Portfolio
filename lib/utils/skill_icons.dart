@@ -146,11 +146,17 @@ SkillIcon iconForSkill(String skill, Color fallback) {
   if (key == 'git') {
     return const SkillIcon(Icons.commit_outlined, Color(0xFFF05032));
   }
+  if (key.contains('automated test')) {
+    return const SkillIcon(Icons.checklist_rounded, Color(0xFF69F0AE));
+  }
+  if (key.contains('augmented')) {
+    return const SkillIcon(Icons.view_in_ar_outlined, Color(0xFF5EEAD4));
+  }
+  if (key.contains('ci/cd')) {
+    return const SkillIcon(Icons.autorenew_outlined, Color(0xFF40C4FF));
+  }
   if (key.contains('github')) {
     return const SkillIcon.brand(FontAwesomeIcons.github, Color(0xFFFFFFFF));
-  }
-  if (key.contains('ci/cd') || key.contains('cicd')) {
-    return const SkillIcon(Icons.autorenew_outlined, Color(0xFF40C4FF));
   }
   if (key.contains('sentry')) {
     return const SkillIcon(Icons.bug_report_outlined, Color(0xFF8C5898));

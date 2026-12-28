@@ -174,7 +174,7 @@ class _CommandPaletteSheetState extends State<_CommandPaletteSheet> {
         label: Tr.k(context, 'palette.openWhatsapp'),
         hint: 'wa.me',
         onRun: () {
-          final url = hireMeLink(arabic: ar);
+          final url = whatsappMessageLink(arabic: ar);
           Navigator.of(context).pop();
           openUrl(url, context: context);
         },

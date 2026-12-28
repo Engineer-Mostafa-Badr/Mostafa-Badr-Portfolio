@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mostafa_badr_portfolio/models/project_item.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
+import 'package:mostafa_badr_portfolio/widgets/common/safe_asset_image.dart';
 
 class ProjectCover extends StatelessWidget {
   final ProjectCoverSpec spec;
@@ -77,11 +78,12 @@ class _ImageCover extends StatelessWidget {
           duration: const Duration(milliseconds: 420),
           curve: Curves.easeOutCubic,
           scale: hovering ? 1.03 : 1.0,
-          child: Image.asset(
-            imagePath,
-            fit: BoxFit.cover,
-            alignment: Alignment.center,
-            errorBuilder: (context, error, stack) => fallback,
+          child: LayoutBuilder(
+            builder: (context, constraints) => SafeAssetImage(
+              path: imagePath,
+              displayWidth: constraints.maxWidth,
+              fallback: fallback,
+            ),
           ),
         ),
         // Bottom legibility gradient

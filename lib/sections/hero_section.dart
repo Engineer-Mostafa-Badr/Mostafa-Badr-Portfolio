@@ -220,7 +220,7 @@ class _Intro extends StatelessWidget {
       crossAxisAlignment:
           centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       children: [
-        const _OpenToWork(),
+        const _Location(),
         const SizedBox(height: AppSizes.xl),
         FittedBox(
           fit: BoxFit.scaleDown,
@@ -282,7 +282,7 @@ class _Intro extends StatelessWidget {
               icon: Icons.chat_bubble_outline_rounded,
               variant: AppButtonVariant.secondary,
               onPressed: () => openUrl(
-                hireMeLink(arabic: isArabic(context)),
+                whatsappMessageLink(arabic: isArabic(context)),
                 context: context,
               ),
             ),
@@ -326,63 +326,39 @@ class _StackChip extends StatelessWidget {
   }
 }
 
-/// A quiet status line. It links to a call, for anyone ready to book one.
-class _OpenToWork extends StatelessWidget {
-  const _OpenToWork();
+/// Where he works from, above the name.
+class _Location extends StatelessWidget {
+  const _Location();
 
   @override
   Widget build(BuildContext context) {
-    const green = AppColors.success;
-
-    return Material(
-      color: green.withValues(alpha: 0.10),
-      shape: StadiumBorder(
-        side: BorderSide(color: green.withValues(alpha: 0.35)),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => openUrl(
-          scheduleCallLink(arabic: isArabic(context)),
-          context: context,
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(
+          Icons.location_on_outlined,
+          size: 17,
+          color: AppColors.cyan,
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 14,
-            vertical: AppSizes.sm,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 8,
-                height: 8,
-                decoration: const BoxDecoration(
-                  color: green,
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: AppSizes.sm + 1),
-              Flexible(
-                child: Text(
-                  Tr.k(context, 'hero.openToWork'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: green,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
+        const SizedBox(width: AppSizes.xs + 2),
+        Flexible(
+          child: Text(
+            Tr.k(context, 'hero.location'),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Color(0xFFB6C0D0),
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
-      ),
+      ],
     );
   }
 }
 
-/// Facts a visitor can check, under the laptop. Two rows on a phone.
+/// Facts a visitor can check, under the laptop. Three rows on a phone.
 class _Proof extends StatelessWidget {
   const _Proof();
 
@@ -391,13 +367,16 @@ class _Proof extends StatelessWidget {
     final items = [
       ('hero.stat.liveApps', '$liveProjectsCount'),
       ('hero.stat.odoo', '$odooProjectsCount'),
-      ('hero.stat.years', '2+'),
+      ('hero.stat.years', '2.5+'),
+      ('hero.stat.downloads', '1,000+'),
+      ('hero.stat.tests', '1,300+'),
       ('hero.note.companyDetail', Tr.k(context, 'hero.note.company')),
     ];
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth < 760 ? 2 : 4;
+        final width = constraints.maxWidth;
+        final columns = width < 620 ? 2 : (width < 1000 ? 3 : 6);
         final itemWidth = constraints.maxWidth / columns;
 
         return Wrap(

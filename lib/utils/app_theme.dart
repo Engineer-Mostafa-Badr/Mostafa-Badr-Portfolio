@@ -28,7 +28,8 @@ class AppPalette {
   // text inside sections remains readable without a full colour rewrite.
   Color get cardSurface => isLight
       ? AppColors.slate900.withValues(alpha: 0.82)
-      : Colors.black.withValues(alpha: 0.30);
+      // Nearly solid, so the backdrop's light beams do not cross the text.
+      : const Color(0xE80A0E1F);
   Color get cardBorder => isLight
       ? Colors.black.withValues(alpha: 0.18)
       : Colors.white.withValues(alpha: 0.08);

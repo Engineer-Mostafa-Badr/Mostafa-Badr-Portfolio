@@ -6,6 +6,7 @@ import 'package:mostafa_badr_portfolio/data/projects_data.dart';
 import 'package:mostafa_badr_portfolio/models/project_item.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
+import 'package:mostafa_badr_portfolio/widgets/common/keyboard_activate.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/tag_chip.dart';
 import 'package:mostafa_badr_portfolio/widgets/project_cover.dart';
 import 'package:mostafa_badr_portfolio/widgets/project_lightbox.dart';
@@ -394,81 +395,85 @@ class _ProjectCardState extends State<ProjectCard> {
       onExit: (_) => setState(() {
         _hovering = false;
       }),
-      child: GestureDetector(
-        onTap: _open,
-        child: Semantics(
-          button: true,
-          label: widget.project.title.t(context),
-          child: AnimatedContainer(
-            duration: AppDurations.fast,
-            curve: Curves.easeOut,
-            transformAlignment: Alignment.center,
-            transform: Matrix4.translationValues(0, _hovering ? -4 : 0, 0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppSizes.radiusXl),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Colors.white.withValues(alpha: 0.06),
-                  Colors.white.withValues(alpha: 0.02),
+      child: KeyboardActivate(
+        onActivate: _open,
+        radius: AppSizes.radiusXl,
+        child: GestureDetector(
+          onTap: _open,
+          child: Semantics(
+            button: true,
+            label: widget.project.title.t(context),
+            child: AnimatedContainer(
+              duration: AppDurations.fast,
+              curve: Curves.easeOut,
+              transformAlignment: Alignment.center,
+              transform: Matrix4.translationValues(0, _hovering ? -4 : 0, 0),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(AppSizes.radiusXl),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Colors.white.withValues(alpha: 0.06),
+                    Colors.white.withValues(alpha: 0.02),
+                  ],
+                ),
+                border: Border.all(
+                  color: _hovering
+                      ? AppColors.cyan.withValues(alpha: 0.4)
+                      : Colors.white.withValues(alpha: 0.08),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.4),
+                    blurRadius: _hovering ? 22 : 12,
+                    offset: const Offset(0, 6),
+                  ),
+                  if (_hovering)
+                    BoxShadow(
+                      color: AppColors.cyan.withValues(alpha: 0.18),
+                      blurRadius: 28,
+                      spreadRadius: 1,
+                    ),
                 ],
               ),
-              border: Border.all(
-                color: _hovering
-                    ? AppColors.cyan.withValues(alpha: 0.4)
-                    : Colors.white.withValues(alpha: 0.08),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.4),
-                  blurRadius: _hovering ? 22 : 12,
-                  offset: const Offset(0, 6),
-                ),
-                if (_hovering)
-                  BoxShadow(
-                    color: AppColors.cyan.withValues(alpha: 0.18),
-                    blurRadius: 28,
-                    spreadRadius: 1,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppSizes.radiusXl),
+                child: ColoredBox(
+                  color: AppPalette.of(context).cardSurface,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Stack(
+                          children: [
+                            Positioned.fill(
+                              child: ProjectCover(
+                                spec: widget.project.cover,
+                                statusLabel: widget.project.statusLabel,
+                                statusColor: widget.project.statusColor,
+                                screenshotCount: widget.project.images.length,
+                                hovering: _hovering,
+                              ),
+                            ),
+                            if (widget.project.featured)
+                              const PositionedDirectional(
+                                top: AppSizes.md,
+                                start: AppSizes.md,
+                                child: _FeaturedBadge(),
+                              ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        height: _cardBodyHeight,
+                        child: _CardBody(
+                          project: widget.project,
+                          hovering: _hovering,
+                        ),
+                      ),
+                    ],
                   ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppSizes.radiusXl),
-              child: ColoredBox(
-                color: AppPalette.of(context).cardSurface,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
-                            child: ProjectCover(
-                              spec: widget.project.cover,
-                              statusLabel: widget.project.statusLabel,
-                              statusColor: widget.project.statusColor,
-                              screenshotCount: widget.project.images.length,
-                              hovering: _hovering,
-                            ),
-                          ),
-                          if (widget.project.featured)
-                            const PositionedDirectional(
-                              top: AppSizes.md,
-                              start: AppSizes.md,
-                              child: _FeaturedBadge(),
-                            ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: _cardBodyHeight,
-                      child: _CardBody(
-                        project: widget.project,
-                        hovering: _hovering,
-                      ),
-                    ),
-                  ],
                 ),
               ),
             ),

@@ -21,8 +21,13 @@ class SafeAssetImage extends StatelessWidget {
   final Alignment alignment;
 
   /// Logical width the image will occupy. Multiplied by the device pixel ratio
-  /// to pick a decode target. Omit only when the size is genuinely unknown.
+  /// and by [_oversample] to pick a decode target. Omit only when the size is genuinely unknown.
   final double? displayWidth;
+
+  /// Decoding to twice the size on screen shrinks a screenshot in two gentle
+  /// steps. The web shrinks each step with a plain bilinear filter, and one big
+  /// step drops whole strokes from small text.
+  static const int _oversample = 2;
 
   /// Shown instead of the built-in message when the asset cannot be decoded.
   final Widget? fallback;
@@ -41,7 +46,7 @@ class SafeAssetImage extends StatelessWidget {
     final ratio = MediaQuery.devicePixelRatioOf(context);
     final cacheWidth = displayWidth == null
         ? null
-        : (displayWidth! * ratio).round().clamp(1, 4096);
+        : (displayWidth! * ratio * _oversample).round().clamp(1, 4096);
 
     return Image.asset(
       path,
@@ -49,6 +54,24 @@ class SafeAssetImage extends StatelessWidget {
       alignment: alignment,
       cacheWidth: cacheWidth,
       filterQuality: FilterQuality.medium,
+      frameBuilder: (context, child, frame, wasReady) {
+        if (wasReady) return child;
+        // Until the picture is decoded, a quiet block holds its place.
+        return Stack(
+          fit: StackFit.passthrough,
+          children: [
+            if (frame == null)
+              const Positioned.fill(
+                child: ColoredBox(color: Color(0xFF151C36)),
+              ),
+            AnimatedOpacity(
+              opacity: frame == null ? 0 : 1,
+              duration: const Duration(milliseconds: 280),
+              child: child,
+            ),
+          ],
+        );
+      },
       errorBuilder: (context, error, stack) =>
           fallback ?? _ImageUnavailable(path: path),
     );
