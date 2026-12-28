@@ -9,15 +9,25 @@ import 'package:mostafa_badr_portfolio/core/utils/url_launcher_service.dart';
 import 'package:mostafa_badr_portfolio/data/projects_data.dart';
 import 'package:mostafa_badr_portfolio/models/project_item.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/app_button.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/keyboard_activate.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/square_icon_button.dart';
 import 'package:mostafa_badr_portfolio/widgets/project_stage.dart';
 import 'package:mostafa_badr_portfolio/widgets/screen_viewer.dart';
 
-const Color _surface = Color(0xFF0B1022);
-const Color _bodyText = Color(0xFFC3CCDA);
-const Color _faintText = Color(0xFF8A95A9);
+/// The dialog's own colours in each theme.
+Color _surfaceOf(BuildContext context) =>
+    isLightMode(context) ? Colors.white : const Color(0xFF0B1022);
+Color _bodyTextOf(BuildContext context) => isLightMode(context)
+    ? AppPalette.of(context).textSecondary
+    : const Color(0xFFC3CCDA);
+Color _faintTextOf(BuildContext context) => isLightMode(context)
+    ? AppPalette.of(context).textMuted
+    : const Color(0xFF8A95A9);
+Color _ruleOf(BuildContext context, double alpha) => isLightMode(context)
+    ? AppPalette.of(context).hairline
+    : Colors.white.withValues(alpha: alpha);
 
 /// One project, opened: what it is and where to get it at the top, then the
 /// story, then every screen. The visitor can walk through all the projects
@@ -33,7 +43,9 @@ class ProjectLightboxDialog extends StatefulWidget {
     PageParams.write(PageParams.project, project.slug);
     await showDialog<void>(
       context: context,
-      barrierColor: const Color(0xE6030510),
+      barrierColor: isLightMode(context)
+          ? const Color(0x990F172A)
+          : const Color(0xE6030510),
       builder: (_) => ProjectLightboxDialog(project: project),
     );
     PageParams.write(PageParams.project, null);
@@ -73,11 +85,11 @@ class _ProjectLightboxDialogState extends State<ProjectLightboxDialog> {
         height: double.infinity,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: _surface,
+          color: _surfaceOf(context),
           borderRadius: BorderRadius.circular(radius),
           border: isMobile
               ? null
-              : Border.all(color: Colors.white.withValues(alpha: 0.12)),
+              : Border.all(color: _ruleOf(context, 0.12)),
         ),
         child: Column(
           children: [
@@ -131,7 +143,7 @@ class _TopStrip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppSizes.xl),
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+          bottom: BorderSide(color: _ruleOf(context, 0.08)),
         ),
       ),
       child: Row(
@@ -139,7 +151,7 @@ class _TopStrip extends StatelessWidget {
           Text(
             '${index + 1}'.padLeft(2, '0'),
             style: TextStyle(
-              color: accent,
+              color: AppPalette.of(context).accent(accent),
               fontSize: 13,
               fontWeight: FontWeight.w800,
             ),
@@ -147,7 +159,7 @@ class _TopStrip extends StatelessWidget {
           const SizedBox(width: AppSizes.xs + 2),
           Text(
             '/ ${projectsData.length}',
-            style: const TextStyle(color: _faintText, fontSize: 13),
+            style: TextStyle(color: _faintTextOf(context), fontSize: 13),
           ),
           const Spacer(),
           SquareIconButton(
@@ -199,8 +211,8 @@ class _CaseBody extends StatelessWidget {
           title: Tr.k(context, 'projects.challenge'),
           child: Text(
             project.shortDescription.t(context),
-            style: const TextStyle(
-              color: _bodyText,
+            style: TextStyle(
+              color: _bodyTextOf(context),
               fontSize: 14.5,
               height: 1.75,
             ),
@@ -268,7 +280,7 @@ class _Block extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: _blockTitle),
+        Text(title, style: _blockTitleOf(context)),
         const SizedBox(height: 14),
         child,
       ],
@@ -276,12 +288,12 @@ class _Block extends StatelessWidget {
   }
 }
 
-const TextStyle _blockTitle = TextStyle(
-  color: Colors.white,
-  fontSize: 19,
-  fontWeight: FontWeight.w800,
-  height: 1.3,
-);
+TextStyle _blockTitleOf(BuildContext context) => TextStyle(
+      color: AppPalette.of(context).textPrimary,
+      fontSize: 19,
+      fontWeight: FontWeight.w800,
+      height: 1.3,
+    );
 
 class _TechChip extends StatelessWidget {
   final String label;
@@ -293,14 +305,14 @@ class _TechChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: AppSizes.md, vertical: 7),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.04),
+        color: AppPalette.of(context).inset,
         borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.13)),
+        border: Border.all(color: _ruleOf(context, 0.13)),
       ),
       child: Text(
         label,
-        style: const TextStyle(
-          color: Color(0xFFDBE3EE),
+        style: TextStyle(
+          color: AppPalette.of(context).textSecondary,
           fontSize: 12.5,
           fontWeight: FontWeight.w600,
         ),
@@ -333,11 +345,16 @@ class _Hero extends StatelessWidget {
     );
 
     return DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0F1833), _surface],
+          colors: [
+            isLightMode(context)
+                ? const Color(0xFFEEF3FB)
+                : const Color(0xFF0F1833),
+            _surfaceOf(context),
+          ],
         ),
       ),
       child: wide
@@ -401,8 +418,8 @@ class _Intro extends StatelessWidget {
                 project.statusLabel.t(context),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: Color(0xFFCBD5E1),
+                style: TextStyle(
+                  color: AppPalette.of(context).textSecondary,
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600,
                 ),
@@ -416,7 +433,7 @@ class _Intro extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            color: Colors.white,
+            color: AppPalette.of(context).textPrimary,
             fontSize: titleSize,
             fontWeight: FontWeight.w800,
             height: 1.2,
@@ -429,7 +446,7 @@ class _Intro extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: project.cover.accent,
+              color: AppPalette.of(context).accent(project.cover.accent),
               fontSize: 16.5,
               fontWeight: FontWeight.w600,
               height: 1.4,
@@ -440,8 +457,8 @@ class _Intro extends StatelessWidget {
         if (links.isEmpty) ...[
           Text(
             Tr.k(context, 'projects.onRequest'),
-            style: const TextStyle(
-              color: _bodyText,
+            style: TextStyle(
+              color: _bodyTextOf(context),
               fontSize: 13.5,
               height: 1.6,
             ),
@@ -489,6 +506,7 @@ class _ProjectLinkButton extends StatelessWidget {
       label: Tr.k(context, kind.labelKey),
       icon: projectLinkIcons[kind],
       variant: variant,
+      followsTheme: true,
       onPressed: () => openUrl(url, context: context),
     );
   }
@@ -608,7 +626,7 @@ class _Highlight extends StatelessWidget {
         // A rule on top instead of a box, so neighbours of different lengths
         // still line up.
         border: Border(
-          top: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+          top: BorderSide(color: _ruleOf(context, 0.12)),
         ),
       ),
       child: Column(
@@ -617,7 +635,7 @@ class _Highlight extends StatelessWidget {
           Text(
             '$number'.padLeft(2, '0'),
             style: TextStyle(
-              color: accent,
+              color: AppPalette.of(context).accent(accent),
               fontSize: 12,
               fontWeight: FontWeight.w800,
             ),
@@ -626,8 +644,8 @@ class _Highlight extends StatelessWidget {
           if (heading != null) ...[
             Text(
               heading,
-              style: const TextStyle(
-                color: Colors.white,
+              style: TextStyle(
+                color: AppPalette.of(context).textPrimary,
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 height: 1.4,
@@ -638,7 +656,9 @@ class _Highlight extends StatelessWidget {
           Text(
             _capitalised(detail),
             style: TextStyle(
-              color: heading == null ? _bodyText : const Color(0xFFA9B4C6),
+              color: heading == null || isLightMode(context)
+                  ? _bodyTextOf(context)
+                  : const Color(0xFFA9B4C6),
               fontSize: 13.5,
               height: 1.65,
             ),
@@ -715,11 +735,13 @@ class _GalleryState extends State<_Gallery> {
                 height: 40,
                 child: Row(
                   children: [
-                    Text(Tr.k(context, 'projects.screens'), style: _blockTitle),
+                    Text(Tr.k(context, 'projects.screens'), style: _blockTitleOf(context)),
                     const SizedBox(width: AppSizes.sm),
                     Text(
                       '${screens.length}',
-                      style: _blockTitle.copyWith(color: _faintText),
+                      style: _blockTitleOf(context).copyWith(
+                        color: _faintTextOf(context),
+                      ),
                     ),
                     const Spacer(),
                     if (scrolls) ...[
@@ -795,14 +817,16 @@ class _NextProject extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white.withValues(alpha: 0.03),
+      color: isLightMode(context)
+          ? AppPalette.of(context).inset
+          : Colors.white.withValues(alpha: 0.03),
       child: InkWell(
         onTap: onTap,
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: gutter, vertical: 26),
           decoration: BoxDecoration(
             border: Border(
-              top: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+              top: BorderSide(color: _ruleOf(context, 0.08)),
             ),
           ),
           child: Row(
@@ -813,15 +837,15 @@ class _NextProject extends StatelessWidget {
                   children: [
                     Text(
                       Tr.k(context, 'projects.next'),
-                      style: const TextStyle(color: _faintText, fontSize: 12.5),
+                      style: TextStyle(color: _faintTextOf(context), fontSize: 12.5),
                     ),
                     const SizedBox(height: AppSizes.xs),
                     Text(
                       project.nameOf(context),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: AppPalette.of(context).textPrimary,
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
                         height: 1.3,
@@ -833,7 +857,7 @@ class _NextProject extends StatelessWidget {
               Icon(
                 Icons.arrow_forward_rounded,
                 size: 24,
-                color: project.cover.accent,
+                color: AppPalette.of(context).accent(project.cover.accent),
               ),
             ],
           ),

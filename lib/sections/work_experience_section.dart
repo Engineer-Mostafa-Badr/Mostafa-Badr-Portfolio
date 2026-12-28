@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/resting_motion.dart';
 import 'package:mostafa_badr_portfolio/widgets/glass_card.dart';
 import 'package:mostafa_badr_portfolio/widgets/section_header.dart';
@@ -475,6 +476,8 @@ class ExperienceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final isMobile = deviceTypeFromWidth(width) == DeviceType.mobile;
+    final palette = AppPalette.of(context);
+    final accent = palette.accent(this.accent);
     final companyName = company.t(context);
     final initials = _initialsFromCompany(companyName);
 
@@ -515,7 +518,7 @@ class ExperienceCard extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: isMobile ? 16 : 19,
                                     fontWeight: FontWeight.w800,
-                                    color: Colors.white,
+                                    color: palette.textPrimary,
                                     height: 1.2,
                                     letterSpacing: -0.2,
                                   ),
@@ -532,7 +535,7 @@ class ExperienceCard extends StatelessWidget {
                             shaderCallback: (rect) => LinearGradient(
                               colors: [
                                 accent,
-                                accent.withValues(alpha: 0.7),
+                                accent.withValues(alpha: palette.isLight ? 1 : 0.7),
                               ],
                             ).createShader(rect),
                             child: Text(
@@ -579,7 +582,7 @@ class ExperienceCard extends StatelessWidget {
                 Text(
                   description.t(context),
                   style: TextStyle(
-                    color: Colors.grey[300],
+                    color: palette.textSecondary,
                     height: 1.6,
                     fontSize: isMobile ? 13 : 14.5,
                   ),
@@ -745,8 +748,8 @@ class _HighlightLine extends StatelessWidget {
                   if (lead != null)
                     TextSpan(
                       text: lead,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: AppPalette.of(context).textPrimary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -754,7 +757,7 @@ class _HighlightLine extends StatelessWidget {
                 ],
               ),
               style: TextStyle(
-                color: const Color(0xFFB6C0D0),
+                color: AppPalette.of(context).body,
                 fontSize: isMobile ? 13 : 14.5,
                 height: 1.65,
               ),
@@ -825,11 +828,11 @@ class _CurrentBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFF34D399);
+    final accent = AppPalette.of(context).accent(const Color(0xFF34D399));
     final dot = Container(
       width: 6,
       height: 6,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: accent,
         shape: BoxShape.circle,
         boxShadow: [
@@ -856,7 +859,7 @@ class _CurrentBadge extends StatelessWidget {
           const SizedBox(width: 5),
           Text(
             isArabic(context) ? 'حالياً' : 'CURRENT',
-            style: const TextStyle(
+            style: TextStyle(
               color: accent,
               fontWeight: FontWeight.w800,
               fontSize: 9.5,
@@ -886,11 +889,11 @@ class _MetaPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final bg = emphasized
         ? accent.withValues(alpha: 0.12)
-        : Colors.white.withValues(alpha: 0.04);
+        : AppPalette.of(context).inset;
     final border = emphasized
         ? accent.withValues(alpha: 0.30)
-        : Colors.white.withValues(alpha: 0.08);
-    final color = emphasized ? accent : Colors.grey.shade300;
+        : AppPalette.of(context).hairline;
+    final color = emphasized ? accent : AppPalette.of(context).textSecondary;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),

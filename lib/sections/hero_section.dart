@@ -370,7 +370,7 @@ class _Proof extends StatelessWidget {
       ('hero.stat.years', '2.5+'),
       ('hero.stat.downloads', '1,000+'),
       ('hero.stat.tests', '1,300+'),
-      ('hero.note.companyDetail', Tr.k(context, 'hero.note.company')),
+      ('hero.stat.followers', '13K+'),
     ];
 
     return LayoutBuilder(

@@ -55,7 +55,6 @@ class Tr {
   /// same" apart from "someone forgot to translate this".
   static const Set<String> _sameInBothLanguages = {
     'hero.roleSuffix',
-    'hero.note.company',
     'projects.cat.erp',
     'locale.toAr',
     'locale.toEn',
@@ -152,8 +151,6 @@ class Tr {
     // ── Hero ─────────────────────────────────────────────────────────────
     'hero.roleSuffix': 'Flutter Developer',
     'hero.name': 'Mostafa Badr',
-    'hero.note.company': 'Digital Harbor',
-    'hero.note.companyDetail': 'Golden Odoo Partner',
     'about.fact.now': 'Now',
     'about.fact.nowValue': 'Flutter Developer, Digital Harbor',
     'about.fact.focus': 'Focus',
@@ -177,6 +174,7 @@ class Tr {
         'years of experience',
     'hero.stat.downloads': 'Al Rajhi Hajj downloads',
     'hero.stat.tests': 'automated tests in Field Visits',
+    'hero.stat.followers': 'followers on LinkedIn',
     'hero.location': 'Working remotely from Egypt',
 
     // ── Sticky stats banner ──────────────────────────────────────────────
@@ -408,8 +406,6 @@ class Tr {
     // ── Hero ─────────────────────────────────────────────────────────────
     'hero.roleSuffix': 'Flutter Developer',
     'hero.name': 'مصطفى بدر',
-    'hero.note.company': 'Digital Harbor',
-    'hero.note.companyDetail': 'الشريك الذهبي لـ Odoo',
     'about.fact.now': 'حاليًا',
     'about.fact.nowValue': 'مطور Flutter في Digital Harbor',
     'about.fact.focus': 'التخصص',
@@ -433,6 +429,7 @@ class Tr {
         'سنوات خبرة',
     'hero.stat.downloads': 'تحميل لتطبيق الراجحي للحج',
     'hero.stat.tests': 'اختبار آلي في الزيارات الميدانية',
+    'hero.stat.followers': 'متابع على LinkedIn',
     'hero.location': 'أعمل عن بُعد من مصر',
 
     // ── Sticky stats banner ──────────────────────────────────────────────

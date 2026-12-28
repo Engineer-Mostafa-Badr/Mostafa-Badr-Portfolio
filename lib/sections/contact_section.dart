@@ -5,6 +5,7 @@ import 'package:mostafa_badr_portfolio/core/constants/app_links.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
 import 'package:mostafa_badr_portfolio/core/utils/url_launcher_service.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/utils/contact_links.dart';
 import 'package:mostafa_badr_portfolio/widgets/glass_card.dart';
 import 'package:mostafa_badr_portfolio/widgets/inline_contact_form.dart';
@@ -128,7 +129,11 @@ class _Channel extends StatelessWidget {
                 SizedBox(
                   width: 24,
                   child: Center(
-                    child: FaIcon(icon, size: 20, color: AppColors.cyan),
+                    child: FaIcon(
+                      icon,
+                      size: 20,
+                      color: AppPalette.of(context).accent(AppColors.cyan),
+                    ),
                   ),
                 ),
                 const SizedBox(width: AppSizes.lg),
@@ -138,8 +143,8 @@ class _Channel extends StatelessWidget {
                     children: [
                       Text(
                         label,
-                        style: const TextStyle(
-                          color: Color(0xFF94A0B4),
+                        style: TextStyle(
+                          color: AppPalette.of(context).label,
                           fontSize: 12.5,
                           height: 1.4,
                         ),
@@ -150,8 +155,8 @@ class _Channel extends StatelessWidget {
                         textDirection: TextDirection.ltr,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: AppPalette.of(context).textPrimary,
                           fontSize: 14.5,
                           fontWeight: FontWeight.w600,
                           height: 1.4,
@@ -160,10 +165,10 @@ class _Channel extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(
+                Icon(
                   Icons.arrow_forward_rounded,
                   size: 18,
-                  color: Color(0xFF94A0B4),
+                  color: AppPalette.of(context).label,
                 ),
               ],
             ),

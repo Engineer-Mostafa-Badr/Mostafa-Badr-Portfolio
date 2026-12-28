@@ -4,6 +4,7 @@ import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/widgets/glass_card.dart';
 import 'package:mostafa_badr_portfolio/widgets/section_header.dart';
 
@@ -203,6 +204,7 @@ class _StepCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMobile = context.isMobile;
+    final accent = AppPalette.of(context).accent(step.color);
 
     return GlassCard(
       padding: EdgeInsets.all(isMobile ? AppSizes.lg : AppSizes.xl),
@@ -215,12 +217,12 @@ class _StepCard extends StatelessWidget {
                 padding: const EdgeInsets.all(9),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(AppSizes.radiusMd),
-                  color: step.color.withValues(alpha: 0.12),
+                  color: accent.withValues(alpha: 0.12),
                   border: Border.all(
-                    color: step.color.withValues(alpha: 0.35),
+                    color: accent.withValues(alpha: 0.35),
                   ),
                 ),
-                child: Icon(step.icon, size: 18, color: step.color),
+                child: Icon(step.icon, size: 18, color: accent),
               ),
               const Spacer(),
               Text(
@@ -229,7 +231,7 @@ class _StepCard extends StatelessWidget {
                 // progress indicator, not prose.
                 textDirection: TextDirection.ltr,
                 style: TextStyle(
-                  color: step.color.withValues(alpha: 0.7),
+                  color: accent.withValues(alpha: 0.85),
                   fontWeight: FontWeight.w900,
                   fontSize: 12,
                   letterSpacing: 1.6,
@@ -243,7 +245,7 @@ class _StepCard extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: Colors.white,
+              color: AppPalette.of(context).textPrimary,
               fontWeight: FontWeight.w800,
               fontSize: isMobile ? 17 : 18,
               letterSpacing: -0.2,
@@ -256,7 +258,7 @@ class _StepCard extends StatelessWidget {
               maxLines: 8,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: Colors.grey[300],
+                color: AppPalette.of(context).textSecondary,
                 fontSize: isMobile ? 13 : 13.5,
                 height: 1.55,
               ),

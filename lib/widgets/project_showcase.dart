@@ -4,6 +4,7 @@ import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
 import 'package:mostafa_badr_portfolio/core/utils/url_launcher_service.dart';
 import 'package:mostafa_badr_portfolio/models/project_item.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/app_button.dart';
 import 'package:mostafa_badr_portfolio/widgets/project_lightbox.dart';
 import 'package:mostafa_badr_portfolio/widgets/project_stage.dart';
@@ -50,19 +51,21 @@ class _ProjectShowcaseState extends State<ProjectShowcase> {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppSizes.radiusXxl),
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFF0E1630), Color(0xFF0A0E1F)],
+              colors: AppPalette.of(context).panel,
             ),
             border: Border.all(
               color: _hovering
                   ? accent.withValues(alpha: 0.45)
-                  : Colors.white.withValues(alpha: 0.10),
+                  : AppPalette.of(context).isLight
+                      ? AppPalette.of(context).cardBorder
+                      : Colors.white.withValues(alpha: 0.10),
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.35),
+                color: AppPalette.of(context).shadow,
                 blurRadius: 24,
                 offset: const Offset(0, 10),
               ),
@@ -155,7 +158,7 @@ class _Story extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = project.cover.accent;
+    final accent = AppPalette.of(context).accent(project.cover.accent);
     final tagline = project.taglineOf(context);
 
     return Column(
@@ -169,7 +172,7 @@ class _Story extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            color: Colors.white,
+            color: AppPalette.of(context).textPrimary,
             fontSize: titleSize,
             fontWeight: FontWeight.w800,
             height: 1.2,
@@ -194,8 +197,8 @@ class _Story extends StatelessWidget {
           project.shortDescription.t(context),
           maxLines: 4,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: Color(0xFFB6C0D0),
+          style: TextStyle(
+            color: AppPalette.of(context).body,
             fontSize: 14,
             height: 1.65,
           ),
@@ -242,7 +245,7 @@ class _StatusLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = project.cover.accent;
+    final accent = AppPalette.of(context).accent(project.cover.accent);
 
     return Row(
       children: [
@@ -271,8 +274,8 @@ class _StatusLine extends StatelessWidget {
             project.statusLabel.t(context),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Color(0xFFCBD5E1),
+            style: TextStyle(
+              color: AppPalette.of(context).textSecondary,
               fontSize: 12,
               fontWeight: FontWeight.w600,
             ),
@@ -295,9 +298,9 @@ class _FeatureChip extends StatelessWidget {
       height: 30,
       padding: const EdgeInsets.symmetric(horizontal: AppSizes.md - 2),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.05),
+        color: AppPalette.of(context).inset,
         borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+        border: Border.all(color: AppPalette.of(context).hairline),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -306,8 +309,8 @@ class _FeatureChip extends StatelessWidget {
           const SizedBox(width: AppSizes.xs + 2),
           Text(
             feature.label.t(context),
-            style: const TextStyle(
-              color: Color(0xFFDBE3EE),
+            style: TextStyle(
+              color: AppPalette.of(context).textSecondary,
               fontSize: 11.5,
               fontWeight: FontWeight.w600,
             ),
@@ -330,10 +333,10 @@ class _LinkIcon extends StatelessWidget {
     return Tooltip(
       message: Tr.k(context, kind.labelKey),
       child: Material(
-        color: Colors.white.withValues(alpha: 0.05),
+        color: AppPalette.of(context).inset,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSizes.radiusLg),
-          side: BorderSide(color: Colors.white.withValues(alpha: 0.22)),
+          side: BorderSide(color: AppPalette.of(context).cardBorderStrong),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -341,7 +344,11 @@ class _LinkIcon extends StatelessWidget {
           child: SizedBox(
             width: AppSizes.iconButtonSize,
             height: AppSizes.iconButtonSize,
-            child: Icon(projectLinkIcons[kind], size: 19, color: Colors.white),
+            child: Icon(
+              projectLinkIcons[kind],
+              size: 19,
+              color: AppPalette.of(context).textPrimary,
+            ),
           ),
         ),
       ),

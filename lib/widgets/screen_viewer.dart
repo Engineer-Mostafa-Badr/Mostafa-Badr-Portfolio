@@ -70,6 +70,7 @@ class _ScreenViewerState extends State<ScreenViewer> {
                       ),
                       const Spacer(),
                       SquareIconButton(
+                        onDark: true,
                         icon: Icons.close_rounded,
                         tooltip: Tr.k(context, 'common.close'),
                         onTap: () => Navigator.of(context).pop(),
@@ -103,12 +104,14 @@ class _ScreenViewerState extends State<ScreenViewer> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         SquareIconButton(
+                          onDark: true,
                           icon: Icons.chevron_left_rounded,
                           tooltip: Tr.k(context, 'projects.previousImage'),
                           onTap: () => _step(-1),
                         ),
                         const SizedBox(width: AppSizes.md),
                         SquareIconButton(
+                          onDark: true,
                           icon: Icons.chevron_right_rounded,
                           tooltip: Tr.k(context, 'projects.nextImage'),
                           onTap: () => _step(1),

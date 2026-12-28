@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/utils/skill_icons.dart';
 import 'package:mostafa_badr_portfolio/widgets/glass_card.dart';
 import 'package:mostafa_badr_portfolio/widgets/section_header.dart';
@@ -177,6 +178,7 @@ class _SkillGroupCardState extends State<_SkillGroupCard> {
     final width = MediaQuery.of(context).size.width;
     final isMobile = deviceTypeFromWidth(width) == DeviceType.mobile;
     final group = widget.group;
+    final accent = AppPalette.of(context).accent(group.color);
 
     return GlassCard(
       padding: EdgeInsets.all(isMobile ? 16 : 22),
@@ -193,17 +195,17 @@ class _SkillGroupCardState extends State<_SkillGroupCard> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: group.color.withValues(alpha: 0.15),
+                      color: accent.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(group.icon, color: group.color, size: 20),
+                    child: Icon(group.icon, color: accent, size: 20),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       Tr.k(context, group.labelKey),
                       style: TextStyle(
-                        color: Colors.white,
+                        color: AppPalette.of(context).textPrimary,
                         fontWeight: FontWeight.w700,
                         fontSize: isMobile ? 15 : 17,
                         letterSpacing: 0.3,
@@ -216,13 +218,13 @@ class _SkillGroupCardState extends State<_SkillGroupCard> {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: group.color.withValues(alpha: 0.10),
+                      color: accent.withValues(alpha: 0.10),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
                       '${group.skills.length}',
                       style: TextStyle(
-                        color: group.color,
+                        color: accent,
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
                       ),
@@ -234,7 +236,7 @@ class _SkillGroupCardState extends State<_SkillGroupCard> {
                     turns: _expanded ? 0.5 : 0,
                     child: Icon(
                       Icons.expand_more_rounded,
-                      color: group.color,
+                      color: accent,
                       size: 22,
                     ),
                   ),
@@ -300,7 +302,7 @@ class _SkillChipState extends State<_SkillChip> {
   @override
   Widget build(BuildContext context) {
     final skillIcon = iconForSkill(widget.skillKey, widget.groupColor);
-    final glowColor = skillIcon.color;
+    final glowColor = AppPalette.of(context).accent(skillIcon.color);
 
     return MouseRegion(
       cursor: SystemMouseCursors.basic,
@@ -319,12 +321,14 @@ class _SkillChipState extends State<_SkillChip> {
         decoration: BoxDecoration(
           color: _hovering
               ? glowColor.withValues(alpha: 0.16)
-              : Colors.white.withValues(alpha: 0.04),
+              : AppPalette.of(context).inset,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: _hovering
                 ? glowColor.withValues(alpha: 0.60)
-                : Colors.white.withValues(alpha: 0.11),
+                : AppPalette.of(context).isLight
+                    ? AppPalette.of(context).hairline
+                    : Colors.white.withValues(alpha: 0.11),
           ),
         ),
         child: Row(
@@ -334,19 +338,19 @@ class _SkillChipState extends State<_SkillChip> {
               FaIcon(
                 skillIcon.brand,
                 size: widget.isMobile ? 13 : 14,
-                color: skillIcon.color,
+                color: glowColor,
               )
             else
               Icon(
                 skillIcon.icon,
                 size: widget.isMobile ? 15 : 16,
-                color: skillIcon.color,
+                color: glowColor,
               ),
             const SizedBox(width: 7),
             Text(
               widget.label,
               style: TextStyle(
-                color: Colors.grey[100],
+                color: AppPalette.of(context).textPrimary,
                 fontWeight: FontWeight.w600,
                 fontSize: widget.isMobile ? 12 : 13,
               ),

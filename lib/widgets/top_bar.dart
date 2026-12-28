@@ -171,7 +171,9 @@ class _NavItem extends StatelessWidget {
                 Text(
                   Tr.k(context, labelKey),
                   style: TextStyle(
-                    color: hovering ? AppColors.cyan : palette.textSecondary,
+                    color: hovering
+                        ? palette.accent(AppColors.cyan)
+                        : palette.textSecondary,
                     fontWeight: FontWeight.w600,
                     fontSize: 13,
                   ),

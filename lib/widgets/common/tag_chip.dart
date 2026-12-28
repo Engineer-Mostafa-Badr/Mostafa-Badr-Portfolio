@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 
 /// Density preset for a [TagChip].
 enum TagChipSize {
@@ -74,12 +75,14 @@ class TagChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final background = muted
-        ? Colors.white.withValues(alpha: 0.04)
+        ? AppPalette.of(context).inset
         : accent.withValues(alpha: emphasized ? 0.12 : 0.10);
     final border = muted
-        ? Colors.white.withValues(alpha: 0.08)
+        ? AppPalette.of(context).hairline
         : accent.withValues(alpha: emphasized ? 0.30 : 0.30);
-    final foreground = muted ? Colors.grey.shade300 : accent;
+    final foreground = muted
+        ? AppPalette.of(context).textSecondary
+        : AppPalette.of(context).accent(accent);
 
     return Container(
       padding: _padding,

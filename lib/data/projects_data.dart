@@ -79,10 +79,6 @@ const List<ProjectItem> projectsData = [
     statusColor: Colors.green,
     impactHighlights: [
       L18n(
-        'Shipped to both Apple App Store and Google Play.',
-        'منشور على Apple App Store وGoogle Play.',
-      ),
-      L18n(
         'Two roles in one app — pilgrims (application, services, worship corner) and supervisors (QR/NFC, placement, attendance).',
         'دوران في تطبيق واحد — الحجاج (التقديم والخدمات وركن العبادات) والمشرفون (QR/NFC والتوزيع والحضور).',
       ),
@@ -91,12 +87,12 @@ const List<ProjectItem> projectsData = [
         'تكامل مع Odoo ERP عبر REST APIs — يتعامل مع طلبات التقديم وسجلات الحجاج ومهام المشرفين.',
       ),
       L18n(
-        'Multi-step application with auto-save, skeleton loading, staggered animations, and seamless RTL/LTR experience.',
-        'نموذج تقديم متعدد الخطوات مع حفظ تلقائي، وحركات متدرجة، ودعم سلس للاتجاهين العربي والإنجليزي.',
+        'Long form, no lost work — a multi-step Hajj application that saves itself as the pilgrim fills it in.',
+        'نموذج طويل دون فقدان البيانات — طلب حج متعدد الخطوات يُحفظ تلقائيًا أثناء التعبئة.',
       ),
       L18n(
-        'Full Arabic/English support with both Hijri and Gregorian calendar pickers.',
-        'دعم كامل للعربية والإنجليزية مع التقويمين الهجري والميلادي.',
+        'Two languages, two calendars — full Arabic and English with Hijri and Gregorian date pickers.',
+        'لغتان وتقويمان — العربية والإنجليزية بالكامل، مع اختيار التاريخ الهجري والميلادي.',
       ),
     ],
   ),
@@ -201,11 +197,11 @@ const List<ProjectItem> projectsData = [
         'تكامل عميق مع نظام الهاتف — استقبال الملفات من واتساب والصور، وتطبيق لساعة Apple Watch، وروابط تفتح التطبيق مباشرة، وإشعارات FCM بقنوات منفصلة.',
       ),
       L18n(
-        'Schema-driven credentials vault for projects and Odoo environments with Test Connection, plus biometric lock and tokens kept in Keychain / Keystore.',
+        'Credentials vault — schema-driven storage for projects and Odoo environments with Test Connection, plus biometric lock and tokens kept in Keychain / Keystore.',
         'خزنة بيانات اعتماد للمشاريع وبيئات Odoo — مع اختبار الاتصال، وقفل بالبصمة، ورموز دخول محفوظة في Keychain وKeystore.',
       ),
       L18n(
-        'Fully bilingual (Arabic RTL / English) with dark and light themes, voice-to-text in both languages, and Sentry crash reporting without personal data.',
+        'Fully bilingual — Arabic RTL and English with dark and light themes, voice-to-text in both languages, and Sentry crash reporting without personal data.',
         'العربية والإنجليزية بالكامل — مع مظهر داكن وفاتح، وتحويل الصوت إلى نص باللغتين، ومتابعة الأخطاء عبر Sentry دون بيانات شخصية.',
       ),
     ],
@@ -274,16 +270,16 @@ const List<ProjectItem> projectsData = [
         'دورة شباك كاملة — خريطة مقاعد حية، وحجز مؤقت، ودفع نقدي أو بالبطاقة، وطباعة التذكرة وإلغاؤها وإعادة طباعتها.',
       ),
       L18n(
-        'Runs on Windows 7 and later, on the computers the cinema already owns.',
-        'يعمل على Windows 7 والأحدث، وعلى الأجهزة الموجودة لدى السينما أصلًا.',
+        'Works on old hardware — runs on Windows 7 and later, on the computers the cinema already owns.',
+        'يعمل على الأجهزة القديمة — من Windows 7 فما بعده، وعلى الأجهزة الموجودة لدى السينما أصلًا.',
       ),
       L18n(
-        'Shift closing with cash count, tax breakdown and reports by hall and film, exported to Excel and PDF.',
-        'إقفال الوردية بجرد النقدية وتفصيل الضرائب، وتقارير حسب القاعة والفيلم، مع تصدير Excel وPDF.',
+        'Shift closing — cash count, tax breakdown and reports by hall and film, exported to Excel and PDF.',
+        'إقفال الوردية — جرد النقدية وتفصيل الضرائب، وتقارير حسب القاعة والفيلم، مع تصدير Excel وPDF.',
       ),
       L18n(
-        'Online edition with a self-healing WebSocket connection, so a dropped network never loses a booking.',
-        'نسخة متصلة عبر WebSocket تعيد الاتصال تلقائيًا، فلا يضيع أي حجز عند انقطاع الشبكة.',
+        'Online edition — a self-healing WebSocket connection, so a dropped network never loses a booking.',
+        'نسخة متصلة بالإنترنت — اتصال WebSocket يعيد الاتصال تلقائيًا، فلا يضيع أي حجز عند انقطاع الشبكة.',
       ),
     ],
   ),
@@ -370,8 +366,8 @@ const List<ProjectItem> projectsData = [
         'نماذج موافقات ديناميكية — تتحدد الحقول (المبلغ والتواريخ والموقع والكمية والمرجع) من إعدادات كل فئة في Odoo، مع تحقق محلي وآخر قبل الإرسال.',
       ),
       L18n(
-        'Bilingual with full RTL / LTR flip, Cairo typography and complete light and dark Material 3 themes.',
-        'العربية والإنجليزية مع انعكاس كامل للاتجاه، وخط Cairo، ومظهران فاتح وداكن وفق Material 3.',
+        'Fully bilingual — RTL / LTR flip, Cairo typography and complete light and dark Material 3 themes.',
+        'العربية والإنجليزية بالكامل — انعكاس كامل للاتجاه، وخط Cairo، ومظهران فاتح وداكن وفق Material 3.',
       ),
       L18n(
         'Secure by design — session stored in secure storage, HTTPS-only origin, and Sentry crash reporting enabled only when a DSN is supplied at build time.',
@@ -387,7 +383,7 @@ const List<ProjectItem> projectsData = [
       'assets/images/visits/Screenshot_1786260349.webp',
       'assets/images/visits/Screenshot_1786260340.webp',
     ],
-    categories: [ProjectCategory.erp],
+    categories: [ProjectCategory.erp, ProjectCategory.offline],
     title: L18n(
       'Field Visits — GPS-verified Visit Management',
       'الزيارات الميدانية — إدارة زيارات موثّقة بالموقع',
@@ -474,7 +470,7 @@ const List<ProjectItem> projectsData = [
         'أدوات المدير — لوحة مؤشرات أداء، وخريطة للزيارات الجارية، ورسم أسبوعي، وترتيب حسب الالتزام، وقائمة مراجعة، وخريطة عملاء للاتصال والمراسلة والاتجاهات بضغطة واحدة.',
       ),
       L18n(
-        'Per-company Odoo server set at runtime on a setup screen, role-aware UI for employees and managers, and bilingual RTL / LTR with Light, Dark and System themes.',
+        'Per-company Odoo server — set at runtime on a setup screen, role-aware UI for employees and managers, and bilingual RTL / LTR with Light, Dark and System themes.',
         'خادم Odoo مستقل لكل شركة — يُحدَّد من شاشة إعداد، مع واجهة حسب الدور (موظف أو مدير)، ودعم العربية والإنجليزية، ومظهر فاتح وداكن وتلقائي.',
       ),
     ],
@@ -558,8 +554,8 @@ const List<ProjectItem> projectsData = [
         'دورة عمل كاملة للمهام — لوحة كانبان بسحب المهام بين المراحل، وقائمة مهامي بإجراءات سريعة، وتفاصيل المهمة ووقتها ونقاشها، ومهام فرعية ومرفقات.',
       ),
       L18n(
-        'Fully bilingual (Arabic RTL / English) with light and dark themes, plus calendar, timeline, reports powered by Odoo read_group, and global search.',
-        'العربية والإنجليزية بالكامل مع وضع فاتح وداكن، إضافة إلى التقويم والجدول الزمني والتقارير المجمّعة من Odoo والبحث الشامل.',
+        'Fully bilingual — Arabic RTL and English with light and dark themes, plus calendar, timeline, reports powered by Odoo read_group, and global search.',
+        'العربية والإنجليزية بالكامل — وضع فاتح وداكن، إضافة إلى التقويم والجدول الزمني والتقارير المجمّعة من Odoo والبحث الشامل.',
       ),
       L18n(
         'Security & reliability — biometric lock, session in secure storage, read cache with a connectivity banner, and privacy-first Sentry error monitoring.',
@@ -569,7 +565,7 @@ const List<ProjectItem> projectsData = [
   ),
   ProjectItem(
     slug: 'sijil-it',
-    categories: [ProjectCategory.erp],
+    categories: [ProjectCategory.erp, ProjectCategory.offline],
     title: L18n(
       'Sijil IT — IT Asset Management for Odoo',
       'سِجل IT — إدارة الأصول التقنية على Odoo',
@@ -650,8 +646,8 @@ const List<ProjectItem> projectsData = [
         'تسليم يعمل دون إنترنت — نسخة محلية وقائمة انتظار مرتّبة لعمليات التسليم والاستلام وتغيير الحالة، تتزامن تلقائيًا عند عودة الاتصال.',
       ),
       L18n(
-        'Fully bilingual (Arabic RTL / English) with light and dark themes and phone and tablet layouts, plus Clean Architecture with Cubit view-models.',
-        'العربية والإنجليزية بالكامل مع وضع فاتح وداكن وتصميم للهاتف والجهاز اللوحي، وبنية Clean Architecture مع Cubit.',
+        'Fully bilingual — Arabic RTL and English with light and dark themes and phone and tablet layouts, plus Clean Architecture with Cubit view-models.',
+        'العربية والإنجليزية بالكامل — وضع فاتح وداكن وتصميم للهاتف والجهاز اللوحي، وبنية Clean Architecture مع Cubit.',
       ),
       L18n(
         'Security first — credentials in Keychain / encrypted storage, biometric or device-PIN lock, sanitized logs, and HTTPS by default.',
@@ -746,8 +742,8 @@ const List<ProjectItem> projectsData = [
         'معالجة منظّمة للأخطاء — نحو 17 نوعًا من الأخطاء المترجمة، لكل منها عنوان وسبب وخطوة حل ورمز دعم مرتبط بأحداث Sentry.',
       ),
       L18n(
-        'Fully bilingual (Arabic RTL / English) with light and dark themes, and widget tests that render every screen at four sizes in both languages.',
-        'العربية والإنجليزية بالكامل مع وضع فاتح وداكن، واختبارات تعرض كل الشاشات بأربعة أحجام وباللغتين.',
+        'Fully bilingual — Arabic RTL and English with light and dark themes, and widget tests that render every screen at four sizes in both languages.',
+        'العربية والإنجليزية بالكامل — وضع فاتح وداكن، واختبارات تعرض كل الشاشات بأربعة أحجام وباللغتين.',
       ),
     ],
   ),
@@ -813,12 +809,12 @@ const List<ProjectItem> projectsData = [
         'يوم المبيعات كله في مكان واحد — الأنشطة المتأخرة، والفرص المفتوحة، وعروض الأسعار بصيغة PDF، والصبّات القادمة.',
       ),
       L18n(
-        'More than 2,500 automated tests run on every change before a release is built.',
-        'أكثر من 2,500 اختبار آلي تعمل مع كل تعديل قبل بناء أي إصدار.',
+        'Tested on every change — more than 2,500 automated tests run before a release is built.',
+        'اختبار مع كل تعديل — أكثر من 2,500 اختبار آلي تعمل قبل بناء أي إصدار.',
       ),
       L18n(
-        'Arabic and English with full RTL, biometric lock and dark mode.',
-        'العربية والإنجليزية بالكامل، مع قفل بالبصمة ووضع داكن.',
+        'Fully bilingual — Arabic and English with full RTL, biometric lock and dark mode.',
+        'العربية والإنجليزية بالكامل — مع قفل بالبصمة ووضع داكن.',
       ),
     ],
   ),
@@ -874,12 +870,12 @@ const List<ProjectItem> projectsData = [
     statusColor: Color(0xFFFBBF24),
     impactHighlights: [
       L18n(
-        'Load-tested with 5,000 medicines and 50,000 invoices, about two years of a busy pharmacy.',
-        'اختُبر على 5,000 دواء و50,000 فاتورة، أي نحو سنتين من عمل صيدلية مزدحمة.',
+        'Load-tested — 5,000 medicines and 50,000 invoices, about two years of a busy pharmacy.',
+        'اختبار تحمّل — 5,000 دواء و50,000 فاتورة، أي نحو سنتين من عمل صيدلية مزدحمة.',
       ),
       L18n(
-        'Shortages fill themselves in when stock runs low, and expiry alerts arrive before the loss does.',
-        'تُسجَّل النواقص تلقائيًا عند انخفاض المخزون، وتصل تنبيهات الصلاحية قبل وقوع الخسارة.',
+        'Early warnings — shortages fill themselves in when stock runs low, and expiry alerts arrive before the loss does.',
+        'تنبيهات مبكرة — تُسجَّل النواقص تلقائيًا عند انخفاض المخزون، وتصل تنبيهات الصلاحية قبل وقوع الخسارة.',
       ),
       L18n(
         'Adding a medicine is quick — scan the barcode or photograph the box and the name is read from it.',
@@ -940,16 +936,16 @@ const List<ProjectItem> projectsData = [
     statusColor: Colors.green,
     impactHighlights: [
       L18n(
-        'Shipped to both Apple App Store and Google Play with multi-role onboarding (clients, owners, agents).',
-        'منشور على Apple App Store وGoogle Play مع تسجيل متعدد الأدوار (عملاء وملاك ووكلاء).',
+        'Three roles — separate onboarding for clients, owners and agents.',
+        'ثلاثة أدوار — تسجيل منفصل للعملاء والملاك والوكلاء.',
       ),
       L18n(
-        'Financing flow with bank selection and role-based dashboards.',
-        'رحلة تمويل مع اختيار البنك ولوحات حسب الدور.',
+        'Financing — bank selection and role-based dashboards.',
+        'التمويل — اختيار البنك ولوحات حسب الدور.',
       ),
       L18n(
-        'Multi-language search paired with map-based property filtering.',
-        'بحث متعدد اللغات مع تصفية العقارات على الخريطة.',
+        'Search on the map — multi-language search with map-based property filtering.',
+        'البحث على الخريطة — بحث متعدد اللغات مع تصفية العقارات على الخريطة.',
       ),
     ],
   ),
@@ -1006,12 +1002,12 @@ const List<ProjectItem> projectsData = [
     statusColor: Colors.purple,
     impactHighlights: [
       L18n(
-        'Realtime cart & inventory powered by Supabase.',
-        'سلة شراء ومخزون فوريان مدعومان بـ Supabase.',
+        'Realtime — cart and inventory stay in sync through Supabase.',
+        'تحديث فوري — سلة الشراء والمخزون متزامنان عبر Supabase.',
       ),
       L18n(
-        'Reviews, filters, and checkout ready for QA.',
-        'تقييمات وتصفية وصفحة دفع جاهزة للاختبار.',
+        'Shopping flow — product reviews, filters and checkout.',
+        'رحلة الشراء — تقييمات المنتجات والتصفية وصفحة الدفع.',
       ),
     ],
   ),
@@ -1071,12 +1067,12 @@ const List<ProjectItem> projectsData = [
     statusColor: Colors.blueGrey,
     impactHighlights: [
       L18n(
-        'Multi-role ride-hailing flows for captains and passengers.',
-        'رحلات متعددة الأدوار للكباتن والركاب.',
+        'Two roles — ride flows for captains and passengers.',
+        'دوران — مسارات للكباتن والركاب.',
       ),
       L18n(
-        'OTP login, payment split, and push notifications shipped.',
-        'تسجيل دخول برمز OTP وتقسيم المدفوعات والإشعارات الفورية.',
+        'Ready to ride — OTP login, payment split and push notifications.',
+        'تجهيزات الرحلة — تسجيل دخول برمز OTP وتقسيم المدفوعات والإشعارات الفورية.',
       ),
     ],
   ),

@@ -10,6 +10,7 @@ import 'package:mostafa_badr_portfolio/core/services/contact_service.dart';
 import 'package:mostafa_badr_portfolio/core/utils/responsive.dart';
 import 'package:mostafa_badr_portfolio/core/utils/url_launcher_service.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/utils/contact_links.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/app_button.dart';
 
@@ -139,7 +140,7 @@ class _InlineContactFormState extends State<InlineContactForm> {
           Text(
             Tr.k(context, 'form.prompt'),
             style: TextStyle(
-              color: Colors.grey[300],
+              color: AppPalette.of(context).textSecondary,
               fontSize: isMobile ? 14 : 15,
               fontWeight: FontWeight.w700,
             ),
@@ -235,7 +236,9 @@ class _FormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final idle = Colors.white.withValues(alpha: 0.10);
+    final idle = AppPalette.of(context).isLight
+        ? AppPalette.of(context).cardBorder
+        : Colors.white.withValues(alpha: 0.10);
 
     return TextFormField(
       controller: controller,
@@ -245,18 +248,18 @@ class _FormField extends StatelessWidget {
       // Validate as the visitor corrects a flagged field, so the error clears
       // the moment it is fixed rather than on the next submit.
       autovalidateMode: AutovalidateMode.onUserInteraction,
-      style: const TextStyle(color: Colors.white, fontSize: 14),
+      style: TextStyle(color: AppPalette.of(context).textPrimary, fontSize: 14),
       validator: validator,
       decoration: InputDecoration(
         labelText: label,
         labelStyle: TextStyle(
-          color: Colors.grey[400],
+          color: AppPalette.of(context).textMuted,
           fontSize: 13,
           fontWeight: FontWeight.w500,
         ),
-        prefixIcon: Icon(icon, size: 18, color: Colors.grey[400]),
+        prefixIcon: Icon(icon, size: 18, color: AppPalette.of(context).textMuted),
         filled: true,
-        fillColor: Colors.white.withValues(alpha: 0.04),
+        fillColor: AppPalette.of(context).inset,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 14,
           vertical: AppSizes.md,
@@ -309,9 +312,9 @@ class _ErrorPanel extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
+              Icon(
                 Icons.error_outline_rounded,
-                color: AppColors.danger,
+                color: AppPalette.of(context).accent(AppColors.danger),
                 size: 18,
               ),
               const SizedBox(width: AppSizes.sm),
@@ -321,8 +324,8 @@ class _ErrorPanel extends StatelessWidget {
                   children: [
                     Text(
                       failure.title(context),
-                      style: const TextStyle(
-                        color: AppColors.danger,
+                      style: TextStyle(
+                        color: AppPalette.of(context).accent(AppColors.danger),
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
                       ),
@@ -331,7 +334,7 @@ class _ErrorPanel extends StatelessWidget {
                     Text(
                       failure.action(context),
                       style: TextStyle(
-                        color: Colors.grey[300],
+                        color: AppPalette.of(context).textSecondary,
                         fontSize: 12.5,
                         height: 1.5,
                         fontWeight: FontWeight.w500,
@@ -388,9 +391,9 @@ class _SuccessState extends StatelessWidget {
               color: AppColors.success.withValues(alpha: 0.20),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.check_circle_outline_rounded,
-              color: AppColors.success,
+              color: AppPalette.of(context).accent(AppColors.success),
               size: 22,
             ),
           ),
@@ -402,8 +405,8 @@ class _SuccessState extends StatelessWidget {
               children: [
                 Text(
                   Tr.k(context, 'form.successTitle'),
-                  style: const TextStyle(
-                    color: AppColors.success,
+                  style: TextStyle(
+                    color: AppPalette.of(context).accent(AppColors.success),
                     fontWeight: FontWeight.w800,
                     fontSize: 15,
                   ),
@@ -412,7 +415,7 @@ class _SuccessState extends StatelessWidget {
                 Text(
                   Tr.k(context, 'form.successBody'),
                   style: TextStyle(
-                    color: Colors.grey[300],
+                    color: AppPalette.of(context).textSecondary,
                     fontSize: 12.5,
                     fontWeight: FontWeight.w500,
                   ),

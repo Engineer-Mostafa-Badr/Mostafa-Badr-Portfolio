@@ -4,6 +4,7 @@ import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
 import 'package:mostafa_badr_portfolio/models/course_item.dart';
 import 'package:mostafa_badr_portfolio/sections/education_section.dart';
 import 'package:mostafa_badr_portfolio/utils/app_locale.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 import 'package:mostafa_badr_portfolio/widgets/common/safe_asset_image.dart';
 import 'package:mostafa_badr_portfolio/widgets/glass_card.dart';
 import 'package:mostafa_badr_portfolio/widgets/screen_viewer.dart';
@@ -142,8 +143,8 @@ class _CertificateRow extends StatelessWidget {
                         certificate.title.t(context),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: AppPalette.of(context).textPrimary,
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           height: 1.35,
@@ -154,8 +155,8 @@ class _CertificateRow extends StatelessWidget {
                         certificate.issuer.t(context),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Color(0xFF94A0B4),
+                        style: TextStyle(
+                          color: AppPalette.of(context).label,
                           fontSize: 12.5,
                           height: 1.35,
                         ),
@@ -164,10 +165,10 @@ class _CertificateRow extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: AppSizes.md),
-                const Icon(
+                Icon(
                   Icons.zoom_in_rounded,
                   size: 20,
-                  color: Color(0xFF94A0B4),
+                  color: AppPalette.of(context).label,
                 ),
                 const SizedBox(width: AppSizes.xs),
               ],

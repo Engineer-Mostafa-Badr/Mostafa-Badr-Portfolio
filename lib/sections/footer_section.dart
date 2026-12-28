@@ -153,11 +153,11 @@ class _SocialIconState extends State<_SocialIcon> {
                   shape: BoxShape.circle,
                   color: _hovering
                       ? widget.color.withValues(alpha: 0.12)
-                      : Colors.white.withValues(alpha: 0.04),
+                      : AppPalette.of(context).pillBackground,
                   border: Border.all(
                     color: _hovering
                         ? widget.color.withValues(alpha: 0.45)
-                        : Colors.white.withValues(alpha: 0.08),
+                        : AppPalette.of(context).pillBorder,
                   ),
                   boxShadow: _hovering
                       ? [

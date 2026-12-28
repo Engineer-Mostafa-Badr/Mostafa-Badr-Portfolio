@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
+import 'package:mostafa_badr_portfolio/utils/app_theme.dart';
 
 /// Visual weight of an [AppButton].
 enum AppButtonVariant {
@@ -37,6 +38,10 @@ class AppButton extends StatelessWidget {
   /// button reads as the obvious next step.
   final bool expand;
 
+  /// Set where the button sits on a surface that turns white in light mode.
+  /// Without it a secondary button stays white, for the always-dark hero.
+  final bool followsTheme;
+
   /// Swaps the icon for a spinner and blocks input.
   final bool busy;
 
@@ -48,6 +53,7 @@ class AppButton extends StatelessWidget {
     this.size = AppButtonSize.medium,
     this.expand = false,
     this.busy = false,
+    this.followsTheme = false,
     super.key,
   });
 
@@ -84,26 +90,28 @@ class AppButton extends StatelessWidget {
     }
   }
 
-  Color get _foreground {
+  Color _foregroundOf(AppPalette palette) {
     switch (variant) {
       case AppButtonVariant.primary:
         return Colors.black;
       case AppButtonVariant.secondary:
-        return Colors.white;
+        return followsTheme ? palette.textPrimary : Colors.white;
       case AppButtonVariant.accent:
-        return AppColors.cyan;
+        return palette.accent(AppColors.cyan);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    final foreground = _foregroundOf(palette);
     final child = _ButtonContent(
       label: label,
       icon: icon,
       busy: busy,
       iconSize: _iconSize,
       fontSize: _fontSize,
-      spinnerColor: _foreground,
+      spinnerColor: foreground,
     );
 
     final shape = RoundedRectangleBorder(
@@ -131,8 +139,8 @@ class AppButton extends StatelessWidget {
         button = OutlinedButton(
           onPressed: effectiveOnPressed,
           style: OutlinedButton.styleFrom(
-            foregroundColor: Colors.white,
-            side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
+            foregroundColor: foreground,
+            side: BorderSide(color: foreground.withValues(alpha: 0.3)),
             padding: _padding,
             shape: shape,
           ),
@@ -142,8 +150,8 @@ class AppButton extends StatelessWidget {
         button = OutlinedButton(
           onPressed: effectiveOnPressed,
           style: OutlinedButton.styleFrom(
-            foregroundColor: AppColors.cyan,
-            side: BorderSide(color: AppColors.cyan.withValues(alpha: 0.6)),
+            foregroundColor: foreground,
+            side: BorderSide(color: foreground.withValues(alpha: 0.6)),
             padding: _padding,
             shape: shape,
           ),

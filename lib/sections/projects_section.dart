@@ -215,8 +215,8 @@ class _EmptyState extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppSizes.radiusXl),
-        color: Colors.white.withValues(alpha: 0.03),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+        color: AppPalette.of(context).cardSurface,
+        border: Border.all(color: AppPalette.of(context).cardBorder),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -224,14 +224,14 @@ class _EmptyState extends StatelessWidget {
           Icon(
             Icons.filter_alt_off_outlined,
             size: 34,
-            color: Colors.white.withValues(alpha: 0.35),
+            color: AppPalette.of(context).textFaint,
           ),
           const SizedBox(height: AppSizes.md),
           Text(
             Tr.k(context, 'projects.empty'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
+            style: TextStyle(
+              color: AppPalette.of(context).textPrimary,
               fontSize: 15,
               fontWeight: FontWeight.w700,
             ),
@@ -241,7 +241,7 @@ class _EmptyState extends StatelessWidget {
             Tr.k(context, 'projects.emptyHint'),
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Colors.grey[400],
+              color: AppPalette.of(context).textMuted,
               fontSize: 12.5,
               height: 1.5,
             ),
@@ -413,19 +413,16 @@ class _ProjectCardState extends State<ProjectCard> {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [
-                    Colors.white.withValues(alpha: 0.06),
-                    Colors.white.withValues(alpha: 0.02),
-                  ],
+                  colors: AppPalette.of(context).cardGradient,
                 ),
                 border: Border.all(
                   color: _hovering
                       ? AppColors.cyan.withValues(alpha: 0.4)
-                      : Colors.white.withValues(alpha: 0.08),
+                      : AppPalette.of(context).cardBorder,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.4),
+                    color: AppPalette.of(context).shadow,
                     blurRadius: _hovering ? 22 : 12,
                     offset: const Offset(0, 6),
                   ),
@@ -501,10 +498,10 @@ class _CardBody extends StatelessWidget {
             project.nameOf(context),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w800,
-              color: Colors.white,
+              color: AppPalette.of(context).textPrimary,
               height: 1.3,
             ),
           ),
@@ -515,7 +512,7 @@ class _CardBody extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: Colors.grey[400],
+              color: AppPalette.of(context).textMuted,
               fontSize: 13,
               height: 1.4,
             ),
@@ -535,7 +532,7 @@ class _CardBody extends StatelessWidget {
                         for (final tech in project.techs.take(3))
                           TagChip(
                             label: tech,
-                            accent: Colors.grey.shade300,
+                            accent: AppPalette.of(context).textSecondary,
                             size: TagChipSize.tiny,
                             muted: true,
                           ),
@@ -560,6 +557,8 @@ class _ViewAffordance extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final accent = AppPalette.of(context).accent(AppColors.cyan);
+
     return AnimatedContainer(
       duration: AppDurations.quick,
       padding: EdgeInsets.symmetric(
@@ -567,7 +566,7 @@ class _ViewAffordance extends StatelessWidget {
         vertical: AppSizes.xs + 2,
       ),
       decoration: BoxDecoration(
-        color: AppColors.cyan.withValues(alpha: hovering ? 0.18 : 0.10),
+        color: accent.withValues(alpha: hovering ? 0.18 : 0.10),
         borderRadius: BorderRadius.circular(AppSizes.radiusSm),
       ),
       child: Row(
@@ -575,8 +574,8 @@ class _ViewAffordance extends StatelessWidget {
         children: [
           Text(
             Tr.k(context, 'projects.view'),
-            style: const TextStyle(
-              color: AppColors.cyan,
+            style: TextStyle(
+              color: accent,
               fontSize: 11,
               fontWeight: FontWeight.w700,
             ),
@@ -585,10 +584,10 @@ class _ViewAffordance extends StatelessWidget {
           AnimatedSlide(
             duration: AppDurations.quick,
             offset: hovering ? const Offset(0.2, 0) : Offset.zero,
-            child: const Icon(
+            child: Icon(
               Icons.arrow_forward_rounded,
               size: 13,
-              color: AppColors.cyan,
+              color: accent,
             ),
           ),
         ],

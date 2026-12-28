@@ -106,12 +106,16 @@ class _Facts extends StatelessWidget {
         children: [
           for (var i = 0; i < _facts.length; i++) ...[
             if (i > 0)
-              Divider(height: 1, color: Colors.white.withValues(alpha: 0.08)),
+              Divider(height: 1, color: AppPalette.of(context).hairline),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 16),
               child: Row(
                 children: [
-                  Icon(_facts[i].icon, size: 20, color: AppColors.cyan),
+                  Icon(
+                    _facts[i].icon,
+                    size: 20,
+                    color: AppPalette.of(context).accent(AppColors.cyan),
+                  ),
                   const SizedBox(width: AppSizes.lg),
                   Expanded(
                     child: Column(
@@ -119,8 +123,8 @@ class _Facts extends StatelessWidget {
                       children: [
                         Text(
                           Tr.k(context, _facts[i].label),
-                          style: const TextStyle(
-                            color: Color(0xFF94A0B4),
+                          style: TextStyle(
+                            color: AppPalette.of(context).label,
                             fontSize: 12.5,
                             height: 1.4,
                           ),
@@ -128,8 +132,8 @@ class _Facts extends StatelessWidget {
                         const SizedBox(height: AppSizes.xxs),
                         Text(
                           Tr.k(context, _facts[i].value),
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: AppPalette.of(context).textPrimary,
                             fontSize: 14.5,
                             fontWeight: FontWeight.w600,
                             height: 1.45,
