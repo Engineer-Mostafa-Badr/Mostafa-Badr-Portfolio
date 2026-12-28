@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_colors.dart';
 import 'package:mostafa_badr_portfolio/core/constants/app_sizes.dart';
@@ -602,13 +603,24 @@ class _StickyNavState extends State<StickyNav> {
 }
 
 /// Scrolls a section to just under the sticky bar.
+///
+/// The offset is worked out here because the alignment of
+/// [Scrollable.ensureVisible] is a share of the section's own height: on a
+/// section taller than the window it scrolls past the title.
 Future<void> scrollToTarget(GlobalKey key) async {
   final context = key.currentContext;
   if (context == null || !context.mounted) return;
-  await Scrollable.ensureVisible(
-    context,
+  final section = context.findRenderObject();
+  final position = Scrollable.maybeOf(context)?.position;
+  if (section == null || position == null) return;
+
+  // The sticky bar, and some air above the title.
+  const clearance = 92.0;
+  final top = RenderAbstractViewport.of(section).getOffsetToReveal(section, 0);
+  await position.animateTo(
+    (top.offset - clearance)
+        .clamp(position.minScrollExtent, position.maxScrollExtent),
     duration: AppDurations.scrollTo,
     curve: Curves.easeInOutCubic,
-    alignment: 0.1,
   );
 }
